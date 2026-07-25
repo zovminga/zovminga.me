@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Azat Mingazov — Data / Product Analyst</title>
+<meta name="description" content="Senior Data / Product Analyst. 5+ years of full-cycle analytics: SQL, Python, Airflow, A/B tests, Tableau, LLM automation. Serbia → Tokyo 2026.">
+<meta property="og:title" content="Azat Mingazov — Data / Product Analyst">
+<meta property="og:description" content="5+ years of full-cycle analytics: SQL / Python / Airflow pipelines, A/B tests, Tableau dashboards, LLM automation. Serbia → Tokyo 2026.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Azat Mingazov — Data / Product Analyst">
+<meta name="twitter:description" content="Full-cycle analytics · A/B tests · dashboards · LLM automation. Serbia → Tokyo 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cline x1='16' y1='16' x2='27' y2='7' stroke='%23111' stroke-width='1.5'/%3E%3Cline x1='16' y1='16' x2='6' y2='10' stroke='%23111' stroke-width='1.5'/%3E%3Cline x1='16' y1='16' x2='22' y2='27' stroke='%23111' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23111'/%3E%3Ccircle cx='27' cy='7' r='3' fill='%23111'/%3E%3Ccircle cx='6' cy='10' r='3' fill='%23111'/%3E%3Ccircle cx='22' cy='27' r='3' fill='%23111'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #F4F2EE;
+    --fg: #111111;
+    --mid: #888888;
+    --faint: #d8d4cc;
+    --panel-bg: #ffffff;
+    --panel-border: #e7e3db;
+  }
+  html[data-theme="dark"] {
+    --bg: #0e0e0f;
+    --fg: #ededea;
+    --mid: #8a8a86;
+    --faint: #333335;
+    --panel-bg: #17171a;
+    --panel-border: #26262a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    transition: background 0.4s ease, color 0.4s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+  #graph { position: fixed; inset: 0; touch-action: none; }
+
+  header {
+    position: fixed; top: 0; left: 0; right: 0;
+    padding: 26px 30px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    pointer-events: none; z-index: 10;
+  }
+  .id-block { pointer-events: auto; }
+  .id-block h1 { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+  .id-block p {
+    font-size: 11px; color: var(--mid); margin-top: 4px;
+    text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.5;
+  }
+  #themeToggle {
+    pointer-events: auto;
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--panel-border);
+    background: var(--panel-bg);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s ease, background 0.4s ease, border-color 0.4s ease;
+  }
+  .hdr-tools { display: flex; align-items: center; gap: 12px; pointer-events: auto; }
+  #lang { display: flex; gap: 1px; font-size: 10.5px; letter-spacing: 0.05em; }
+  #lang button {
+    border: 0; background: none; color: var(--mid); cursor: pointer;
+    font-family: inherit; padding: 3px 5px; border-radius: 5px;
+    transition: color 0.2s; line-height: 1;
+  }
+  #lang button:hover { color: var(--fg); }
+  #lang button.on { color: var(--fg); font-weight: 600; }
+  #themeToggle:hover { transform: scale(1.08); }
+  #themeToggle svg { width: 14px; height: 14px; stroke: var(--fg); fill: none; stroke-width: 1.6; }
+  #viewToggle {
+    display: none;                 /* shown only on phones (see media query) */
+    pointer-events: auto;
+    height: 34px; padding: 0 13px; border-radius: 17px;
+    border: 1px solid var(--panel-border); background: var(--panel-bg); color: var(--fg);
+    cursor: pointer; font-family: inherit; font-size: 11px; letter-spacing: 0.05em;
+    align-items: center; justify-content: center;
+  }
+  html[data-theme="dark"] .icon-moon { display: none; }
+  html:not([data-theme="dark"]) .icon-sun { display: none; }
+
+  #hint {
+    position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+    font-size: 10.5px; color: var(--mid);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    pointer-events: none; z-index: 10; transition: opacity 0.8s ease;
+  }
+
+  footer {
+    position: fixed; bottom: 22px; left: 30px; z-index: 10;
+    display: flex; gap: 16px;
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  footer a { color: var(--mid); text-decoration: none; transition: color 0.2s; }
+  footer a:hover { color: var(--fg); }
+
+  /* ==== floating page card ==== */
+  #panel {
+    position: fixed; top: 50%; right: 5vw;
+    transform: translateY(-50%) translateX(24px);
+    width: min(370px, 88vw);
+    max-height: 76vh;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 0;
+    padding: 22px 25px;
+    overflow-y: auto;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                background 0.4s ease, border-color 0.4s ease;
+    z-index: 20;
+  }
+  #panel.open { opacity: 1; pointer-events: auto; transform: translateY(-50%) translateX(0); }
+  #panelClose {
+    position: absolute; top: 14px; right: 16px;
+    border: 0; background: none; color: var(--mid);
+    font-size: 14px; cursor: pointer; line-height: 1; padding: 4px;
+  }
+  #panelClose:hover { color: var(--fg); }
+  #panel .kicker {
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--mid); margin-bottom: 8px;
+  }
+  #panel h2 { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 3px; }
+  #panel .sub {
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--mid); margin-bottom: 16px;
+    padding-bottom: 12px; border-bottom: 1px dashed var(--faint);
+  }
+  #panel .body { font-size: 12.5px; line-height: 1.55; color: var(--fg); }
+  #panel .body p { margin-bottom: 10px; }
+  #panel .body p:last-child { margin-bottom: 0; }
+  #panel .body .g { color: var(--mid); }
+  #panel .body ul { list-style: none; }
+  #panel .body li { padding-left: 20px; position: relative; margin-bottom: 8px; }
+  #panel .body li::before { content: "—"; position: absolute; left: 0; color: var(--mid); }
+  #panel .body a { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  #panel .body a:hover { text-decoration-style: dashed; }
+
+  /* ==== widgets ==== */
+  .widget { margin: 14px 0 6px; }
+  .w-caption {
+    font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--mid); margin-top: 8px;
+  }
+
+  /* stack dot bars */
+  .skill-row {
+    display: flex; align-items: baseline; gap: 8px;
+    padding: 4.5px 0; border-bottom: 1px dashed var(--faint);
+  }
+  .skill-row:last-child { border-bottom: 0; }
+  .skill-name { width: 82px; flex-shrink: 0; font-size: 12px; }
+  .skill-dots { display: flex; gap: 4px; flex-shrink: 0; align-items: center; }
+  .skill-dots i {
+    width: 6px; height: 6px; border-radius: 50%;
+    border: 1px solid var(--fg); display: block;
+    opacity: 0; transform: scale(0.4);
+    transition: opacity 0.35s, transform 0.35s, background 0.2s;
+  }
+  .skill-dots i.on { background: var(--fg); }
+  .skill-row.shown .skill-dots i { opacity: 1; transform: scale(1); }
+  .skill-note {
+    margin-left: auto; font-size: 9.5px; color: var(--mid);
+    text-transform: uppercase; letter-spacing: 0.04em; text-align: right;
+  }
+
+  /* dashboards tiles */
+  .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .dash-tile {
+    border: 1px solid var(--faint); border-radius: 5px; padding: 9px 10px 7px;
+  }
+  .dash-tile h4 {
+    font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--mid); font-weight: 500; margin-bottom: 3px;
+  }
+  .dash-num { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .dash-delta { font-size: 9.5px; color: var(--mid); margin-left: 4px; }
+  .dash-note { font-size: 10px; color: var(--fg); line-height: 1.35; }
+  .dash-tile svg { display: block; margin-top: 6px; width: 100%; height: 22px; opacity: 0.5; }
+  .dash-tile polyline { fill: none; stroke: var(--mid); stroke-width: 1.2; }
+
+  /* education sketches */
+  .sketch-holder { display: flex; justify-content: center; }
+  @keyframes sketchIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+  .sketch-svg { display: block; width: 100%; max-width: 260px; height: 130px; animation: sketchIn 0.5s ease both; }
+  .sketch-svg .ln { fill: none; stroke: var(--fg); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .sketch-svg .fl { fill: var(--fg); }
+  .sketch-svg .mid { fill: none; stroke: var(--mid); stroke-width: 1.2; }
+
+  /* ab test */
+  .ab-wrap canvas { display: block; width: 100%; height: 150px; }
+  .ab-stats {
+    display: flex; gap: 14px; margin-top: 8px;
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mid);
+    font-variant-numeric: tabular-nums;
+  }
+  .ab-stats b { color: var(--fg); font-weight: 600; }
+  .ab-btn {
+    margin-top: 10px; border: 1px solid var(--fg); background: none; color: var(--fg);
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 5px 12px; border-radius: 100px; cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    font-family: inherit;
+  }
+  .ab-btn:hover { background: var(--fg); color: var(--bg); }
+
+  /* llm pipeline */
+  .llm-wrap canvas { display: block; width: 100%; height: 120px; }
+
+  /* tokyo */
+  .tokyo-svg { display: block; width: 100%; height: 110px; }
+  .jlpt { display: flex; align-items: center; gap: 0; margin-top: 12px; }
+  .jlpt-step { display: flex; align-items: center; flex: 1; }
+  .jlpt-step:last-child { flex: 0; }
+  .jlpt-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    border: 1px solid var(--fg); flex-shrink: 0; position: relative;
+  }
+  .jlpt-dot.filled { background: var(--fg); }
+  .jlpt-dot.now::after {
+    content: ""; position: absolute; inset: -4px;
+    border: 1px solid var(--mid); border-radius: 50%;
+    animation: ripple 2s ease-out infinite;
+  }
+  @keyframes ripple {
+    0% { transform: scale(0.7); opacity: 1; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  .jlpt-line { flex: 1; height: 1px; background: var(--faint); }
+  .jlpt-labels {
+    display: flex; justify-content: space-between; margin-top: 6px;
+    font-size: 9.5px; color: var(--mid); letter-spacing: 0.04em;
+  }
+  .jlpt-labels b { color: var(--fg); }
+
+  /* breadcrumbs */
+  #crumbs {
+    margin-top: 10px;
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--mid);
+    display: flex; gap: 6px; flex-wrap: wrap;
+    opacity: 0; transition: opacity 0.4s;
+  }
+  #crumbs.show { opacity: 1; }
+  #crumbs span { cursor: pointer; transition: color 0.2s; }
+  #crumbs span:hover { color: var(--fg); }
+  #crumbs span.here { color: var(--fg); cursor: default; }
+  #crumbs i { font-style: normal; color: var(--faint); }
+
+  /* two-city clocks */
+  #clocks {
+    position: fixed; bottom: 22px; right: 30px; z-index: 10;
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--mid); font-variant-numeric: tabular-nums;
+  }
+  #clocks b { color: var(--fg); font-weight: 500; }
+
+  /* facts counters (about) */
+  .fact-row {
+    display: flex; justify-content: space-between; gap: 8px;
+    border-top: 1px dashed var(--faint); padding-top: 12px;
+  }
+  .fact { text-align: center; flex: 1; }
+  .fact b { display: block; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .fact span {
+    display: block; margin-top: 2px;
+    font-size: 9px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mid);
+  }
+
+  /* experience vertical timeline */
+  .xp-line { position: relative; padding-left: 18px; }
+  .xp-line::before {
+    content: ""; position: absolute; left: 3px; top: 4px; bottom: 4px;
+    width: 1px; background: var(--faint);
+  }
+  .xp-item { position: relative; padding-bottom: 14px; opacity: 0; transform: translateY(6px); transition: opacity 0.4s, transform 0.4s; }
+  .xp-item.shown { opacity: 1; transform: none; }
+  .xp-item:last-child { padding-bottom: 0; }
+  .xp-item::before {
+    content: ""; position: absolute; left: -18px; top: 4px;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--fg);
+  }
+  .xp-item.hollow::before { background: var(--bg); border: 1px solid var(--fg); }
+  .xp-year { font-size: 10px; color: var(--mid); letter-spacing: 0.05em; }
+  .xp-role { font-size: 12.5px; font-weight: 600; margin-top: 1px; }
+  .xp-org { font-size: 10.5px; color: var(--mid); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 1px; }
+
+  /* tech radar */
+  .radar-svg { display: block; width: 100%; height: 170px; }
+  .radar-svg text { text-transform: uppercase; letter-spacing: 0.04em; }
+
+  /* tg flow */
+  .tg-wrap canvas { display: block; width: 100%; height: 110px; }
+
+  /* contact: copy + qr */
+  .copy-btn {
+    border: 1px solid var(--faint); background: none; color: var(--mid);
+    font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 2px 8px; border-radius: 100px; cursor: pointer; margin-left: 8px;
+    font-family: inherit; transition: all 0.2s;
+  }
+  .copy-btn:hover { border-color: var(--fg); color: var(--fg); }
+  .copy-btn.done { border-color: var(--fg); color: var(--fg); }
+  .qr-block { display: flex; gap: 14px; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--faint); }
+  .qr-block svg { width: 92px; height: 92px; flex-shrink: 0; }
+  .qr-note { font-size: 10px; color: var(--mid); text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.6; }
+
+  /* mobile index (like the reference) */
+  #mobileIndex { display: none; }
+
+  @media (max-width: 640px) {
+    /* graph stays visible on phones; text list is the fallback (body.show-list) */
+    #hint { display: none; }
+    #clocks { display: none; }
+    #mobileIndex { display: none; }
+    body.show-list #graph { display: none; }
+    body.show-list #mobileIndex {
+      display: block;
+      position: fixed; top: 96px; bottom: 56px; left: 0; right: 0;
+      overflow-y: auto; padding: 10px 22px 30px;
+      -webkit-overflow-scrolling: touch;
+    }
+    #viewToggle { display: inline-flex; }
+    .mi-group { margin-bottom: 22px; }
+    .mi-hub {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--fg); font-weight: 600;
+      padding: 8px 0; border-bottom: 1px dashed var(--faint);
+      cursor: pointer; display: flex; justify-content: space-between;
+    }
+    .mi-hub::after { content: "+"; color: var(--mid); }
+    .mi-item {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 7px 0 7px 14px; cursor: pointer;
+      border-bottom: 1px solid transparent;
+    }
+    .mi-item .t { font-size: 13px; }
+    .mi-item .s { font-size: 9.5px; color: var(--mid); text-transform: uppercase; letter-spacing: 0.04em; text-align: right; }
+  }
+  @media (max-width: 768px) {
+    header { padding: 20px; }
+    footer { left: 20px; }
+    #panel { right: 50%; transform: translate(50%, -50%) translateY(20px); }
+    #panel.open { transform: translate(50%, -50%); }
+  }
+  @media (max-width: 640px) {
+    /* Keep the graph visible above a compact bottom sheet. */
+    #panel {
+      top: auto; right: 0; bottom: 0;
+      width: 100%; max-height: 52vh; max-height: 52dvh;
+      padding: 20px 24px calc(20px + env(safe-area-inset-bottom));
+      transform: translateY(24px);
+      border-right: 0; border-bottom: 0;
+    }
+    #panel.open { transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="graph"></canvas>
+
+<header>
+  <div class="id-block">
+    <h1>Azat Mingazov</h1>
+    <p id="idSub">Senior Data / Product Analyst<br>Serbia</p>
+    <div id="crumbs"></div>
+  </div>
+  <div class="hdr-tools">
+    <div id="lang" role="group" aria-label="Language">
+      <button data-lang="en">EN</button>
+      <button data-lang="ru">RU</button>
+      <button data-lang="ja">日本語</button>
+    </div>
+    <button id="viewToggle" aria-label="Switch graph / list">List</button>
+    <button id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+      <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="hint">Click a node · press E for everything</div>
+
+<footer>
+  <a href="mailto:mingazov.azat16@gmail.com">Email</a>
+  <a href="https://www.linkedin.com/in/azat-mingazov-6563881b5" target="_blank" rel="noopener">LinkedIn</a>
+  <a href="https://github.com/zovminga" target="_blank" rel="noopener">GitHub</a>
+</footer>
+
+<div id="clocks"></div>
+<div id="mobileIndex"></div>
+
+<noscript>
+  <div style="position:fixed;top:96px;left:0;right:0;bottom:56px;overflow-y:auto;padding:10px 22px;font-family:inherit;">
+    <p style="font-size:13px;line-height:1.7;color:var(--fg);">
+      Senior Data / Product Analyst · Serbia.<br>
+      5+ years of full-cycle analytics: SQL / Python / Airflow, A/B tests,
+      Tableau dashboards and LLM automation.
+    </p>
+    <p style="font-size:13px;line-height:1.9;">
+      <a href="mailto:mingazov.azat16@gmail.com">Email</a> ·
+      <a href="https://www.linkedin.com/in/azat-mingazov-6563881b5">LinkedIn</a> ·
+      <a href="https://github.com/zovminga">GitHub</a><br>
+      CV — available on request
+    </p>
+  </div>
+</noscript>
+
+<aside id="panel">
+  <button id="panelClose" aria-label="Close">×</button>
+  <div class="kicker" id="panelKicker"></div>
+  <h2 id="panelTitle"></h2>
+  <div class="sub" id="panelSub"></div>
+  <div class="body" id="panelBody"></div>
+</aside>
+
+<script>
+/* ============ safe storage ============ */
+// iOS WKWebView / private mode / file:// can throw on localStorage access.
+// Wrapping it prevents the whole script from dying on the very first line.
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+
+/* ============ data: a tree, like the reference ============ */
+// from: year the node "appears" on the timeline
+const TREE = [
+  { id:"azat", label:"Azat Mingazov", sub:"Data / Product Analyst", parent:null, from:2020,
+    kicker:"About",
+    body:`<p>5+ years of full-cycle analytics: SQL / Python / Airflow pipelines, A/B tests, Tableau dashboards for product, sales, finance and marketing — plus LLM automation, measured against real numbers.</p>
+      <p class="g">Based in Serbia, relocating to Tokyo in 2026.<br>English — C1 / fluent · Japanese — JLPT N3 · Russian — native.</p>` },
+
+  { id:"experience", label:"Experience", sub:"2020 — present", parent:"azat", from:2020,
+    kicker:"Section", widget:"xp",
+    body:`<p class="g">Two companies, five years: from oil &amp; gas R&amp;D to one of the world's largest ad networks.</p>
+      <div class="widget xp-line"></div>` },
+
+  { id:"propellerads", label:"PropellerAds", sub:"AdTech · 2022 — present", parent:"experience", from:2022,
+    kicker:"Experience",
+    body:`<p>Senior Data Analyst since 2024, Middle 2022–2024. One of the world's largest traffic providers — <b>1B+ monthly audience</b>.</p>
+      <p class="g">Click the project nodes for details.</p>` },
+
+  { id:"gazprom", label:"Gazprom Neft", sub:"Upstream · 2020 — 2022", parent:"experience", from:2020,
+    kicker:"Experience",
+    body:`<p>Junior → Strategy / Digital Innovations Analyst. Contributed to <b>3+ R&amp;D projects</b> with ~$300k potential impact; supervised 2 analysts and led a ~4-person R&amp;D team.</p>
+      <p class="g">Click the <b>Tech Radar</b> node for the technology-scouting work.</p>` },
+
+  { id:"llm", label:"LLM scoring", sub:"Automation", parent:"propellerads", from:2024,
+    kicker:"Selected work", widget:"llm",
+    body:`<p>LLM pipeline that qualifies advertiser leads automatically for 4 sales teams.</p>
+      <div class="widget llm-wrap"><canvas></canvas></div>
+      <div class="w-caption">Manual qualification −2 hrs/day (−22%) · illustrative flow</div>` },
+
+  { id:"telegram", label:"Telegram pipeline", sub:"~10% of profit", parent:"propellerads", from:2023,
+    kicker:"Selected work", widget:"tgflow",
+    body:`<p>Telegram app-market pipeline + Tableau dashboard supporting a stream that generates <b>~10% of company profit</b>.</p>
+      <div class="widget tg-wrap"><canvas></canvas></div>
+      <div class="w-caption">Data flow · illustrative</div>` },
+
+  { id:"dashboards", label:"Dashboards", sub:"Fin · Product · Mktg · Sales", parent:"propellerads", from:2023,
+    kicker:"Selected work", widget:"dash",
+    body:`<p>Tableau dashboard ecosystem built <b>from scratch</b> on SQL pipelines for four teams.</p>
+      <div class="widget dash-grid"></div>
+      <div class="w-caption">Domains I built dashboards for</div>` },
+
+  { id:"abtests", label:"A/B tests", sub:"12+ end to end", parent:"propellerads", from:2022,
+    kicker:"Selected work", widget:"ab",
+    body:`<p>Hypothesis → metric → analysis → interpretation. 12+ experiments end to end.</p>
+      <div class="widget ab-wrap">
+        <canvas></canvas>
+        <div class="ab-stats">
+          <span>n = <b class="ab-n">0</b></span>
+          <span>p = <b class="ab-p">—</b></span>
+          <span class="ab-verdict"></span>
+        </div>
+        <button class="ab-btn">Run test again</button>
+      </div>` },
+
+  { id:"techradar", label:"Tech Radar", sub:"Digital-tech maturity", parent:"gazprom", from:2021,
+    kicker:"Selected work", widget:"radar",
+    body:`<p>Helped build an internal <b>Tech Radar</b> — a tool that scored digital technologies by <b>market maturity</b> and the company's organisational readiness across the Upstream division.</p>
+      <div class="widget radar-holder"></div>
+      <div class="w-caption">Maturity: assess → trial → adopt · built with Python + Tableau / Qlik Sense</div>` },
+
+  { id:"stack", label:"Stack", sub:"Daily tools", parent:"azat", from:2020,
+    kicker:"Section", widget:"stack",
+    body:`<div class="widget stack-list"></div>
+      <div class="w-caption">Dots ≈ relative proficiency</div>` },
+
+  { id:"python", label:"Python", sub:"ETL · LLM pipelines", parent:"stack", from:2020, leaf:true },
+  { id:"sql", label:"SQL", sub:"Vertica · PG · CH · MS", parent:"stack", from:2020, leaf:true },
+  { id:"tableau", label:"Tableau", sub:"Dashboards", parent:"stack", from:2020, leaf:true },
+  { id:"airflow", label:"Airflow", sub:"Orchestration", parent:"stack", from:2023, leaf:true },
+  { id:"llmtools", label:"LLM / AI", sub:"Automation", parent:"stack", from:2024, leaf:true },
+
+  { id:"education", label:"Education", sub:"MSU · Practicum · Karpov", parent:"azat", from:2018,
+    kicker:"Section",
+    body:`<ul><li><b>MSU</b> — MS Geology / Petroleum Engineering, 2020</li>
+      <li><b>MSU</b> — BS Geology / Petroleum Geology, 2018</li>
+      <li><b>Yandex Practicum</b> — Data Engineering, 2024</li>
+      <li><b>Karpov Courses</b> — Data Analysis, 2022</li></ul>
+      <p class="g">Click a place for a little sketch.</p>` },
+
+  { id:"msu", label:"MSU", sub:"MS 2020 · BS 2018", parent:"education", from:2018,
+    kicker:"Education", widget:"sketch", sketch:"msu",
+    body:`<p><b>Lomonosov Moscow State University</b><br>MS Geology / Petroleum Engineering (2020) · BS Geology (2018).</p>
+      <div class="widget sketch-holder"></div>` },
+  { id:"practicum", label:"Yandex Practicum", sub:"Data Eng · 2024", parent:"education", from:2024,
+    kicker:"Education", widget:"sketch", sketch:"practicum",
+    body:`<p><b>Yandex Practicum</b> — Data Engineering, 2024.</p>
+      <div class="widget sketch-holder"></div>` },
+  { id:"karpov", label:"Karpov Courses", sub:"Data Analysis · 2022", parent:"education", from:2022,
+    kicker:"Education", widget:"sketch", sketch:"karpov",
+    body:`<p><b>Karpov Courses</b> — Data Analysis, 2022.</p>
+      <div class="widget sketch-holder"></div>` },
+
+  { id:"relocation", label:"Relocation", sub:"Ready to move · 2026", parent:"azat", from:2025,
+    kicker:"Status",
+    body:`<p>Open to relocation. Primary plan: <b>Tokyo, Japan in 2026</b>.</p>
+      <p class="g">Also open to the EU and the UK — English C1, remote-friendly for 5+ years.</p>` },
+
+  { id:"tokyo", label:"Tokyo 2026", sub:"Japan · primary", parent:"relocation", from:2025,
+    kicker:"Relocation", widget:"tokyo",
+    body:`<p>Primary plan: relocating to Tokyo in 2026. Learning Japanese (JLPT N3).</p>
+      <div class="widget tokyo-widget"></div>` },
+
+  { id:"eu", label:"EU", sub:"Open · English C1", parent:"relocation", from:2025,
+    kicker:"Relocation",
+    body:`<p>Open to relocating within the <b>EU</b>.</p>
+      <p class="g">English C1. 5+ years of remote-friendly, cross-timezone analytics.</p>` },
+
+  { id:"uk", label:"UK", sub:"Open · English C1", parent:"relocation", from:2025,
+    kicker:"Relocation",
+    body:`<p>Open to relocating to the <b>UK</b>.</p>
+      <p class="g">English C1. Same story as the EU — happy to talk visas.</p>` },
+
+  { id:"contact", label:"Contact", sub:"Let's talk", parent:"azat", from:2020,
+    kicker:"Section", widget:"contact",
+    body:`<ul><li><a href="mailto:mingazov.azat16@gmail.com">mingazov.azat16@gmail.com</a><button class="copy-btn" data-copy="mingazov.azat16@gmail.com">copy</button></li>
+      <li><a href="https://www.linkedin.com/in/azat-mingazov-6563881b5" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/zovminga" target="_blank" rel="noopener">GitHub — zovminga</a></li>
+      <li>CV — available on request</li></ul>
+      <div class="qr-block"><div class="qr-svg"></div>
+      <div class="qr-note">Scan to save<br>the contact —<br>vCard inside</div></div>` },
+
+  { id:"email", label:"Email", sub:"↗", parent:"contact", from:2020, href:"mailto:mingazov.azat16@gmail.com" },
+  { id:"linkedin", label:"LinkedIn", sub:"↗", parent:"contact", from:2020, href:"https://www.linkedin.com/in/azat-mingazov-6563881b5" },
+  { id:"github", label:"GitHub", sub:"↗", parent:"contact", from:2020, href:"https://github.com/zovminga" },
+];
+
+/* ============ build graph ============ */
+const nodeById = {};
+TREE.forEach(n => {
+  n.children = []; n.depth = 0;
+  n.x = 0; n.y = 0; n.vx = 0; n.vy = 0; n.fx = null; n.fy = null;
+  n.op = 0; n.opT = 0; n.opDelay = 0;
+  nodeById[n.id] = n;
+});
+TREE.forEach(n => { if (n.parent) { nodeById[n.parent].children.push(n); } });
+(function setDepth(n, d) { n.depth = d; n.children.forEach(c => setDepth(c, d + 1)); })(nodeById.azat, 0);
+const links = TREE.filter(n => n.parent).map(n => ({ s: nodeById[n.parent], t: n }));
+
+/* ============ i18n ============ */
+// English lives in TREE itself; RU/JA provide overrides (nodes) + UI/widget strings.
+const I18N = {
+  en: {
+    kick: { About:"About", Section:"Section", Experience:"Experience", "Selected work":"Selected work", Education:"Education", Relocation:"Relocation", Status:"Status" },
+    ui: {
+      idSub: `Senior Data / Product Analyst<br>Serbia`,
+      hint: "Click a node · press E for everything",
+      index: "Index",
+      skillNotes: { "Python":"ETL, LLM pipelines","SQL":"Vertica · PG · CH · MS","Tableau":"Dashboards","Airflow":"DAGs, backfills","AI / LLM":"Automation","Docker":"Deploys","BigQuery":"GCP warehouse","Power BI":"Reports","Looker Studio":"Reports","Redash":"Ad-hoc SQL" },
+      dash: [["Finance","P&L · revenue · costs"],["Product","usage · retention · funnels"],["Marketing","channels · ROI · campaigns"],["Sales","pipeline · accounts · leads"]],
+      xp: [["2024 — present","Senior Data Analyst","PropellerAds · AdTech"],["2022","Data Analyst","PropellerAds · AdTech"],["2022","Strategy / Digital Innov.","Gazprom Neft · Upstream"],["2020","Junior Analyst","Gazprom Neft · Upstream"]],
+      facts: ["years","A/B tests","time saved","profit stream"],
+      radarRings: ["adopt","trial","assess"],
+      radarDots: ["BI · Analytics","Data platform","ML / CV","IoT sensors","Digital twins","Autonomous / UAV"],
+      llm: { leads:"LEADS", qualified:"QUALIFIED", rejected:"REJECTED", box:"LLM" },
+      tg: { stages:["TG APPS","PARSER","DWH","TABLEAU"], left:"app market", right:"~10% of profit" },
+      ab: { legendA:"- - control A", legendB:"— variant B", verdict:"<b>significant ✓</b> B wins +13%" },
+      tokyo: { from:"BELGRADE", to:"TOKYO", caption:"Japanese — JLPT progress · currently N3, learning" },
+      copy: "copy", copied: "copied ✓",
+    },
+    nodes: {}
+  },
+  ru: {
+    kick: { About:"О себе", Section:"Раздел", Experience:"Опыт", "Selected work":"Избранное", Education:"Образование", Relocation:"Переезд", Status:"Статус" },
+    labels: { experience:"Опыт", gazprom:"Газпром нефть", llm:"LLM-скоринг", telegram:"Telegram-пайплайн", dashboards:"Дашборды", abtests:"A/B-тесты", stack:"Стек", education:"Образование", msu:"МГУ", practicum:"Яндекс Практикум", relocation:"Переезд", tokyo:"Токио 2026", eu:"ЕС", contact:"Контакты" },
+    ui: {
+      idSub: `Senior Data / Product Analyst<br>Сербия`,
+      hint: "Нажми на узел · клавиша E — показать всё",
+      index: "Начало",
+      skillNotes: { "Python":"ETL, LLM-пайплайны","SQL":"Vertica · PG · CH · MS","Tableau":"Дашборды","Airflow":"DAG, бэкфиллы","AI / LLM":"Автоматизация","Docker":"Деплой","BigQuery":"Хранилище GCP","Power BI":"Отчёты","Looker Studio":"Отчёты","Redash":"Ad-hoc SQL" },
+      dash: [["Финансы","P&L · выручка · затраты"],["Продукт","использование · retention · воронки"],["Маркетинг","каналы · ROI · кампании"],["Продажи","пайплайн · аккаунты · лиды"]],
+      xp: [["2024 — наст.","Senior Data Analyst","PropellerAds · AdTech"],["2022","Data Analyst","PropellerAds · AdTech"],["2022","Стратегия / Цифр. инновации","Газпром нефть · Upstream"],["2020","Junior Analyst","Газпром нефть · Upstream"]],
+      facts: ["лет","A/B-тестов","экономия времени","доля прибыли"],
+      radarRings: ["внедр.","пилот","оценка"],
+      radarDots: ["BI · Аналитика","Data-платформа","ML / CV","IoT-сенсоры","Цифровые двойники","Автономность / БПЛА"],
+      llm: { leads:"ЛИДЫ", qualified:"КВАЛИФ.", rejected:"ОТКАЗ", box:"LLM" },
+      tg: { stages:["TG APPS","ПАРСЕР","DWH","TABLEAU"], left:"рынок приложений", right:"~10% прибыли" },
+      ab: { legendA:"- - контроль A", legendB:"— вариант B", verdict:"<b>значимо ✓</b> B выигрывает +13%" },
+      tokyo: { from:"БЕЛГРАД", to:"ТОКИО", caption:"Японский — прогресс JLPT · сейчас N3, учу" },
+      copy: "копир.", copied: "готово ✓",
+    },
+    nodes: {
+      azat: { sub:"Data / Product Analyst", body:`<p>5+ лет full-cycle аналитики: пайплайны SQL / Python / Airflow, A/B-тесты, дашборды Tableau для продукта, продаж, финансов и маркетинга — плюс LLM-автоматизация, проверяемая реальными числами.</p>
+      <p class="g">Живу в Сербии, переезжаю в Токио в 2026.<br>Английский — C1 / свободно · Японский — JLPT N3 · Русский — родной.</p>` },
+      experience: { sub:"2020 — наст. время", body:`<p class="g">Две компании, пять лет: от R&amp;D в нефтегазе до одной из крупнейших рекламных сетей мира.</p>
+      <div class="widget xp-line"></div>` },
+      propellerads: { sub:"AdTech · 2022 — наст.", body:`<p>Senior Data Analyst с 2024, Middle 2022–2024. Один из крупнейших трафик-провайдеров мира — <b>1B+ аудитории в месяц</b>.</p>
+      <p class="g">Кликай по узлам проектов для деталей.</p>` },
+      gazprom: { sub:"Upstream · 2020 — 2022", body:`<p>Junior → аналитик по стратегии / цифровым инновациям. Участвовал в <b>3+ R&amp;D-проектах</b> с потенциальным эффектом ~$300k; курировал 2 аналитиков и вёл команду ~4 человек на R&amp;D.</p>
+      <p class="g">Кликни узел <b>Tech Radar</b> — про технологический скаутинг.</p>` },
+      llm: { sub:"Автоматизация", body:`<p>LLM-пайплайн, который автоматически квалифицирует лидов-рекламодателей для 4 команд продаж.</p>
+      <div class="widget llm-wrap"><canvas></canvas></div>
+      <div class="w-caption">Ручная квалификация −2 ч/день (−22%) · схема иллюстративна</div>` },
+      telegram: { sub:"~10% прибыли", body:`<p>Пайплайн по рынку Telegram-приложений + дашборд Tableau, поддерживающий поток, дающий <b>~10% прибыли компании</b>.</p>
+      <div class="widget tg-wrap"><canvas></canvas></div>
+      <div class="w-caption">Поток данных · иллюстративно</div>` },
+      dashboards: { sub:"Фин · Продукт · Мкт · Продажи", body:`<p>Экосистема дашбордов Tableau, собранная <b>с нуля</b> на SQL-пайплайнах для четырёх команд.</p>
+      <div class="widget dash-grid"></div>
+      <div class="w-caption">Домены, для которых делал дашборды</div>` },
+      abtests: { sub:"12+ end-to-end", body:`<p>Гипотеза → метрика → анализ → интерпретация. 12+ экспериментов от и до.</p>
+      <div class="widget ab-wrap">
+        <canvas></canvas>
+        <div class="ab-stats">
+          <span>n = <b class="ab-n">0</b></span>
+          <span>p = <b class="ab-p">—</b></span>
+          <span class="ab-verdict"></span>
+        </div>
+        <button class="ab-btn">Прогнать тест ещё раз</button>
+      </div>` },
+      techradar: { sub:"Зрелость цифр. технологий", body:`<p>Помогал строить внутренний <b>Tech Radar</b> — инструмент, оценивающий цифровые технологии по <b>рыночной зрелости</b> и организационной готовности компании в блоке Upstream.</p>
+      <div class="widget radar-holder"></div>
+      <div class="w-caption">Зрелость: оценка → пилот → внедрение · на Python + Tableau / Qlik Sense</div>` },
+      stack: { sub:"Ежедневные инструменты", body:`<div class="widget stack-list"></div>
+      <div class="w-caption">Точки ≈ относительный уровень</div>` },
+      python: { sub:"ETL · LLM-пайплайны" }, sql: { sub:"Vertica · PG · CH · MS" }, tableau: { sub:"Дашборды" }, airflow: { sub:"Оркестрация" }, llmtools: { sub:"Автоматизация" },
+      education: { sub:"МГУ · Практикум · Karpov", body:`<ul><li><b>МГУ</b> — магистр, геология / нефтегаз, 2020</li>
+      <li><b>МГУ</b> — бакалавр, геология, 2018</li>
+      <li><b>Яндекс Практикум</b> — Data Engineering, 2024</li>
+      <li><b>Karpov Courses</b> — аналитика данных, 2022</li></ul>
+      <p class="g">Кликни место — нарисую скетч.</p>` },
+      msu: { sub:"магистр 2020 · бакалавр 2018", body:`<p><b>МГУ им. Ломоносова</b><br>Магистр «геология / нефтегаз» (2020) · бакалавр «геология» (2018).</p>
+      <div class="widget sketch-holder"></div>` },
+      practicum: { sub:"Data Eng · 2024", body:`<p><b>Яндекс Практикум</b> — Data Engineering, 2024.</p>
+      <div class="widget sketch-holder"></div>` },
+      karpov: { sub:"Аналитика данных · 2022", body:`<p><b>Karpov Courses</b> — аналитика данных, 2022.</p>
+      <div class="widget sketch-holder"></div>` },
+      relocation: { sub:"Готов к переезду · 2026", body:`<p>Открыт к переезду. Основной план — <b>Токио, Япония, 2026</b>.</p>
+      <p class="g">Также рассматриваю ЕС и Великобританию — английский C1, 5+ лет комфортной удалёнки.</p>` },
+      tokyo: { sub:"Япония · основной", body:`<p>Основной план — переезд в Токио в 2026. Учу японский (JLPT N3).</p>
+      <div class="widget tokyo-widget"></div>` },
+      eu: { sub:"Открыт · английский C1", body:`<p>Открыт к переезду в <b>ЕС</b>.</p>
+      <p class="g">Английский C1. 5+ лет удалённой аналитики в разных часовых поясах.</p>` },
+      uk: { sub:"Открыт · английский C1", body:`<p>Открыт к переезду в <b>Великобританию</b>.</p>
+      <p class="g">Английский C1. Как и с ЕС — по визам готов обсудить.</p>` },
+      contact: { sub:"Давай на связи", body:`<ul><li><a href="mailto:mingazov.azat16@gmail.com">mingazov.azat16@gmail.com</a><button class="copy-btn" data-copy="mingazov.azat16@gmail.com">копир.</button></li>
+      <li><a href="https://www.linkedin.com/in/azat-mingazov-6563881b5" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/zovminga" target="_blank" rel="noopener">GitHub — zovminga</a></li>
+      <li>CV — по запросу</li></ul>
+      <div class="qr-block"><div class="qr-svg"></div>
+      <div class="qr-note">Отсканируй,<br>чтобы сохранить —<br>внутри vCard</div></div>` },
+    }
+  },
+  ja: {
+    kick: { About:"プロフィール", Section:"セクション", Experience:"経験", "Selected work":"主な仕事", Education:"学歴", Relocation:"移住", Status:"ステータス" },
+    labels: { experience:"経験", llm:"LLM スコアリング", telegram:"Telegram パイプライン", dashboards:"ダッシュボード", abtests:"A/Bテスト", stack:"スタック", education:"学歴", relocation:"移住", tokyo:"東京 2026", uk:"英国", contact:"連絡先" },
+    ui: {
+      idSub: `シニア データ / プロダクトアナリスト<br>セルビア`,
+      hint: "ノードをクリック · Eキーで全体表示",
+      index: "ホーム",
+      skillNotes: { "Python":"ETL・LLM パイプライン","SQL":"Vertica・PG・CH・MS","Tableau":"ダッシュボード","Airflow":"DAG・バックフィル","AI / LLM":"自動化","Docker":"デプロイ","BigQuery":"GCP 基盤","Power BI":"レポート","Looker Studio":"レポート","Redash":"アドホック SQL" },
+      dash: [["財務","P&L・売上・コスト"],["プロダクト","利用・継続・ファネル"],["マーケ","チャネル・ROI・施策"],["営業","パイプライン・顧客・リード"]],
+      xp: [["2024 — 現在","シニア データアナリスト","PropellerAds · AdTech"],["2022","データアナリスト","PropellerAds · AdTech"],["2022","戦略 / デジタル革新","Gazprom Neft · Upstream"],["2020","ジュニアアナリスト","Gazprom Neft · Upstream"]],
+      facts: ["年の経験","A/Bテスト","時間削減","利益ストリーム"],
+      radarRings: ["採用","試行","評価"],
+      radarDots: ["BI・分析","データ基盤","ML / CV","IoT センサー","デジタルツイン","自律 / UAV"],
+      llm: { leads:"リード", qualified:"適格", rejected:"却下", box:"LLM" },
+      tg: { stages:["TGアプリ","パーサー","DWH","TABLEAU"], left:"アプリ市場", right:"利益の約10%" },
+      ab: { legendA:"- - 対照 A", legendB:"— 検証 B", verdict:"<b>有意 ✓</b> B が +13% で勝利" },
+      tokyo: { from:"ベオグラード", to:"東京", caption:"日本語 — JLPT 進捗 · 現在 N3、学習中" },
+      copy: "コピー", copied: "完了 ✓",
+    },
+    nodes: {
+      azat: { sub:"データ / プロダクトアナリスト", body:`<p>フルサイクル分析5年以上：SQL / Python / Airflow のパイプライン、A/Bテスト、プロダクト・営業・財務・マーケ向けの Tableau ダッシュボード、さらに LLM 自動化。すべて実データで検証。</p>
+      <p class="g">セルビア在住、2026年に東京へ移住予定。<br>英語 — C1／流暢 · 日本語 — JLPT N3 · ロシア語 — 母語。</p>` },
+      experience: { sub:"2020 — 現在", body:`<p class="g">2社・5年：石油ガスの R&amp;D から世界最大級の広告ネットワークまで。</p>
+      <div class="widget xp-line"></div>` },
+      propellerads: { sub:"AdTech · 2022 — 現在", body:`<p>2024年からシニア、2022–2024はミドル。世界最大級のトラフィックプロバイダ — <b>月間10億人以上</b>。</p>
+      <p class="g">詳細はプロジェクトのノードをクリック。</p>` },
+      gazprom: { sub:"Upstream · 2020 — 2022", body:`<p>ジュニア → 戦略 / デジタル革新アナリスト。<b>3件以上の R&amp;D</b>（潜在効果 約$300k）に貢献。アナリスト2名を指導し、約4名の R&amp;D チームを牽引。</p>
+      <p class="g">技術スカウティングは <b>Tech Radar</b> ノードをクリック。</p>` },
+      llm: { sub:"自動化", body:`<p>広告主リードを4つの営業チーム向けに自動で選別する LLM パイプライン。</p>
+      <div class="widget llm-wrap"><canvas></canvas></div>
+      <div class="w-caption">手動選別を 1日あたり −2時間（−22%）· フローはイメージ</div>` },
+      telegram: { sub:"利益の約10%", body:`<p>Telegram アプリ市場のパイプライン + Tableau ダッシュボード。<b>会社利益の約10%</b>を生む事業を支援。</p>
+      <div class="widget tg-wrap"><canvas></canvas></div>
+      <div class="w-caption">データフロー · イメージ</div>` },
+      dashboards: { sub:"財務・プロダクト・マーケ・営業", body:`<p>SQL パイプライン上に <b>ゼロから</b>構築した4チーム向けの Tableau ダッシュボード群。</p>
+      <div class="widget dash-grid"></div>
+      <div class="w-caption">ダッシュボードを作った領域</div>` },
+      abtests: { sub:"12件以上を一気通貫", body:`<p>仮説 → 指標 → 分析 → 解釈。12件以上の実験を一気通貫で。</p>
+      <div class="widget ab-wrap">
+        <canvas></canvas>
+        <div class="ab-stats">
+          <span>n = <b class="ab-n">0</b></span>
+          <span>p = <b class="ab-p">—</b></span>
+          <span class="ab-verdict"></span>
+        </div>
+        <button class="ab-btn">もう一度テスト</button>
+      </div>` },
+      techradar: { sub:"デジタル技術の成熟度", body:`<p>社内 <b>Tech Radar</b> の構築を支援 — デジタル技術を<b>市場成熟度</b>と自社の準備状況で評価するツール（Upstream 部門）。</p>
+      <div class="widget radar-holder"></div>
+      <div class="w-caption">成熟度：評価 → 試行 → 採用 · Python + Tableau / Qlik Sense</div>` },
+      stack: { sub:"日常のツール", body:`<div class="widget stack-list"></div>
+      <div class="w-caption">ドット ≈ 相対的な習熟度</div>` },
+      python: { sub:"ETL・LLM パイプライン" }, sql: { sub:"Vertica・PG・CH・MS" }, tableau: { sub:"ダッシュボード" }, airflow: { sub:"オーケストレーション" }, llmtools: { sub:"自動化" },
+      education: { sub:"MSU · Practicum · Karpov", body:`<ul><li><b>MSU</b> — 修士 地質学 / 石油工学, 2020</li>
+      <li><b>MSU</b> — 学士 地質学, 2018</li>
+      <li><b>Yandex Practicum</b> — データエンジニアリング, 2024</li>
+      <li><b>Karpov Courses</b> — データ分析, 2022</li></ul>
+      <p class="g">場所をクリックすると小さなスケッチ。</p>` },
+      msu: { sub:"修士 2020 · 学士 2018", body:`<p><b>ロモノーソフ・モスクワ大学</b><br>修士 地質学 / 石油工学（2020）· 学士 地質学（2018）。</p>
+      <div class="widget sketch-holder"></div>` },
+      practicum: { sub:"データ工学 · 2024", body:`<p><b>Yandex Practicum</b> — データエンジニアリング, 2024。</p>
+      <div class="widget sketch-holder"></div>` },
+      karpov: { sub:"データ分析 · 2022", body:`<p><b>Karpov Courses</b> — データ分析, 2022。</p>
+      <div class="widget sketch-holder"></div>` },
+      relocation: { sub:"移住可能 · 2026", body:`<p>移住に前向き。第一希望は <b>2026年・東京（日本）</b>。</p>
+      <p class="g">EU・英国も検討中 — 英語 C1、5年以上のリモート実績。</p>` },
+      tokyo: { sub:"日本 · 第一希望", body:`<p>第一希望は2026年の東京移住。日本語学習中（JLPT N3）。</p>
+      <div class="widget tokyo-widget"></div>` },
+      eu: { sub:"可能 · 英語 C1", body:`<p><b>EU</b> 圏内への移住に前向き。</p>
+      <p class="g">英語 C1。時差をまたぐリモート分析を5年以上。</p>` },
+      uk: { sub:"可能 · 英語 C1", body:`<p><b>英国</b> への移住に前向き。</p>
+      <p class="g">英語 C1。EU と同様 — ビザの相談も歓迎。</p>` },
+      contact: { sub:"話しましょう", body:`<ul><li><a href="mailto:mingazov.azat16@gmail.com">mingazov.azat16@gmail.com</a><button class="copy-btn" data-copy="mingazov.azat16@gmail.com">コピー</button></li>
+      <li><a href="https://www.linkedin.com/in/azat-mingazov-6563881b5" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/zovminga" target="_blank" rel="noopener">GitHub — zovminga</a></li>
+      <li>CV — on request</li></ul>
+      <div class="qr-block"><div class="qr-svg"></div>
+      <div class="qr-note">スキャンして<br>連絡先を保存 —<br>vCard 内蔵</div></div>` },
+    }
+  }
+};
+
+let lang = store.get("lang") || "en";
+if (!I18N[lang]) lang = "en";
+function uiT() { return Object.assign({}, I18N.en.ui, (I18N[lang] && I18N[lang].ui) || {}); }
+function nodeTr(n) { const d = I18N[lang]; return (d && d.nodes && d.nodes[n.id]) || {}; }
+function nLabel(n) { const d = I18N[lang]; return (d && d.labels && d.labels[n.id]) || nodeTr(n).label || n.label; }
+function nSub(n) { return nodeTr(n).sub || n.sub; }
+function nBody(n) { return nodeTr(n).body || n.body; }
+function nKick(n) { const d = I18N[lang]; return (d && d.kick && d.kick[n.kicker]) || (I18N.en.kick[n.kicker]) || n.kicker || ""; }
+
+/* ============ canvas ============ */
+const canvas = document.getElementById("graph");
+const ctx = canvas.getContext("2d");
+let W, H, DPR;
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = W * DPR; canvas.height = H * DPR;
+  canvas.style.width = W + "px"; canvas.style.height = H + "px";
+}
+resize();
+window.addEventListener("resize", () => { resize(); alpha = Math.max(alpha, 0.4); });
+
+nodeById.azat.x = W/2; nodeById.azat.y = H/2;
+TREE.forEach(n => {
+  if (n.parent) {
+    const p = nodeById[n.parent];
+    n.x = p.x + (Math.random() - 0.5) * 60;
+    n.y = p.y + (Math.random() - 0.5) * 60;
+  }
+});
+
+/* ============ progressive disclosure + year filter ============ */
+let current = null;
+let visible = new Set();
+let year = 2026;
+let showAll = false;
+
+function ancestors(n) { const a = []; let p = n; while (p) { a.push(p); p = p.parent ? nodeById[p.parent] : null; } return a; }
+
+function computeVisible(node) {
+  let set = new Set();
+  if (showAll) {
+    TREE.forEach(n => set.add(n));
+  } else if (!node || node === nodeById.azat) {
+    set.add(nodeById.azat);
+    nodeById.azat.children.forEach(c => set.add(c));
+  } else {
+    ancestors(node).forEach(a => set.add(a));
+    node.children.forEach(c => set.add(c));
+  }
+  // year filter: hide nodes that don't exist yet (ancestors of current always stay)
+  const keep = new Set(current ? ancestors(current) : [nodeById.azat]);
+  set = new Set([...set].filter(n => keep.has(n) || n.from <= year));
+  return set;
+}
+
+function applyVisible(set) {
+  const now = performance.now();
+  let delay = 350;
+  TREE.forEach(n => {
+    const willShow = set.has(n);
+    const wasShown = visible.has(n);
+    if (willShow && !wasShown) {
+      const p = n.parent ? nodeById[n.parent] : null;
+      if (p && n.op < 0.05) {
+        n.x = p.x + (Math.random() - 0.5) * 50;
+        n.y = p.y + (Math.random() - 0.5) * 50;
+        n.vx = 0; n.vy = 0;
+      }
+      n.opT = 1; n.opDelay = now + delay; delay += 90;
+    } else if (willShow) {
+      n.opT = 1; n.opDelay = now;
+    } else {
+      n.opT = 0; n.opDelay = now;
+    }
+  });
+  visible = set;
+  alpha = Math.max(alpha, 0.8);
+}
+
+function setView(node) {
+  current = (node && node !== nodeById.azat) ? node : null;
+  applyVisible(computeVisible(node));
+  if (typeof updateCrumbs === "function") updateCrumbs();
+}
+
+/* ============ physics ============ */
+let alpha = 1;
+let panelOpen = false;
+function linkDist(l) {
+  const d = l.t.depth;
+  const base = showAll ? 0.8 : 1;
+  return (d <= 1 ? Math.min(W, H) * 0.24 : d === 2 ? 132 : 106) * base;
+}
+function tick() {
+  // Let the simulation settle completely instead of moving forever.
+  alpha += (0 - alpha) * 0.03;
+  if (alpha < 0.002) alpha = 0;
+  const a = alpha;
+  const act = TREE.filter(n => n.op > 0.02 || n.opT > 0);
+
+  for (let i = 0; i < act.length; i++) {
+    for (let j = i + 1; j < act.length; j++) {
+      const n1 = act[i], n2 = act[j];
+      let dx = n2.x - n1.x, dy = n2.y - n1.y;
+      let d2 = dx*dx + dy*dy;
+      if (d2 < 1) { dx = Math.random()-0.5; dy = Math.random()-0.5; d2 = 1; }
+      if (d2 > 160000) continue;
+      const d = Math.sqrt(d2);
+      const f = (3400 * a) / d2;
+      const fx = dx/d * f, fy = dy/d * f;
+      n1.vx -= fx; n1.vy -= fy;
+      n2.vx += fx; n2.vy += fy;
+    }
+  }
+  links.forEach(l => {
+    if (l.s.opT === 0 && l.t.opT === 0) return;
+    let dx = l.t.x - l.s.x, dy = l.t.y - l.s.y;
+    const d = Math.sqrt(dx*dx + dy*dy) || 1;
+    const f = (d - linkDist(l)) * 0.14 * a;
+    const fx = dx/d * f, fy = dy/d * f;
+    l.s.vx += fx; l.s.vy += fy;
+    l.t.vx -= fx; l.t.vy -= fy;
+  });
+  const mobile = W <= 640;
+  const cx = mobile ? W / 2 : W * (panelOpen ? 0.42 : 0.5);
+  const cy = mobile && panelOpen ? H * 0.28 : H / 2;
+  act.forEach(n => {
+    const pull = mobile && panelOpen
+      ? (n.depth === 0 ? 0.12 : 0.02)
+      : (n.depth === 0 ? 0.03 : 0.004);
+    n.vx += (cx - n.x) * pull * a;
+    n.vy += (cy - n.y) * pull * a;
+    n.vx *= 0.8; n.vy *= 0.8;
+    if (n.fx != null) { n.x = n.fx; n.y = n.fy; n.vx = 0; n.vy = 0; }
+    else { n.x += n.vx; n.y += n.vy; }
+  });
+  const now = performance.now();
+  TREE.forEach(n => {
+    if (now < n.opDelay) return;
+    n.op += (n.opT - n.op) * 0.07;
+    if (Math.abs(n.op - n.opT) < 0.01) n.op = n.opT;
+  });
+}
+
+/* ============ render ============ */
+function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+let colors = {};
+function refreshColors() {
+  colors = { bg: cssVar("--bg"), fg: cssVar("--fg"), mid: cssVar("--mid"), faint: cssVar("--faint") };
+}
+refreshColors();
+
+let hovered = null;
+const NODE_R = { 0: 5.5, 1: 4, 2: 3.5, 3: 3 };
+
+function draw() {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  links.forEach(l => {
+    const op = Math.min(l.s.op, l.t.op);
+    if (op < 0.02) return;
+    ctx.beginPath();
+    ctx.moveTo(l.s.x, l.s.y);
+    ctx.lineTo(l.t.x, l.t.y);
+    ctx.globalAlpha = op * 0.9;
+    if (l.t.depth >= 2) { ctx.setLineDash([4, 5]); ctx.strokeStyle = colors.mid; }
+    else { ctx.setLineDash([]); ctx.strokeStyle = colors.fg; }
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+  ctx.setLineDash([]);
+  ctx.globalAlpha = 1;
+
+  // label anti-overlap: keep boxes of already-drawn labels, nudge later ones down
+  const placed = [];
+  const hitLabel = a => placed.some(b =>
+    a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y);
+
+  TREE.forEach(n => {
+    if (n.op < 0.02) return;
+    const isHovered = n === hovered;
+    const isCurrent = n === current;
+    const r = NODE_R[n.depth] * (isHovered ? 1.25 : 1);
+
+    ctx.globalAlpha = n.op;
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+    if (n.href || (n.depth >= 2 && !n.children.length && !n.body)) {
+      ctx.fillStyle = colors.bg; ctx.fill();
+      ctx.strokeStyle = colors.fg; ctx.lineWidth = 1.2; ctx.stroke();
+    } else {
+      ctx.fillStyle = colors.fg; ctx.fill();
+    }
+    if (isCurrent) {
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, r + 4, 0, Math.PI * 2);
+      ctx.strokeStyle = colors.mid; ctx.lineWidth = 1; ctx.stroke();
+    }
+
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.font = `500 12.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif`;
+    const lbl = nLabel(n);
+    const tw = ctx.measureText(lbl).width;
+    let ly = n.y + r + 8;
+    const lbox = { x: n.x - tw/2 - 3, y: ly - 2, w: tw + 6, h: 16 };
+    let tries = 0;
+    while (hitLabel(lbox) && tries < 5) { ly += 15; lbox.y = ly - 2; tries++; }
+    if (tries > 0) {                    // label pushed away → faint tether to its node
+      ctx.globalAlpha = n.op * 0.5;
+      ctx.strokeStyle = colors.faint; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(n.x, n.y + r + 2); ctx.lineTo(n.x, ly - 2); ctx.stroke();
+      ctx.globalAlpha = n.op;
+    }
+    ctx.fillStyle = colors.bg;
+    ctx.fillRect(lbox.x, lbox.y, lbox.w, lbox.h);
+    ctx.fillStyle = colors.fg;
+    ctx.fillText(lbl, n.x, ly);
+    placed.push(lbox);
+
+    const subT = nSub(n);
+    if (subT && (isHovered || isCurrent || n.depth === 0)) {
+      ctx.font = `400 10px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif`;
+      const sw = ctx.measureText(subT.toUpperCase()).width;
+      const sy = ly + 16;
+      const sbox = { x: n.x - sw/2 - 3, y: sy - 2, w: sw + 6, h: 14 };
+      ctx.fillStyle = colors.bg;
+      ctx.fillRect(sbox.x, sbox.y, sbox.w, sbox.h);
+      ctx.fillStyle = colors.mid;
+      ctx.fillText(subT.toUpperCase(), n.x, sy);
+      placed.push(sbox);
+    }
+    ctx.globalAlpha = 1;
+  });
+}
+
+function loop() { tick(); draw(); requestAnimationFrame(loop); }
+loop();
+
+/* ============ interaction ============ */
+let dragNode = null, moved = false;
+let lastP = { x: 0, y: 0 };
+
+function pick(px, py, rad = 18) {
+  let best = null, bestD = Infinity;
+  TREE.forEach(n => {
+    if (n.op < 0.5) return;
+    if (n.leaf) return;                 // decorative endpoints (skills) are not clickable
+    const dx = n.x - px, dy = n.y - py;
+    const d = Math.sqrt(dx*dx + dy*dy);
+    if (d < rad && d < bestD) { best = n; bestD = d; }
+  });
+  return best;
+}
+
+let touchInput = false;
+canvas.addEventListener("pointerdown", e => {
+  canvas.setPointerCapture(e.pointerId);
+  moved = false;
+  touchInput = e.pointerType === "touch";
+  lastP = { x: e.clientX, y: e.clientY };
+  const n = pick(e.clientX, e.clientY, touchInput ? 30 : 18);   // fingers need a bigger hit target
+  if (n) { dragNode = n; n.fx = n.x; n.fy = n.y; }
+});
+
+canvas.addEventListener("pointermove", e => {
+  if (dragNode) {
+    if (Math.abs(e.clientX - lastP.x) + Math.abs(e.clientY - lastP.y) > (touchInput ? 9 : 3)) moved = true;
+    if (moved) { dragNode.fx = e.clientX; dragNode.fy = e.clientY; alpha = Math.max(alpha, 0.3); }
+  } else {
+    const n = pick(e.clientX, e.clientY);
+    if (n !== hovered) hovered = n;
+    canvas.style.cursor = n ? "pointer" : "default";
+  }
+});
+
+function endPointer() {
+  if (dragNode) {
+    const n = dragNode;
+    n.fx = null; n.fy = null;
+    dragNode = null;
+    if (!moved) clickNode(n);
+  } else if (!moved) {
+    // Clicking empty space only exits "show everything"; it never resets the view.
+    if (showAll) { showAll = false; setView(current); }
+  }
+}
+canvas.addEventListener("pointerup", endPointer);
+canvas.addEventListener("pointercancel", endPointer);
+
+function clickNode(n) {
+  hideHint();
+  if (n.href) { window.open(n.href, "_blank"); return; }
+  showAll = false;
+  if (n === current) { setView(null); closePanel(); return; }
+  if (n === nodeById.azat) { setView(null); openPanel(n); return; }
+  const target = n.panelOf ? nodeById[n.panelOf] : n;
+  setView(n);
+  openPanel(target);
+}
+
+/* ============ panel + widgets ============ */
+const panel = document.getElementById("panel");
+let widgetCleanup = null;
+let panelNode = null;
+
+function openPanel(n) {
+  if (!n.body) return;
+  if (widgetCleanup) { widgetCleanup(); widgetCleanup = null; }
+  panelNode = n;
+  document.getElementById("panelKicker").textContent = nKick(n);
+  document.getElementById("panelTitle").textContent = nLabel(n);
+  document.getElementById("panelSub").textContent = (nSub(n) || "").toUpperCase();
+  const body = document.getElementById("panelBody");
+  body.innerHTML = nBody(n);
+  if (n.widget && WIDGETS[n.widget]) widgetCleanup = WIDGETS[n.widget](body, n) || null;
+  panel.classList.add("open");
+  panelOpen = true;
+  alpha = Math.max(alpha, 0.4);
+}
+function closePanel() {
+  if (widgetCleanup) { widgetCleanup(); widgetCleanup = null; }
+  panel.classList.remove("open");
+  panelOpen = false;
+  panelNode = null;
+  alpha = Math.max(alpha, 0.4);
+}
+document.getElementById("panelClose").addEventListener("click", () => { closePanel(); setView(null); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { showAll = false; closePanel(); setView(null); }
+  if (e.key === "e" || e.key === "E") {
+    hideHint();
+    showAll = !showAll;
+    applyVisible(computeVisible(current));
+  }
+});
+
+/* ---- widget: stack dot bars ---- */
+const SKILLS = [
+  ["Python", 6], ["SQL", 6], ["Tableau", 6], ["Airflow", 5], ["AI / LLM", 4],
+  ["Docker", 3], ["BigQuery", 3], ["Power BI", 3], ["Looker Studio", 3], ["Redash", 3],
+];
+const WIDGETS = {
+  stack(body) {
+    const list = body.querySelector(".stack-list");
+    const notes = uiT().skillNotes;
+    const timers = [];
+    SKILLS.forEach(([name, yrs], i) => {
+      const note = notes[name] || "";
+      const row = document.createElement("div");
+      row.className = "skill-row";
+      const dots = Array.from({length: 6}, (_, k) =>
+        `<i class="${k < yrs ? "on" : ""}" style="transition-delay:${k*50}ms"></i>`).join("");
+      row.innerHTML = `<span class="skill-name">${name}</span>
+        <span class="skill-dots">${dots}</span>
+        <span class="skill-note">${note}</span>`;
+      list.appendChild(row);
+      timers.push(setTimeout(() => row.classList.add("shown"), 150 + i * 70));
+    });
+    return () => timers.forEach(clearTimeout);
+  },
+
+  /* ---- widget: dashboards tiles ---- */
+  dash(body) {
+    const grid = body.querySelector(".dash-grid");
+    // Honest: the four teams the dashboards served + what they tracked.
+    // The sparkline shapes are decorative (not real values).
+    const sparks = [[4,7,5,9,8,12,10,14],[6,5,8,7,10,9,13,14],[8,6,9,7,8,11,10,12],[3,5,4,8,7,10,12,14]];
+    uiT().dash.forEach(([name, note], idx) => {
+      const spark = sparks[idx];
+      const tile = document.createElement("div");
+      tile.className = "dash-tile";
+      const pts = spark.map((v, i) => `${i * (100/7)},${22 - v * 1.4}`).join(" ");
+      tile.innerHTML = `<h4>${name}</h4>
+        <div class="dash-note">${note}</div>
+        <svg viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="${pts}"/></svg>`;
+      grid.appendChild(tile);
+    });
+  },
+
+  /* ---- widget: education sketches (hand-drawn per place) ---- */
+  sketch(body, n) {
+    const holder = body.querySelector(".sketch-holder");
+    const S = {
+      // MSU main building on Vorobyovy Gory — stepped tower, spire, star
+      msu: `<svg class="sketch-svg" viewBox="0 0 260 130" preserveAspectRatio="xMidYMax meet">
+        <g class="fl">
+          <rect x="20" y="100" width="52" height="20"/><rect x="188" y="100" width="52" height="20"/>
+          <rect x="70" y="86" width="34" height="34"/><rect x="156" y="86" width="34" height="34"/>
+          <rect x="100" y="66" width="60" height="54"/>
+          <rect x="110" y="50" width="40" height="16"/>
+          <rect x="118" y="40" width="24" height="10"/>
+          <rect x="124" y="28" width="12" height="12"/>
+          <polygon points="126,28 130,12 134,28"/>
+          <polygon points="130,1 131.7,4.3 135,6 131.7,7.7 130,11 128.3,7.7 125,6 128.3,4.3"/>
+        </g>
+        <g class="mid"><line x1="112" y1="74" x2="112" y2="118"/><line x1="130" y1="74" x2="130" y2="118"/><line x1="148" y1="74" x2="148" y2="118"/></g>
+        <line class="ln" x1="12" y1="120.5" x2="248" y2="120.5"/>
+      </svg>`,
+      // Yandex Practicum — Data Engineering: source → ETL gear → warehouse
+      practicum: `<svg class="sketch-svg" viewBox="0 0 260 130" preserveAspectRatio="xMidYMid meet">
+        <ellipse class="ln" cx="45" cy="48" rx="20" ry="7"/>
+        <path class="ln" d="M25 48 V83 A20 7 0 0 0 65 83 V48"/>
+        <path class="ln" d="M67 66 H106"/><polygon class="fl" points="106,66 100,63 100,69"/>
+        <g transform="translate(130,66)">
+          <circle class="ln" r="12"/><circle class="fl" r="3.5"/>
+          <g class="ln">
+            <line x1="12" y1="0" x2="18" y2="0"/><line x1="8.49" y1="8.49" x2="12.7" y2="12.7"/>
+            <line x1="0" y1="12" x2="0" y2="18"/><line x1="-8.49" y1="8.49" x2="-12.7" y2="12.7"/>
+            <line x1="-12" y1="0" x2="-18" y2="0"/><line x1="-8.49" y1="-8.49" x2="-12.7" y2="-12.7"/>
+            <line x1="0" y1="-12" x2="0" y2="-18"/><line x1="8.49" y1="-8.49" x2="12.7" y2="-12.7"/>
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/>
+          </g>
+        </g>
+        <path class="ln" d="M150 66 H190"/><polygon class="fl" points="190,66 184,63 184,69"/>
+        <ellipse class="ln" cx="215" cy="48" rx="20" ry="6"/>
+        <path class="ln" d="M195 48 V86 A20 6 0 0 0 235 86 V48"/>
+        <path class="mid" d="M195 62 A20 6 0 0 0 235 62"/><path class="mid" d="M195 74 A20 6 0 0 0 235 74"/>
+        <g fill="var(--mid)" font-size="8.5" text-anchor="middle" style="text-transform:uppercase;letter-spacing:.05em">
+          <text x="45" y="104">Source</text><text x="130" y="104">ETL · Airflow</text><text x="215" y="104">Warehouse</text>
+        </g>
+      </svg>`,
+      // Karpov Courses — Data Analysis: bars + distribution curve
+      karpov: `<svg class="sketch-svg" viewBox="0 0 260 130" preserveAspectRatio="xMidYMid meet">
+        <g class="fl">
+          <rect x="40" y="65" width="20" height="35"/><rect x="68" y="42" width="20" height="58"/>
+          <rect x="96" y="22" width="20" height="78"/><rect x="124" y="30" width="20" height="70"/>
+          <rect x="152" y="52" width="20" height="48"/><rect x="180" y="72" width="20" height="28"/>
+          <rect x="208" y="84" width="20" height="16"/>
+        </g>
+        <path class="mid" d="M35 94 C 85 90, 100 22, 128 22 C 165 22, 180 90, 228 94"/>
+        <line class="ln" x1="30" y1="100.5" x2="234" y2="100.5"/>
+        <line class="ln" x1="30" y1="18" x2="30" y2="100.5"/>
+      </svg>`,
+    };
+    holder.innerHTML = S[n.sketch] || "";
+  },
+
+  /* ---- widget: A/B test simulation ---- */
+  ab(body) {
+    const cv = body.querySelector(".ab-wrap canvas");
+    const nEl = body.querySelector(".ab-n");
+    const pEl = body.querySelector(".ab-p");
+    const vEl = body.querySelector(".ab-verdict");
+    const btn = body.querySelector(".ab-btn");
+    const AB = uiT().ab;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let rafId = null, running = false;
+
+    function fit() {
+      const w = cv.clientWidth || 310;
+      cv.width = w * dpr; cv.height = 150 * dpr;
+    }
+
+    function run() {
+      fit();
+      if (rafId) cancelAnimationFrame(rafId);
+      const c = cv.getContext("2d");
+      const w = cv.width / dpr, h = 150;
+      const pA = 0.052, pB = 0.059;
+      const T = 240;                  // frames
+      let f = 0;
+      const histA = [], histB = [];
+      let sA = 0, sB = 0, n = 0;
+      running = true;
+      vEl.textContent = "";
+
+      function frame() {
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+        c.clearRect(0, 0, w, h);
+        // axes
+        c.strokeStyle = colors.faint; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(0, h - 18); c.lineTo(w, h - 18); c.stroke();
+
+        if (f < T) {
+          const batch = 90;
+          for (let i = 0; i < batch; i++) {
+            n++;
+            if (Math.random() < pA) sA++;
+            if (Math.random() < pB) sB++;
+          }
+          histA.push(sA / n); histB.push(sB / n);
+          f++;
+        }
+        // p-value: fake but monotone-ish decay tied to progress
+        const prog = f / T;
+        const pv = Math.max(0.0004, 0.9 * Math.pow(1 - prog, 3) + 0.02 * (1 - prog));
+        nEl.textContent = (n * 2).toLocaleString("en-US");
+        pEl.textContent = pv < 0.001 ? "<0.001" : pv.toFixed(3);
+        const sig = pv < 0.05;
+        if (sig) vEl.innerHTML = AB.verdict;
+
+        const plot = (hist, dash) => {
+          if (hist.length < 2) return;
+          c.beginPath();
+          c.setLineDash(dash);
+          const y0 = 0.03, y1 = 0.08;
+          hist.forEach((v, i) => {
+            const x = (i / (T - 1)) * w;
+            const y = h - 18 - ((v - y0) / (y1 - y0)) * (h - 34);
+            i === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+          });
+          c.strokeStyle = colors.fg; c.lineWidth = 1.3;
+          c.stroke();
+          c.setLineDash([]);
+        };
+        plot(histA, [4, 4]);   // control: dashed
+        plot(histB, []);       // variant: solid
+
+        // legend
+        c.font = `10px -apple-system, sans-serif`;
+        c.fillStyle = colors.mid;
+        c.textAlign = "left"; c.textBaseline = "top";
+        c.fillText(AB.legendA, 4, 4);
+        c.fillText(AB.legendB, 4, 17);
+
+        if (f < T) rafId = requestAnimationFrame(frame);
+        else running = false;
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+
+    btn.addEventListener("click", run);
+    run();
+    return () => { if (rafId) cancelAnimationFrame(rafId); };
+  },
+
+  /* ---- widget: LLM lead pipeline ---- */
+  llm(body) {
+    const cv = body.querySelector(".llm-wrap canvas");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = cv.clientWidth || 310, h = 120;
+    cv.width = w * dpr; cv.height = h * dpr;
+    const c = cv.getContext("2d");
+    const box = { x: w/2 - 26, y: h/2 - 14, w: 52, h: 28 };
+    const LL = uiT().llm;
+    let parts = [];
+    let last = 0, rafId = null;
+
+    function spawn() {
+      parts.push({ x: -4, y: h/2 + (Math.random() - 0.5) * 50, t: 0, good: Math.random() < 0.6 });
+    }
+    function frame(ts) {
+      if (ts - last > 380) { spawn(); last = ts; }
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.clearRect(0, 0, w, h);
+
+      // labels
+      c.font = `9.5px -apple-system, sans-serif`;
+      c.fillStyle = colors.mid; c.textAlign = "left"; c.textBaseline = "middle";
+      c.fillText(LL.leads, 4, 12);
+      c.textAlign = "right";
+      c.fillText(LL.qualified, w - 4, 16);
+      c.fillText(LL.rejected, w - 4, h - 12);
+
+      // LLM box
+      c.strokeStyle = colors.fg; c.lineWidth = 1.2;
+      c.strokeRect(box.x, box.y, box.w, box.h);
+      c.fillStyle = colors.fg;
+      c.textAlign = "center";
+      c.font = `600 10.5px -apple-system, sans-serif`;
+      c.fillText(LL.box, w/2, h/2);
+
+      parts.forEach(p => {
+        p.t += 0.008;
+        let x, y;
+        if (p.t < 0.5) {
+          const q = p.t / 0.5;
+          x = -4 + (box.x - (-4)) * q;
+          y = p.y + (h/2 - p.y) * q;
+        } else {
+          const q = (p.t - 0.5) / 0.5;
+          const ty = p.good ? 28 : h - 24;
+          x = box.x + box.w + (w - 14 - (box.x + box.w)) * q;
+          y = h/2 + (ty - h/2) * q;
+        }
+        c.beginPath();
+        c.arc(x, y, 3, 0, Math.PI * 2);
+        if (p.t < 0.5 || p.good) { c.fillStyle = colors.fg; c.fill(); }
+        else { c.fillStyle = colors.bg; c.fill(); c.strokeStyle = colors.mid; c.lineWidth = 1; c.stroke(); }
+      });
+      parts = parts.filter(p => p.t < 1);
+      rafId = requestAnimationFrame(frame);
+    }
+    rafId = requestAnimationFrame(frame);
+    return () => { if (rafId) cancelAnimationFrame(rafId); };
+  },
+
+  /* ---- widget: about facts counters ---- */
+  facts(body) {
+    const row = body.querySelector(".fact-row");
+    const vals = [[5, "+"], [12, "+"], [22, "%"], [10, "%"]];
+    const labels = uiT().facts;
+    const ids = [];
+    vals.forEach(([val, suffix], idx) => {
+      const label = labels[idx];
+      const el = document.createElement("div");
+      el.className = "fact";
+      el.innerHTML = `<b>0</b><span>${label}</span>`;
+      row.appendChild(el);
+      const numEl = el.querySelector("b");
+      const t0 = performance.now(), dur = 800;
+      function step(t) {
+        const p = Math.min((t - t0) / dur, 1);
+        const e = 1 - Math.pow(1 - p, 3);
+        numEl.textContent = Math.round(val * e) + (p === 1 ? suffix : "");
+        if (p < 1) ids.push(requestAnimationFrame(step));
+      }
+      ids.push(requestAnimationFrame(step));
+    });
+    return () => ids.forEach(cancelAnimationFrame);
+  },
+
+  /* ---- widget: experience vertical timeline ---- */
+  xp(body) {
+    const wrap = body.querySelector(".xp-line");
+    // Newest first (top) → oldest (bottom). Localized in I18N[lang].ui.xp
+    const items = uiT().xp;
+    const timers = [];
+    items.forEach(([year, role, org], i) => {
+      const hollow = (i === 0);   // top = current role, open dot = still ongoing
+      const el = document.createElement("div");
+      el.className = "xp-item" + (hollow ? " hollow" : "");
+      el.innerHTML = `<div class="xp-year">${year}</div><div class="xp-role">${role}</div><div class="xp-org">${org}</div>`;
+      wrap.appendChild(el);
+      timers.push(setTimeout(() => el.classList.add("shown"), 200 + i * 160));
+    });
+    return () => timers.forEach(clearTimeout);
+  },
+
+  /* ---- widget: tech radar (quarter) ---- */
+  radar(body) {
+    const holder = body.querySelector(".radar-holder");
+    const W = 310, H = 170, cx = 8, cy = H - 8;
+    const rn = uiT().radarRings, dl = uiT().radarDots;
+    const rings = [[62, rn[0]], [110, rn[1]], [158, rn[2]]];
+    // Technology directions the radar tracked, placed by maturity ring.
+    const dots = [   // [radius, angleDeg from x-axis, label, filled(=adopted)]
+      [40, 56, dl[0], true],
+      [48, 20, dl[1], true],
+      [92, 60, dl[2], false],
+      [96, 26, dl[3], false],
+      [142, 52, dl[4], false],
+      [146, 18, dl[5], false],
+    ];
+    let svg = `<svg class="radar-svg" viewBox="0 0 ${W} ${H}">`;
+    rings.forEach(([r, name]) => {
+      svg += `<path d="M ${cx + r} ${cy} A ${r} ${r} 0 0 0 ${cx} ${cy - r}" fill="none" stroke="var(--faint)" stroke-width="1" ${name !== "adopt" ? 'stroke-dasharray="3 4"' : ""}/>`;
+      svg += `<text x="${cx + r - 4}" y="${cy - 6}" text-anchor="end" font-size="8.5" fill="var(--mid)">${name}</text>`;
+    });
+    dots.forEach(([r, a, label, filled], i) => {
+      const x = cx + r * Math.cos(a * Math.PI / 180);
+      const y = cy - r * Math.sin(a * Math.PI / 180);
+      svg += `<circle cx="${x}" cy="${y}" r="3.5" ${filled ? 'fill="var(--fg)"' : 'fill="var(--bg)" stroke="var(--fg)" stroke-width="1.2"'}>
+        <animate attributeName="opacity" from="0" to="1" dur="0.4s" begin="${0.15 + i * 0.12}s" fill="freeze"/></circle>`;
+      svg += `<text x="${x + 7}" y="${y + 3}" font-size="9" fill="var(--fg)" opacity="0">${label}
+        <animate attributeName="opacity" from="0" to="1" dur="0.4s" begin="${0.25 + i * 0.12}s" fill="freeze"/></text>`;
+    });
+    svg += `</svg>`;
+    holder.innerHTML = svg;
+  },
+
+  /* ---- widget: telegram data flow ---- */
+  tgflow(body) {
+    const cv = body.querySelector(".tg-wrap canvas");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = cv.clientWidth || 310, h = 110;
+    cv.width = w * dpr; cv.height = h * dpr;
+    const c = cv.getContext("2d");
+    const TG = uiT().tg;
+    const stages = TG.stages;
+    const bw = 58, bh = 24;
+    const xs = stages.map((_, i) => 10 + i * ((w - 20 - bw) / (stages.length - 1)));
+    const yMid = h / 2;
+    let parts = [], last = 0, rafId = null;
+
+    function frame(ts) {
+      if (ts - last > 500) { parts.push({ t: 0, off: (Math.random() - 0.5) * 8 }); last = ts; }
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.clearRect(0, 0, w, h);
+
+      // connecting line
+      c.strokeStyle = colors.faint; c.lineWidth = 1;
+      c.setLineDash([3, 4]);
+      c.beginPath(); c.moveTo(xs[0] + bw, yMid); c.lineTo(xs[3], yMid); c.stroke();
+      c.setLineDash([]);
+
+      // boxes
+      stages.forEach((s, i) => {
+        const x = xs[i];
+        c.strokeStyle = colors.fg; c.lineWidth = 1.1;
+        if (i === 0 || i === 3) { c.fillStyle = colors.fg; c.fillRect(x, yMid - bh/2, bw, bh); }
+        else c.strokeRect(x, yMid - bh/2, bw, bh);
+        c.font = `600 8.5px -apple-system, sans-serif`;
+        c.textAlign = "center"; c.textBaseline = "middle";
+        c.fillStyle = (i === 0 || i === 3) ? colors.bg : colors.fg;
+        c.fillText(s, x + bw/2, yMid);
+      });
+
+      // particles between boxes
+      const x0 = xs[0] + bw, x1 = xs[3];
+      parts.forEach(p => {
+        p.t += 0.006;
+        const x = x0 + (x1 - x0) * p.t;
+        // skip drawing inside boxes
+        const inBox = stages.some((_, i) => i > 0 && i < 3 && x > xs[i] - 4 && x < xs[i] + bw + 4);
+        if (!inBox) {
+          c.beginPath();
+          c.arc(x, yMid + p.off, 2.5, 0, Math.PI * 2);
+          c.fillStyle = colors.fg; c.fill();
+        }
+      });
+      parts = parts.filter(p => p.t < 1);
+
+      // labels
+      c.font = `9px -apple-system, sans-serif`;
+      c.fillStyle = colors.mid; c.textAlign = "left"; c.textBaseline = "top";
+      c.fillText(TG.left, xs[0], yMid + bh/2 + 6);
+      c.textAlign = "right";
+      c.fillText(TG.right, xs[3] + bw, yMid + bh/2 + 6);
+
+      rafId = requestAnimationFrame(frame);
+    }
+    rafId = requestAnimationFrame(frame);
+    return () => { if (rafId) cancelAnimationFrame(rafId); };
+  },
+
+  /* ---- widget: contact (copy + QR) ---- */
+  contact(body) {
+    body.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const write = navigator.clipboard
+          ? navigator.clipboard.writeText(btn.dataset.copy)
+          : Promise.reject();
+        write.catch(() => {
+          const ta = document.createElement("textarea");
+          ta.value = btn.dataset.copy;
+          document.body.appendChild(ta); ta.select();
+          document.execCommand("copy"); ta.remove();
+        }).finally(() => {
+          const U = uiT();
+          btn.textContent = U.copied; btn.classList.add("done");
+          setTimeout(() => { btn.textContent = U.copy; btn.classList.remove("done"); }, 1600);
+        });
+      });
+    });
+    // QR (precomputed vCard matrix)
+    const holder = body.querySelector(".qr-svg");
+    const n = QR.length, cell = 2;
+    let rects = "";
+    for (let y = 0; y < n; y++)
+      for (let x = 0; x < n; x++)
+        if (QR[y][x] === "1") rects += `<rect x="${x*cell}" y="${y*cell}" width="${cell}" height="${cell}"/>`;
+    holder.innerHTML = `<svg viewBox="0 0 ${n*cell} ${n*cell}" shape-rendering="crispEdges"><g fill="var(--fg)">${rects}</g></svg>`;
+  },
+
+  /* ---- widget: tokyo route + JLPT ---- */
+  tokyo(body) {
+    const el = body.querySelector(".tokyo-widget");
+    const TK = uiT().tokyo;
+    el.innerHTML = `
+      <svg class="tokyo-svg" viewBox="0 0 310 110">
+        <path id="route" d="M 30 78 Q 155 8 280 78" fill="none"
+          stroke="var(--mid)" stroke-width="1" stroke-dasharray="3 5"/>
+        <circle cx="30" cy="78" r="4" fill="var(--bg)" stroke="var(--fg)" stroke-width="1.3"/>
+        <circle cx="280" cy="78" r="4" fill="var(--fg)"/>
+        <circle r="3" fill="var(--fg)">
+          <animateMotion dur="5s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#route"/>
+          </animateMotion>
+        </circle>
+        <text x="30" y="96" text-anchor="middle" font-size="9.5" fill="var(--mid)"
+          style="letter-spacing:0.05em">${TK.from}</text>
+        <text x="280" y="96" text-anchor="middle" font-size="9.5" fill="var(--fg)"
+          font-weight="600">${TK.to}</text>
+        <text x="155" y="30" text-anchor="middle" font-size="9" fill="var(--mid)">2026</text>
+      </svg>
+      <div class="jlpt">
+        <div class="jlpt-step"><span class="jlpt-dot filled"></span><span class="jlpt-line"></span></div>
+        <div class="jlpt-step"><span class="jlpt-dot filled"></span><span class="jlpt-line"></span></div>
+        <div class="jlpt-step"><span class="jlpt-dot filled now"></span><span class="jlpt-line"></span></div>
+        <div class="jlpt-step"><span class="jlpt-dot"></span><span class="jlpt-line"></span></div>
+        <div class="jlpt-step"><span class="jlpt-dot"></span></div>
+      </div>
+      <div class="jlpt-labels"><span>N5</span><span>N4</span><b>N3</b><span>N2</span><span>N1</span></div>
+      <div class="w-caption">${TK.caption}</div>`;
+  },
+};
+
+/* ============ QR: vCard, precomputed ============ */
+const QR = ["1111111000010011100111110010011111111100101111111","1000001010001111001010010111101001011111101000001","1011101010101011110110111101000001011001101011101","1011101001100010001000000100010000000101001011101","1011101011100110001110111111011111001000001011101","1000001010101110010010100011000011100110001000001","1111111010101010101010101010101010101010101111111","0000000011110001101001100011011010011111100000000","1101001101000101001011111111110100001010001110110","0011010100100111011000001000000011001000010111100","0110111011101111001010001100000010110101000101011","1011000100110011010101011011110011101001110010010","0100011110110010101010111111111111101001000110111","0011010110100100000111100001110100110001100011110","0111001111010100011010010001100010001110011010001","1010110010101010100010010100101110111111101010001","1000011001110011111100011010010011101000110110011","0011010101001101011011101111010100010010000000110","0110111011111100110110011000010100010000100010011","0010100101101010111110101011111000001000000001111","1001001100011111100100101011110100001001001001010","0101100011010101010100010001000100000101000100110","1011111111101001000010111110011010101110111110011","1001100010110011001111100010110101001010100011010","1101101010111111011000101010100111111111101011011","1101100010110010111101100011110100101100100011010","0001111111010001111010111110010011000010111110011","0000010010001001000111001101110000011110100000000","0101001101101110001110111110010011111100010001010","1011110111001010110001110111110100001010111011100","1011101000100010010000000110100000000011111010011","0101000011011100001110111000001011011101001000111","1101111111011100001111010100101100001000011000011","1110000101011110001100000000110000001000111000011","1010101011110000110110111010010000101101011100111","1001100010110101101000000110110111011010010110011","1100101101011101110110010011111011111000011100110","0111000001010001110001010100000010100100001101010","0100011111101011101100011101010101011000101000101","0111000111110001011101000110100111011111101000010","1110001111000011101110111110000011011010111111111","0000000010010100001011100011100010001010100011001","1111111010000011101111101011110101010000101011011","1000001000001101100011100011001111010111100010101","1011101001111000111000111111110100001011111110111","1011101011001000100010011010000010011100110000011","1011101000000000110100011100100000100001010010000","1000001010011110101000001010110100001000110010000","1111111010100010011011110010111010101001101011011"];
+
+/* ============ breadcrumbs ============ */
+const crumbsEl = document.getElementById("crumbs");
+function updateCrumbs() {
+  if (!current) { crumbsEl.classList.remove("show"); return; }
+  const path = ancestors(current).reverse();   // azat ... current
+  crumbsEl.innerHTML = path.map((n, i) => {
+    const last = i === path.length - 1;
+    return `<span class="${last ? "here" : ""}" data-id="${n.id}">${n.id === "azat" ? uiT().index : nLabel(n)}</span>${last ? "" : "<i>/</i>"}`;
+  }).join("");
+  crumbsEl.classList.add("show");
+  crumbsEl.querySelectorAll("span:not(.here)").forEach(s => {
+    s.addEventListener("click", () => {
+      const n = nodeById[s.dataset.id];
+      if (n === nodeById.azat) { setView(null); closePanel(); }
+      else clickNode(n);
+    });
+  });
+}
+
+/* ============ two-city clocks ============ */
+const clocksEl = document.getElementById("clocks");
+function tickClocks() {
+  const fmt = tz => new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(new Date());
+  clocksEl.innerHTML = `BEG <b>${fmt("Europe/Belgrade")}</b> · TYO <b>${fmt("Asia/Tokyo")}</b>`;
+}
+tickClocks();
+setInterval(tickClocks, 15000);
+
+/* ============ mobile index (like the reference) ============ */
+function buildMobileIndex() {
+  const mi = document.getElementById("mobileIndex");
+  mi.innerHTML = "";
+  nodeById.azat.children.forEach(hub => {
+    const group = document.createElement("div");
+    group.className = "mi-group";
+    const h = document.createElement("div");
+    h.className = "mi-hub";
+    h.textContent = nLabel(hub);
+    h.addEventListener("click", () => openPanel(hub));
+    group.appendChild(h);
+    hub.children.forEach(ch => {
+      const item = document.createElement("div");
+      item.className = "mi-item";
+      item.innerHTML = `<span class="t">${nLabel(ch)}</span><span class="s">${nSub(ch) || ""}</span>`;
+      item.addEventListener("click", () => {
+        if (ch.href) { window.open(ch.href, "_blank"); return; }
+        openPanel(ch);
+      });
+      group.appendChild(item);
+      // one more level (projects under companies)
+      ch.children.forEach(gc => {
+        const sub = document.createElement("div");
+        sub.className = "mi-item";
+        sub.style.paddingLeft = "28px";
+        sub.innerHTML = `<span class="t">${nLabel(gc)}</span><span class="s">${nSub(gc) || ""}</span>`;
+        sub.addEventListener("click", () => openPanel(gc));
+        group.appendChild(sub);
+      });
+    });
+    mi.appendChild(group);
+  });
+}
+buildMobileIndex();
+
+/* ============ hint ============ */
+const hint = document.getElementById("hint");
+let hintHidden = false;
+function hideHint() { if (!hintHidden) { hint.style.opacity = 0; hintHidden = true; } }
+setTimeout(hideHint, 12000);
+
+/* ============ theme ============ */
+const root = document.documentElement;
+const saved = store.get("theme");
+if (saved) root.setAttribute("data-theme", saved);
+else if (window.matchMedia("(prefers-color-scheme: dark)").matches) root.setAttribute("data-theme", "dark");
+refreshColors();
+
+document.getElementById("themeToggle").addEventListener("click", () => {
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  store.set("theme", next);
+  const start = performance.now();
+  const step = () => { refreshColors(); if (performance.now() - start < 500) requestAnimationFrame(step); };
+  step();
+});
+
+/* ============ language ============ */
+const idSubEl = document.getElementById("idSub");
+const langButtons = document.querySelectorAll("#lang button");
+function applyLangStatic() {
+  const u = uiT();
+  idSubEl.innerHTML = u.idSub;
+  if (!hintHidden) hint.textContent = u.hint;
+  langButtons.forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  document.documentElement.setAttribute("lang", lang);
+  updateViewLabel();
+}
+function setLang(l) {
+  if (!I18N[l] || l === lang) return;
+  lang = l;
+  store.set("lang", l);
+  applyLangStatic();
+  buildMobileIndex();
+  updateCrumbs();
+  if (panelOpen && panelNode) openPanel(panelNode);   // re-render current panel in new language
+  alpha = Math.max(alpha, 0.6);
+}
+langButtons.forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+/* ============ mobile: graph <-> list toggle ============ */
+const VIEW_LABELS = { en: ["List", "Graph"], ru: ["Список", "Граф"], ja: ["リスト", "グラフ"] };
+const viewToggle = document.getElementById("viewToggle");
+function updateViewLabel() {
+  const m = VIEW_LABELS[lang] || VIEW_LABELS.en;
+  viewToggle.textContent = document.body.classList.contains("show-list") ? m[1] : m[0];
+}
+viewToggle.addEventListener("click", () => {
+  const listMode = document.body.classList.toggle("show-list");
+  updateViewLabel();
+  if (!listMode) alpha = Math.max(alpha, 0.7);   // wake the sim when returning to the graph
+});
+
+applyLangStatic();
+
+/* ============ start ============ */
+setView(null);
+</script>
+</body>
+</html>
