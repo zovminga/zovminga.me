@@ -181,8 +181,27 @@
   .dash-num { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .dash-delta { font-size: 9.5px; color: var(--mid); margin-left: 4px; }
   .dash-note { font-size: 10px; color: var(--fg); line-height: 1.35; }
-  .dash-tile svg { display: block; margin-top: 6px; width: 100%; height: 22px; opacity: 0.5; }
-  .dash-tile polyline { fill: none; stroke: var(--mid); stroke-width: 1.2; }
+  .dash-tile svg { display: block; margin-top: 6px; width: 100%; height: 25px; opacity: 0.62; overflow: visible; }
+  .dash-chart .line {
+    fill: none; stroke: var(--mid); stroke-width: 1.3;
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+    animation: dashLine 1.4s ease forwards;
+  }
+  .dash-chart .bar {
+    fill: var(--mid); transform-box: fill-box; transform-origin: center bottom;
+    animation: dashBar 0.7s cubic-bezier(.2,.8,.2,1) both;
+    animation-delay: var(--delay);
+  }
+  .dash-chart .donut-value {
+    fill: none; stroke: var(--mid); stroke-width: 3;
+    stroke-dasharray: 0 50; transform-origin: center;
+    animation: dashDonut 1.2s ease forwards;
+  }
+  .dash-chart .dot { fill: var(--mid); animation: dashDot 1.8s ease-in-out infinite; animation-delay: var(--delay); }
+  @keyframes dashLine { to { stroke-dashoffset: 0; } }
+  @keyframes dashBar { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+  @keyframes dashDonut { to { stroke-dasharray: 34 50; } }
+  @keyframes dashDot { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.2); } }
 
   /* education sketches */
   .sketch-holder { display: flex; justify-content: center; }
@@ -211,6 +230,30 @@
 
   /* llm pipeline */
   .llm-wrap canvas { display: block; width: 100%; height: 120px; }
+
+  /* project flow mini-visualizations */
+  .mini-viz svg { display: block; width: 100%; height: 122px; }
+  .mini-viz .wire {
+    fill: none; stroke: var(--mid); stroke-width: 1;
+    stroke-dasharray: 3 4;
+  }
+  .mini-viz .box { fill: var(--panel-bg); stroke: var(--fg); stroke-width: 1; }
+  .mini-viz .node { fill: var(--fg); }
+  .mini-viz .node-open { fill: var(--panel-bg); stroke: var(--fg); stroke-width: 1.2; }
+  .mini-viz text {
+    fill: var(--mid); font: 9px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    text-anchor: middle; letter-spacing: .04em;
+  }
+  .mini-viz .strong { fill: var(--fg); font-weight: 600; }
+  .mini-viz .compact { font-size: 7.5px; letter-spacing: .02em; }
+  .mini-viz .pulse { transform-box: fill-box; transform-origin: center; animation: miniPulse 2s ease-in-out infinite; }
+  .mini-viz .knowledge { animation: knowledgeLine 2.4s ease-in-out infinite; }
+  @keyframes miniPulse { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.25); } }
+  @keyframes knowledgeLine { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .mini-viz .pulse, .mini-viz .knowledge { animation: none; }
+    .mini-viz animateMotion { display: none; }
+  }
 
   /* tokyo */
   .tokyo-svg { display: block; width: 100%; height: 110px; }
@@ -450,14 +493,14 @@ const TREE = [
 
   { id:"gazprom", label:"Gazprom Neft", sub:"Upstream · 2020 — 2022", parent:"experience", from:2020,
     kicker:"Experience",
-    body:`<p>Junior → Strategy / Digital Innovations Analyst. Contributed to <b>3+ R&amp;D projects</b> with ~$300k potential impact; supervised 2 analysts and led a ~4-person R&amp;D team.</p>
-      <p class="g">Click the <b>Tech Radar</b> node for the technology-scouting work.</p>` },
+    body:`<p>Junior → Strategy / Digital Innovations Analyst across technology scouting, R&amp;D delivery and team development in Upstream.</p>
+      <p class="g">Click the project nodes for details.</p>` },
 
   { id:"llm", label:"LLM scoring", sub:"Automation", parent:"propellerads", from:2024,
     kicker:"Selected work", widget:"llm",
     body:`<p>LLM pipeline that qualifies advertiser leads automatically for 4 sales teams.</p>
       <div class="widget llm-wrap"><canvas></canvas></div>
-      <div class="w-caption">Manual qualification −2 hrs/day (−22%) · illustrative flow</div>` },
+      <div class="w-caption">Feature-based advertiser score → LLM qualification · manual work −2 hrs/day (−22%)</div>` },
 
   { id:"telegram", label:"Telegram pipeline", sub:"~10% of profit", parent:"propellerads", from:2023,
     kicker:"Selected work", widget:"tgflow",
@@ -471,9 +514,9 @@ const TREE = [
       <div class="widget dash-grid"></div>
       <div class="w-caption">Domains I built dashboards for</div>` },
 
-  { id:"abtests", label:"A/B tests", sub:"12+ end to end", parent:"propellerads", from:2022,
+  { id:"abtests", label:"A/B tests", sub:"30+ end to end", parent:"propellerads", from:2022,
     kicker:"Selected work", widget:"ab",
-    body:`<p>Hypothesis → metric → analysis → interpretation. 12+ experiments end to end.</p>
+    body:`<p>Hypothesis → metric → analysis → interpretation. 30+ experiments end to end.</p>
       <div class="widget ab-wrap">
         <canvas></canvas>
         <div class="ab-stats">
@@ -484,11 +527,29 @@ const TREE = [
         <button class="ab-btn">Run test again</button>
       </div>` },
 
+  { id:"mcp", label:"MCP integrations", sub:"Tableau · Claude · data Q&A", parent:"propellerads", from:2025,
+    kicker:"Selected work", widget:"projectflow",
+    body:`<p>Built <b>MCP skills</b> that connect Claude to Tableau data sources, translating users' natural-language questions into data-backed insights directly in their workflow.</p>
+      <div class="widget mini-viz"></div>
+      <p class="g">Question → skill call → Tableau data → grounded insight.</p>` },
+
   { id:"techradar", label:"Tech Radar", sub:"Digital-tech maturity", parent:"gazprom", from:2021,
     kicker:"Selected work", widget:"radar",
     body:`<p>Helped build an internal <b>Tech Radar</b> — a tool that scored digital technologies by <b>market maturity</b> and the company's organisational readiness across the Upstream division.</p>
       <div class="widget radar-holder"></div>
       <div class="w-caption">Maturity: assess → trial → adopt · built with Python + Tableau / Qlik Sense</div>` },
+
+  { id:"rndprojects", label:"R&D Projects", sub:"3+ · ~$300k potential", parent:"gazprom", from:2020,
+    kicker:"Selected work", widget:"projectflow",
+    body:`<p>Contributed to <b>3+ R&amp;D projects</b> across the Upstream division, with approximately <b>$300k in potential impact</b>.</p>
+      <div class="widget mini-viz"></div>
+      <p class="g">Worked from research and opportunity assessment through project delivery.</p>` },
+
+  { id:"mentorship", label:"Mentorship", sub:"2 analysts · ~4-person team", parent:"gazprom", from:2021,
+    kicker:"Selected work", widget:"projectflow",
+    body:`<p>Supervised <b>2 analysts</b> and led an approximately <b>4-person R&amp;D team</b>.</p>
+      <div class="widget mini-viz"></div>
+      <p class="g">Combined analytical delivery with review, coordination and knowledge sharing.</p>` },
 
   { id:"stack", label:"Stack", sub:"Daily tools", parent:"azat", from:2020,
     kicker:"Section", widget:"stack",
@@ -583,7 +644,10 @@ const I18N = {
       facts: ["years","A/B tests","time saved","profit stream"],
       radarRings: ["adopt","trial","assess"],
       radarDots: ["BI · Analytics","Data platform","ML / CV","IoT sensors","Digital twins","Autonomous / UAV"],
-      llm: { leads:"LEADS", qualified:"QUALIFIED", rejected:"REJECTED", box:"LLM" },
+      llm: { leads:"LEADS", features:"FEATURE SCORE", qualified:"QUALIFIED", rejected:"REJECTED", box:"LLM" },
+      mcpFlow: { question:"USER QUESTION", claude:"CLAUDE", skills:"MCP SKILLS", tableau:"TABLEAU", dataSource:"DATA SOURCE", insight:"INSIGHT" },
+      rndFlow: { stages:["RESEARCH","VALIDATE","DELIVER"], impact:"~$300K POTENTIAL" },
+      mentorFlow: { lead:"LEAD", analysts:"2 ANALYSTS", team:"~4-PERSON TEAM" },
       tg: { stages:["TG APPS","PARSER","DWH","TABLEAU"], left:"app market", right:"~10% of profit" },
       ab: { legendA:"- - control A", legendB:"— variant B", verdict:"<b>significant ✓</b> B wins +13%" },
       tokyo: { from:"BELGRADE", to:"TOKYO", caption:"Japanese — JLPT progress · currently N3, learning" },
@@ -593,7 +657,7 @@ const I18N = {
   },
   ru: {
     kick: { About:"О себе", Section:"Раздел", Experience:"Опыт", "Selected work":"Избранное", Education:"Образование", Relocation:"Переезд", Status:"Статус" },
-    labels: { experience:"Опыт", gazprom:"Газпром нефть", llm:"LLM-скоринг", telegram:"Telegram-пайплайн", dashboards:"Дашборды", abtests:"A/B-тесты", stack:"Стек", education:"Образование", msu:"МГУ", practicum:"Яндекс Практикум", relocation:"Переезд", tokyo:"Токио 2026", eu:"ЕС", contact:"Контакты" },
+    labels: { experience:"Опыт", gazprom:"Газпром нефть", llm:"LLM-скоринг", telegram:"Telegram-пайплайн", dashboards:"Дашборды", abtests:"A/B-тесты", mcp:"MCP-интеграции", techradar:"Tech Radar", rndprojects:"R&D-проекты", mentorship:"Менторство", stack:"Стек", education:"Образование", msu:"МГУ", practicum:"Яндекс Практикум", relocation:"Переезд", tokyo:"Токио 2026", eu:"ЕС", contact:"Контакты" },
     ui: {
       idSub: `Senior Data / Product Analyst<br>Сербия`,
       hint: "Нажми на узел · клавиша E — показать всё",
@@ -604,7 +668,10 @@ const I18N = {
       facts: ["лет","A/B-тестов","экономия времени","доля прибыли"],
       radarRings: ["внедр.","пилот","оценка"],
       radarDots: ["BI · Аналитика","Data-платформа","ML / CV","IoT-сенсоры","Цифровые двойники","Автономность / БПЛА"],
-      llm: { leads:"ЛИДЫ", qualified:"КВАЛИФ.", rejected:"ОТКАЗ", box:"LLM" },
+      llm: { leads:"ЛИДЫ", features:"СКОРИНГ ФИЧЕЙ", qualified:"КВАЛИФ.", rejected:"ОТКАЗ", box:"LLM" },
+      mcpFlow: { question:"ВОПРОС", claude:"CLAUDE", skills:"MCP-НАВЫКИ", tableau:"TABLEAU", dataSource:"ИСТОЧНИК ДАННЫХ", insight:"ИНСАЙТ" },
+      rndFlow: { stages:["ИССЛЕДОВАНИЕ","ПРОВЕРКА","РЕАЛИЗАЦИЯ"], impact:"ПОТЕНЦИАЛ ~$300K" },
+      mentorFlow: { lead:"ЛИД", analysts:"2 АНАЛИТИКА", team:"КОМАНДА ~4" },
       tg: { stages:["TG APPS","ПАРСЕР","DWH","TABLEAU"], left:"рынок приложений", right:"~10% прибыли" },
       ab: { legendA:"- - контроль A", legendB:"— вариант B", verdict:"<b>значимо ✓</b> B выигрывает +13%" },
       tokyo: { from:"БЕЛГРАД", to:"ТОКИО", caption:"Японский — прогресс JLPT · сейчас N3, учу" },
@@ -617,18 +684,18 @@ const I18N = {
       <div class="widget xp-line"></div>` },
       propellerads: { sub:"AdTech · 2022 — наст.", body:`<p>Senior Data Analyst с 2024, Middle 2022–2024. Один из крупнейших трафик-провайдеров мира — <b>1B+ аудитории в месяц</b>.</p>
       <p class="g">Кликай по узлам проектов для деталей.</p>` },
-      gazprom: { sub:"Upstream · 2020 — 2022", body:`<p>Junior → аналитик по стратегии / цифровым инновациям. Участвовал в <b>3+ R&amp;D-проектах</b> с потенциальным эффектом ~$300k; курировал 2 аналитиков и вёл команду ~4 человек на R&amp;D.</p>
-      <p class="g">Кликни узел <b>Tech Radar</b> — про технологический скаутинг.</p>` },
+      gazprom: { sub:"Upstream · 2020 — 2022", body:`<p>Junior → аналитик по стратегии / цифровым инновациям: технологический скаутинг, R&amp;D-проекты и развитие команды в Upstream.</p>
+      <p class="g">Кликни узлы проектов для деталей.</p>` },
       llm: { sub:"Автоматизация", body:`<p>LLM-пайплайн, который автоматически квалифицирует лидов-рекламодателей для 4 команд продаж.</p>
       <div class="widget llm-wrap"><canvas></canvas></div>
-      <div class="w-caption">Ручная квалификация −2 ч/день (−22%) · схема иллюстративна</div>` },
+      <div class="w-caption">Скоринг рекламодателей по фичам → LLM-квалификация · ручная работа −2 ч/день (−22%)</div>` },
       telegram: { sub:"~10% прибыли", body:`<p>Пайплайн по рынку Telegram-приложений + дашборд Tableau, поддерживающий поток, дающий <b>~10% прибыли компании</b>.</p>
       <div class="widget tg-wrap"><canvas></canvas></div>
       <div class="w-caption">Поток данных · иллюстративно</div>` },
       dashboards: { sub:"Фин · Продукт · Мкт · Продажи", body:`<p>Экосистема дашбордов Tableau, собранная <b>с нуля</b> на SQL-пайплайнах для четырёх команд.</p>
       <div class="widget dash-grid"></div>
       <div class="w-caption">Домены, для которых делал дашборды</div>` },
-      abtests: { sub:"12+ end-to-end", body:`<p>Гипотеза → метрика → анализ → интерпретация. 12+ экспериментов от и до.</p>
+      abtests: { sub:"30+ end-to-end", body:`<p>Гипотеза → метрика → анализ → интерпретация. 30+ экспериментов от и до.</p>
       <div class="widget ab-wrap">
         <canvas></canvas>
         <div class="ab-stats">
@@ -638,9 +705,18 @@ const I18N = {
         </div>
         <button class="ab-btn">Прогнать тест ещё раз</button>
       </div>` },
+      mcp: { sub:"Tableau · Claude · вопросы к данным", body:`<p>Создал <b>MCP-навыки</b>, связывающие Claude с источниками данных Tableau и превращающие вопросы пользователей на естественном языке в основанные на данных инсайты прямо в их рабочем процессе.</p>
+      <div class="widget mini-viz"></div>
+      <p class="g">Вопрос → вызов навыка → данные Tableau → обоснованный инсайт.</p>` },
       techradar: { sub:"Зрелость цифр. технологий", body:`<p>Помогал строить внутренний <b>Tech Radar</b> — инструмент, оценивающий цифровые технологии по <b>рыночной зрелости</b> и организационной готовности компании в блоке Upstream.</p>
       <div class="widget radar-holder"></div>
       <div class="w-caption">Зрелость: оценка → пилот → внедрение · на Python + Tableau / Qlik Sense</div>` },
+      rndprojects: { sub:"3+ · потенциал ~$300k", body:`<p>Участвовал в <b>3+ R&amp;D-проектах</b> блока Upstream с потенциальным эффектом около <b>$300k</b>.</p>
+      <div class="widget mini-viz"></div>
+      <p class="g">От исследования и оценки возможностей до реализации проектов.</p>` },
+      mentorship: { sub:"2 аналитика · команда ~4", body:`<p>Курировал <b>2 аналитиков</b> и вёл R&amp;D-команду примерно из <b>4 человек</b>.</p>
+      <div class="widget mini-viz"></div>
+      <p class="g">Совмещал аналитическую работу с ревью, координацией и обменом знаниями.</p>` },
       stack: { sub:"Ежедневные инструменты", body:`<div class="widget stack-list"></div>
       <div class="w-caption">Точки ≈ относительный уровень</div>` },
       python: { sub:"ETL · LLM-пайплайны" }, sql: { sub:"Vertica · PG · CH · MS" }, tableau: { sub:"Дашборды" }, airflow: { sub:"Оркестрация" }, llmtools: { sub:"Автоматизация" },
@@ -673,7 +749,7 @@ const I18N = {
   },
   ja: {
     kick: { About:"プロフィール", Section:"セクション", Experience:"経験", "Selected work":"主な仕事", Education:"学歴", Relocation:"移住", Status:"ステータス" },
-    labels: { experience:"経験", llm:"LLM スコアリング", telegram:"Telegram パイプライン", dashboards:"ダッシュボード", abtests:"A/Bテスト", stack:"スタック", education:"学歴", relocation:"移住", tokyo:"東京 2026", uk:"英国", contact:"連絡先" },
+    labels: { experience:"経験", llm:"LLM スコアリング", telegram:"Telegram パイプライン", dashboards:"ダッシュボード", abtests:"A/Bテスト", mcp:"MCP 連携", techradar:"Tech Radar", rndprojects:"R&D プロジェクト", mentorship:"メンタリング", stack:"スタック", education:"学歴", relocation:"移住", tokyo:"東京 2026", uk:"英国", contact:"連絡先" },
     ui: {
       idSub: `シニア データ / プロダクトアナリスト<br>セルビア`,
       hint: "ノードをクリック · Eキーで全体表示",
@@ -684,7 +760,10 @@ const I18N = {
       facts: ["年の経験","A/Bテスト","時間削減","利益ストリーム"],
       radarRings: ["採用","試行","評価"],
       radarDots: ["BI・分析","データ基盤","ML / CV","IoT センサー","デジタルツイン","自律 / UAV"],
-      llm: { leads:"リード", qualified:"適格", rejected:"却下", box:"LLM" },
+      llm: { leads:"リード", features:"特徴量スコア", qualified:"適格", rejected:"却下", box:"LLM" },
+      mcpFlow: { question:"ユーザーの質問", claude:"CLAUDE", skills:"MCP スキル", tableau:"TABLEAU", dataSource:"データソース", insight:"インサイト" },
+      rndFlow: { stages:["調査","検証","実行"], impact:"潜在効果 約$300K" },
+      mentorFlow: { lead:"リード", analysts:"アナリスト2名", team:"約4名のチーム" },
       tg: { stages:["TGアプリ","パーサー","DWH","TABLEAU"], left:"アプリ市場", right:"利益の約10%" },
       ab: { legendA:"- - 対照 A", legendB:"— 検証 B", verdict:"<b>有意 ✓</b> B が +13% で勝利" },
       tokyo: { from:"ベオグラード", to:"東京", caption:"日本語 — JLPT 進捗 · 現在 N3、学習中" },
@@ -697,18 +776,18 @@ const I18N = {
       <div class="widget xp-line"></div>` },
       propellerads: { sub:"AdTech · 2022 — 現在", body:`<p>2024年からシニア、2022–2024はミドル。世界最大級のトラフィックプロバイダ — <b>月間10億人以上</b>。</p>
       <p class="g">詳細はプロジェクトのノードをクリック。</p>` },
-      gazprom: { sub:"Upstream · 2020 — 2022", body:`<p>ジュニア → 戦略 / デジタル革新アナリスト。<b>3件以上の R&amp;D</b>（潜在効果 約$300k）に貢献。アナリスト2名を指導し、約4名の R&amp;D チームを牽引。</p>
-      <p class="g">技術スカウティングは <b>Tech Radar</b> ノードをクリック。</p>` },
+      gazprom: { sub:"Upstream · 2020 — 2022", body:`<p>ジュニア → 戦略 / デジタル革新アナリスト。Upstream の技術スカウティング、R&amp;D 実行、チーム育成を担当。</p>
+      <p class="g">詳細はプロジェクトのノードをクリック。</p>` },
       llm: { sub:"自動化", body:`<p>広告主リードを4つの営業チーム向けに自動で選別する LLM パイプライン。</p>
       <div class="widget llm-wrap"><canvas></canvas></div>
-      <div class="w-caption">手動選別を 1日あたり −2時間（−22%）· フローはイメージ</div>` },
+      <div class="w-caption">特徴量スコア → LLM 選別 · 手動作業を1日 −2時間（−22%）</div>` },
       telegram: { sub:"利益の約10%", body:`<p>Telegram アプリ市場のパイプライン + Tableau ダッシュボード。<b>会社利益の約10%</b>を生む事業を支援。</p>
       <div class="widget tg-wrap"><canvas></canvas></div>
       <div class="w-caption">データフロー · イメージ</div>` },
       dashboards: { sub:"財務・プロダクト・マーケ・営業", body:`<p>SQL パイプライン上に <b>ゼロから</b>構築した4チーム向けの Tableau ダッシュボード群。</p>
       <div class="widget dash-grid"></div>
       <div class="w-caption">ダッシュボードを作った領域</div>` },
-      abtests: { sub:"12件以上を一気通貫", body:`<p>仮説 → 指標 → 分析 → 解釈。12件以上の実験を一気通貫で。</p>
+      abtests: { sub:"30件以上を一気通貫", body:`<p>仮説 → 指標 → 分析 → 解釈。30件以上の実験を一気通貫で。</p>
       <div class="widget ab-wrap">
         <canvas></canvas>
         <div class="ab-stats">
@@ -718,9 +797,18 @@ const I18N = {
         </div>
         <button class="ab-btn">もう一度テスト</button>
       </div>` },
+      mcp: { sub:"Tableau · Claude · データ Q&A", body:`<p>Claude と Tableau データソースを接続する <b>MCP スキル</b>を構築し、自然言語の質問をデータに基づくインサイトへ変換。</p>
+      <div class="widget mini-viz"></div>
+      <p class="g">質問 → スキル呼び出し → Tableau データ → 根拠あるインサイト。</p>` },
       techradar: { sub:"デジタル技術の成熟度", body:`<p>社内 <b>Tech Radar</b> の構築を支援 — デジタル技術を<b>市場成熟度</b>と自社の準備状況で評価するツール（Upstream 部門）。</p>
       <div class="widget radar-holder"></div>
       <div class="w-caption">成熟度：評価 → 試行 → 採用 · Python + Tableau / Qlik Sense</div>` },
+      rndprojects: { sub:"3件以上 · 潜在効果 約$300k", body:`<p>Upstream 部門の <b>3件以上の R&amp;D プロジェクト</b>に貢献。潜在効果は約 <b>$300k</b>。</p>
+      <div class="widget mini-viz"></div>
+      <p class="g">調査・機会評価からプロジェクト実行まで担当。</p>` },
+      mentorship: { sub:"アナリスト2名 · 約4名のチーム", body:`<p><b>アナリスト2名</b>を指導し、約<b>4名の R&amp;D チーム</b>を牽引。</p>
+      <div class="widget mini-viz"></div>
+      <p class="g">分析実務に加え、レビュー、調整、知識共有を担当。</p>` },
       stack: { sub:"日常のツール", body:`<div class="widget stack-list"></div>
       <div class="w-caption">ドット ≈ 相対的な習熟度</div>` },
       python: { sub:"ETL・LLM パイプライン" }, sql: { sub:"Vertica・PG・CH・MS" }, tableau: { sub:"ダッシュボード" }, airflow: { sub:"オーケストレーション" }, llmtools: { sub:"自動化" },
@@ -1120,16 +1208,35 @@ const WIDGETS = {
   dash(body) {
     const grid = body.querySelector(".dash-grid");
     // Honest: the four teams the dashboards served + what they tracked.
-    // The sparkline shapes are decorative (not real values).
-    const sparks = [[4,7,5,9,8,12,10,14],[6,5,8,7,10,9,13,14],[8,6,9,7,8,11,10,12],[3,5,4,8,7,10,12,14]];
+    // Chart shapes are decorative and deliberately use no invented values.
+    const charts = [
+      `<svg class="dash-chart" viewBox="0 0 100 25" preserveAspectRatio="none">
+        <path class="line" pathLength="1" d="M2 21 C14 18,18 20,28 13 S45 16,55 9 S72 12,98 3"/>
+      </svg>`,
+      `<svg class="dash-chart" viewBox="0 0 100 25" preserveAspectRatio="none">
+        <rect class="bar" style="--delay:.05s" x="8" y="13" width="12" height="10"/>
+        <rect class="bar" style="--delay:.15s" x="30" y="8" width="12" height="15"/>
+        <rect class="bar" style="--delay:.25s" x="52" y="11" width="12" height="12"/>
+        <rect class="bar" style="--delay:.35s" x="74" y="3" width="12" height="20"/>
+      </svg>`,
+      `<svg class="dash-chart" viewBox="0 0 100 25">
+        <circle cx="50" cy="12.5" r="8" fill="none" stroke="var(--faint)" stroke-width="3"/>
+        <circle class="donut-value" cx="50" cy="12.5" r="8" transform="rotate(-90 50 12.5)"/>
+      </svg>`,
+      `<svg class="dash-chart" viewBox="0 0 100 25">
+        <circle class="dot" style="--delay:0s" cx="12" cy="18" r="2.2"/>
+        <circle class="dot" style="--delay:.25s" cx="31" cy="12" r="2.8"/>
+        <circle class="dot" style="--delay:.5s" cx="50" cy="16" r="2.1"/>
+        <circle class="dot" style="--delay:.75s" cx="69" cy="7" r="3"/>
+        <circle class="dot" style="--delay:1s" cx="88" cy="4" r="2.4"/>
+      </svg>`
+    ];
     uiT().dash.forEach(([name, note], idx) => {
-      const spark = sparks[idx];
       const tile = document.createElement("div");
       tile.className = "dash-tile";
-      const pts = spark.map((v, i) => `${i * (100/7)},${22 - v * 1.4}`).join(" ");
       tile.innerHTML = `<h4>${name}</h4>
         <div class="dash-note">${note}</div>
-        <svg viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="${pts}"/></svg>`;
+        ${charts[idx]}`;
       grid.appendChild(tile);
     });
   },
@@ -1288,7 +1395,8 @@ const WIDGETS = {
     const w = cv.clientWidth || 310, h = 120;
     cv.width = w * dpr; cv.height = h * dpr;
     const c = cv.getContext("2d");
-    const box = { x: w/2 - 26, y: h/2 - 14, w: 52, h: 28 };
+    const featureBox = { x: w * 0.30 - 39, y: h/2 - 14, w: 78, h: 28 };
+    const llmBox = { x: w * 0.66 - 22, y: h/2 - 14, w: 44, h: 28 };
     const LL = uiT().llm;
     let parts = [];
     let last = 0, rafId = null;
@@ -1309,30 +1417,42 @@ const WIDGETS = {
       c.fillText(LL.qualified, w - 4, 16);
       c.fillText(LL.rejected, w - 4, h - 12);
 
-      // LLM box
+      // Feature scoring first, then LLM qualification.
       c.strokeStyle = colors.fg; c.lineWidth = 1.2;
-      c.strokeRect(box.x, box.y, box.w, box.h);
+      c.strokeRect(featureBox.x, featureBox.y, featureBox.w, featureBox.h);
+      c.strokeRect(llmBox.x, llmBox.y, llmBox.w, llmBox.h);
       c.fillStyle = colors.fg;
       c.textAlign = "center";
+      let featureFont = 8.5;
+      c.font = `600 ${featureFont}px -apple-system, sans-serif`;
+      while (c.measureText(LL.features).width > featureBox.w - 10 && featureFont > 6.5) {
+        featureFont -= 0.5;
+        c.font = `600 ${featureFont}px -apple-system, sans-serif`;
+      }
+      c.fillText(LL.features, featureBox.x + featureBox.w/2, h/2);
       c.font = `600 10.5px -apple-system, sans-serif`;
-      c.fillText(LL.box, w/2, h/2);
+      c.fillText(LL.box, llmBox.x + llmBox.w/2, h/2);
 
       parts.forEach(p => {
-        p.t += 0.008;
+        p.t += 0.0065;
         let x, y;
-        if (p.t < 0.5) {
-          const q = p.t / 0.5;
-          x = -4 + (box.x - (-4)) * q;
+        if (p.t < 0.32) {
+          const q = p.t / 0.32;
+          x = -4 + (featureBox.x + 4) * q;
           y = p.y + (h/2 - p.y) * q;
+        } else if (p.t < 0.64) {
+          const q = (p.t - 0.32) / 0.32;
+          x = featureBox.x + featureBox.w + (llmBox.x - featureBox.x - featureBox.w) * q;
+          y = h/2;
         } else {
-          const q = (p.t - 0.5) / 0.5;
+          const q = (p.t - 0.64) / 0.36;
           const ty = p.good ? 28 : h - 24;
-          x = box.x + box.w + (w - 14 - (box.x + box.w)) * q;
+          x = llmBox.x + llmBox.w + (w - 14 - llmBox.x - llmBox.w) * q;
           y = h/2 + (ty - h/2) * q;
         }
         c.beginPath();
         c.arc(x, y, 3, 0, Math.PI * 2);
-        if (p.t < 0.5 || p.good) { c.fillStyle = colors.fg; c.fill(); }
+        if (p.t < 0.64 || p.good) { c.fillStyle = colors.fg; c.fill(); }
         else { c.fillStyle = colors.bg; c.fill(); c.strokeStyle = colors.mid; c.lineWidth = 1; c.stroke(); }
       });
       parts = parts.filter(p => p.t < 1);
@@ -1345,7 +1465,7 @@ const WIDGETS = {
   /* ---- widget: about facts counters ---- */
   facts(body) {
     const row = body.querySelector(".fact-row");
-    const vals = [[5, "+"], [12, "+"], [22, "%"], [10, "%"]];
+    const vals = [[5, "+"], [30, "+"], [22, "%"], [10, "%"]];
     const labels = uiT().facts;
     const ids = [];
     vals.forEach(([val, suffix], idx) => {
@@ -1382,6 +1502,71 @@ const WIDGETS = {
       timers.push(setTimeout(() => el.classList.add("shown"), 200 + i * 160));
     });
     return () => timers.forEach(clearTimeout);
+  },
+
+  /* ---- widget: MCP, R&D and mentorship flows ---- */
+  projectflow(body, n) {
+    const holder = body.querySelector(".mini-viz");
+    if (!holder) return;
+
+    if (n.id === "mcp") {
+      const t = uiT().mcpFlow;
+      holder.innerHTML = `<svg viewBox="0 0 320 122" role="img" aria-label="${t.question} → Claude → ${t.skills} → Tableau → ${t.insight}">
+        <path class="wire" d="M78 27 H124 M196 27 H240 M160 41 V58 L127 81 M166 96 H202"/>
+        <path class="wire" d="M254 81 C226 58 204 57 160 41"/>
+        <rect class="box" x="6" y="12" width="72" height="30"/>
+        <rect class="box" x="124" y="12" width="72" height="30"/>
+        <rect class="box" x="240" y="12" width="74" height="30"/>
+        <rect class="box" x="88" y="81" width="78" height="30"/>
+        <rect class="box" x="202" y="78" width="105" height="36"/>
+        <text class="strong compact" x="42" y="30">${t.question}</text>
+        <text class="strong" x="160" y="30">${t.claude}</text>
+        <text class="strong" x="277" y="30">${t.insight}</text>
+        <text class="strong compact" x="127" y="99">${t.skills}</text>
+        <text class="strong" x="254" y="94">${t.tableau}</text>
+        <text class="compact" x="254" y="106">${t.dataSource}</text>
+        <circle class="node" r="3">
+          <animateMotion path="M42 27 H160 V58 L127 96 H254" dur="3.5s" repeatCount="indefinite"/>
+        </circle>
+        <circle class="node-open" r="3">
+          <animateMotion path="M254 96 C226 58 204 57 160 27 H277" begin="-1.75s" dur="3.5s" repeatCount="indefinite"/>
+        </circle>
+      </svg>`;
+      return;
+    }
+
+    if (n.id === "rndprojects") {
+      const t = uiT().rndFlow;
+      holder.innerHTML = `<svg viewBox="0 0 320 122" role="img" aria-label="${t.stages.join(" → ")}">
+        <text class="strong" x="284" y="14">${t.impact}</text>
+        <path class="wire" d="M44 62 H276"/>
+        ${t.stages.map((label, i) => {
+          const x = 48 + i * 112;
+          return `<circle class="node-open pulse" style="animation-delay:${i * .35}s" cx="${x}" cy="62" r="8"/>
+            <text class="strong" x="${x}" y="88">${label}</text>`;
+        }).join("")}
+        <circle class="node" r="3">
+          <animateMotion path="M48 62 H272" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <circle class="node" r="2.5">
+          <animateMotion path="M48 62 H272" begin="-1.5s" dur="3s" repeatCount="indefinite"/>
+        </circle>
+      </svg>`;
+      return;
+    }
+
+    const t = uiT().mentorFlow;
+    holder.innerHTML = `<svg viewBox="0 0 320 122" role="img" aria-label="${t.lead} → ${t.analysts} → ${t.team}">
+      <path class="wire knowledge" d="M160 25 L100 62 M160 25 L220 62 M100 62 L42 103 M100 62 L118 103 M220 62 L202 103 M220 62 L278 103"/>
+      <circle class="node pulse" cx="160" cy="25" r="6"/>
+      <circle class="node-open pulse" style="animation-delay:.35s" cx="100" cy="62" r="6"/>
+      <circle class="node-open pulse" style="animation-delay:.55s" cx="220" cy="62" r="6"/>
+      <circle class="node" cx="42" cy="103" r="3.5"/><circle class="node" cx="118" cy="103" r="3.5"/>
+      <circle class="node" cx="202" cy="103" r="3.5"/><circle class="node" cx="278" cy="103" r="3.5"/>
+      <text class="strong" x="160" y="12">${t.lead}</text>
+      <text x="160" y="60">${t.analysts}</text>
+      <text x="160" y="118">${t.team}</text>
+    </svg>`;
   },
 
   /* ---- widget: tech radar (quarter) ---- */
