@@ -2,15 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Azat Mingazov — Data / Product Analyst</title>
 <meta name="description" content="Senior Data Analyst / Product Analyst. 6+ years of full-cycle analytics: SQL, Python, Airflow, A/B tests, Tableau. Works with AI agents daily and writes the team's agent playbooks. Based in Serbia, open to JP / EU / UK / KR / US.">
 <meta property="og:title" content="Azat Mingazov — Data / Product Analyst">
 <meta property="og:description" content="6+ years of full-cycle analytics: SQL / Python / Airflow pipelines, A/B tests, Tableau dashboards. Works with AI agents daily and writes the team's agent playbooks. Based in Serbia, open to JP / EU / UK / KR / US.">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://zovminga.me/">
+<meta property="og:image" content="https://zovminga.me/preview.png">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="420">
+<meta property="og:image:alt" content="Azat Mingazov — portfolio shown as a node graph">
+<meta name="twitter:image" content="https://zovminga.me/preview.png">
+<link rel="canonical" href="https://zovminga.me/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Azat Mingazov — Data / Product Analyst">
-<meta name="twitter:description" content="Full-cycle analytics · A/B tests · dashboards · LLM automation. Based in Serbia, open to JP / EU / UK.">
+<meta name="twitter:description" content="6+ years of full-cycle analytics: SQL / Python / Airflow, A/B tests, Tableau. Works with AI agents daily and writes the team's agent playbooks. Based in Serbia, open to JP / EU / UK / KR / US.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cline x1='16' y1='16' x2='27' y2='7' stroke='%23111' stroke-width='1.5'/%3E%3Cline x1='16' y1='16' x2='6' y2='10' stroke='%23111' stroke-width='1.5'/%3E%3Cline x1='16' y1='16' x2='22' y2='27' stroke='%23111' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23111'/%3E%3Ccircle cx='27' cy='7' r='3' fill='%23111'/%3E%3Ccircle cx='6' cy='10' r='3' fill='%23111'/%3E%3Ccircle cx='22' cy='27' r='3' fill='%23111'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -281,6 +288,34 @@
   }
   .jlpt-labels b { color: var(--fg); }
 
+  /* текст для поиска и скринридеров: в потоке документа, но не на экране */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* виджет: 12 шагов протокола, две роли */
+  .rsteps { margin-top: 12px; }
+  .rs-role {
+    display: flex; align-items: baseline; gap: 8px;
+    font-size: 9.5px; letter-spacing: 0.06em; color: var(--mid);
+  }
+  .rs-role b { color: var(--fg); font-weight: 600; letter-spacing: 0.08em; }
+  .rs-track { display: flex; gap: 3px; margin: 7px 0; }
+  .rs-cell {
+    flex: 1; height: 14px; border: 1px solid var(--faint); border-radius: 2px;
+    position: relative; overflow: hidden;
+  }
+  .rs-cell::after {
+    content: ""; position: absolute; inset: 0; background: var(--fg);
+    opacity: 0; transition: opacity 0.25s ease;
+  }
+  .rs-cell.lit::after { opacity: 0.85; }
+  .rs-nums {
+    display: flex; justify-content: space-between;
+    font-size: 9px; color: var(--mid); letter-spacing: 0.04em;
+  }
+
   /* breadcrumbs */
   #crumbs {
     margin-top: 10px;
@@ -482,6 +517,8 @@
   </div>
 </noscript>
 
+<div id="docIndex" class="sr-only"></div>
+
 <aside id="panel">
   <button id="panelClose" aria-label="Close">×</button>
   <div class="kicker" id="panelKicker"></div>
@@ -560,8 +597,9 @@ const TREE = [
       <p class="g">22 datasources published in 2026 · each ships with a set of test questions that must pass before release.</p>` },
 
   { id:"research", label:"Research framework", sub:"12-step protocol", parent:"propellerads", from:2026,
-    kicker:"Selected work",
+    kicker:"Selected work", widget:"rsteps",
     body:`<p>Writing the team's research framework — a 12-step protocol where the analyst sets the design and methodology, and the agent does the computation, the search and the write-up.</p>
+      <div class="widget rsteps"></div>
       <p class="g">Plus a knowledge page, every fact in it checked against the data, that the agent reads before a task and adds to after.</p>` },
 
   { id:"techradar", label:"Tech Radar", sub:"Digital-tech maturity", parent:"gazprom", from:2021,
@@ -677,6 +715,7 @@ const I18N = {
     kick: { About:"About", Section:"Section", Experience:"Experience", "Selected work":"Selected work", Education:"Education", Relocation:"Relocation", Status:"Status" },
     ui: {
       idSub: `Senior Data Analyst / Product Analyst<br>Serbia`,
+      docTitle: "Azat Mingazov — Data / Product Analyst",
       hint: "Click a node · press E for everything",
       index: "Index",
       skillNotes: { "Python":"ETL, LLM pipelines","SQL":"Vertica · PG · CH · MS","Tableau":"Dashboards","Airflow":"DAGs, backfills","AI / LLM":"Automation","Claude Code":"Daily driver","Cursor":"Editor","MCP":"Data for agents","Langfuse":"Model call cost","n8n":"Alerts, mailouts","Docker":"Deploys","BigQuery":"GCP warehouse","Power BI":"Reports","Looker Studio":"Reports","Redash":"Ad-hoc SQL" },
@@ -692,6 +731,7 @@ const I18N = {
       tg: { stages:["TG APPS","PARSER","DWH","TABLEAU"], left:"app market", right:"~10% of profit" },
       ab: { legendA:"- - control A", legendB:"— variant B", verdict:"<b>significant ✓</b> B wins +13%" },
       tokyo: { from:"BELGRADE", to:"TOKYO", caption:"Japanese — JLPT progress · currently N4, learning" },
+      rsteps: { analyst:"ANALYST", analystOwns:"design · scope · methodology", agent:"AGENT", agentOwns:"computation · search · write-up", caption:"12 steps · the agent reads the lessons page before a task and adds to it after" },
       copy: "copy", copied: "copied ✓",
     },
     nodes: {}
@@ -701,6 +741,7 @@ const I18N = {
     labels: { experience:"Опыт", gazprom:"Газпром нефть", llm:"LLM-скоринг", telegram:"Telegram-пайплайн", dashboards:"Дашборды", abtests:"A/B-тесты", mcp:"MCP-интеграции", techradar:"Tech Radar", rndprojects:"R&D-проекты", mentorship:"Менторство", stack:"Стек", education:"Образование", msu:"МГУ", practicum:"Яндекс Практикум", relocation:"Переезд", tokyo:"JP", eu:"EU", uk:"UK", contact:"Контакты" },
     ui: {
       idSub: `Senior Data Analyst / Product Analyst<br>Сербия`,
+      docTitle: "Азат Мингазов — дата- и продуктовый аналитик",
       hint: "Нажми на узел · клавиша E — показать всё",
       index: "Начало",
       skillNotes: { "Python":"ETL, LLM-пайплайны","SQL":"Vertica · PG · CH · MS","Tableau":"Дашборды","Airflow":"DAG, бэкфиллы","AI / LLM":"Автоматизация","Claude Code":"Каждый день","Cursor":"Редактор","MCP":"Данные для агентов","Langfuse":"Стоимость вызовов","n8n":"Алерты, рассылки","Docker":"Деплой","BigQuery":"Хранилище GCP","Power BI":"Отчёты","Looker Studio":"Отчёты","Redash":"Ad-hoc SQL" },
@@ -716,6 +757,7 @@ const I18N = {
       tg: { stages:["TG APPS","ПАРСЕР","DWH","TABLEAU"], left:"рынок приложений", right:"~10% прибыли" },
       ab: { legendA:"- - контроль A", legendB:"— вариант B", verdict:"<b>значимо ✓</b> B выигрывает +13%" },
       tokyo: { from:"БЕЛГРАД", to:"ТОКИО", caption:"Японский — прогресс JLPT · сейчас N4, учу" },
+      rsteps: { analyst:"АНАЛИТИК", analystOwns:"дизайн · границы · методология", agent:"АГЕНТ", agentOwns:"вычисления · поиск · оформление", caption:"12 шагов · агент читает страницу уроков перед задачей и дописывает после" },
       copy: "копир.", copied: "готово ✓",
     },
     nodes: {
@@ -750,6 +792,7 @@ const I18N = {
       <div class="widget mini-viz"></div>
       <p class="g">22 датасорса за 2026 год · у каждого набор проверочных вопросов, без которого он не выкатывается.</p>` },
       research: { sub:"Протокол из 12 шагов", body:`<p>Делаю фреймворк исследований для команды — протокол из двенадцати шагов, где аналитик задаёт дизайн и методологию, а агент берёт вычисления, поиск и оформление выводов.</p>
+      <div class="widget rsteps"></div>
       <p class="g">Плюс страница знаний, где каждый факт проверен по данным: агент читает её перед задачей и дописывает после.</p>` },
       techradar: { sub:"Зрелость цифр. технологий", body:`<p>Помогал строить внутренний <b>Tech Radar</b> — инструмент, оценивающий цифровые технологии по <b>рыночной зрелости</b> и организационной готовности компании в блоке Upstream.</p>
       <div class="widget radar-holder"></div>
@@ -799,6 +842,7 @@ const I18N = {
     labels: { experience:"経験", llm:"LLM スコアリング", telegram:"Telegram パイプライン", dashboards:"ダッシュボード", abtests:"A/Bテスト", mcp:"MCP 連携", techradar:"Tech Radar", rndprojects:"R&D プロジェクト", mentorship:"メンタリング", stack:"スタック", education:"学歴", relocation:"移住", tokyo:"JP", eu:"EU", uk:"UK", contact:"連絡先" },
     ui: {
       idSub: `シニア データ アナリスト / プロダクトアナリスト<br>セルビア`,
+      docTitle: "アザト・ミンガゾフ — データ / プロダクトアナリスト",
       hint: "ノードをクリック · Eキーで全体表示",
       index: "ホーム",
       skillNotes: { "Python":"ETL・LLM パイプライン","SQL":"Vertica・PG・CH・MS","Tableau":"ダッシュボード","Airflow":"DAG・バックフィル","AI / LLM":"自動化","Claude Code":"日常的に使用","Cursor":"エディタ","MCP":"エージェント向けデータ","Langfuse":"モデル呼び出し費用","n8n":"アラート・配信","Docker":"デプロイ","BigQuery":"GCP 基盤","Power BI":"レポート","Looker Studio":"レポート","Redash":"アドホック SQL" },
@@ -814,6 +858,7 @@ const I18N = {
       tg: { stages:["TGアプリ","パーサー","DWH","TABLEAU"], left:"アプリ市場", right:"利益の約10%" },
       ab: { legendA:"- - 対照 A", legendB:"— 検証 B", verdict:"<b>有意 ✓</b> B が +13% で勝利" },
       tokyo: { from:"ベオグラード", to:"東京", caption:"日本語 — JLPT 進捗 · 現在 N4、学習中" },
+      rsteps: { analyst:"アナリスト", analystOwns:"設計・範囲・方法論", agent:"エージェント", agentOwns:"計算・探索・まとめ", caption:"12ステップ · エージェントは作業前に教訓ページを読み、作業後に書き足す" },
       copy: "コピー", copied: "完了 ✓",
     },
     nodes: {
@@ -848,6 +893,7 @@ const I18N = {
       <div class="widget mini-viz"></div>
       <p class="g">2026年に22件のデータソースを公開 · それぞれ公開前に通す検証質問のセット付き。</p>` },
       research: { sub:"12ステップの手順", body:`<p>チームの調査フレームワークを作成中 — 12ステップの手順で、アナリストが設計と方法論を決め、エージェントが計算・探索・まとめを担当します。</p>
+      <div class="widget rsteps"></div>
       <p class="g">さらに、全事実をデータで裏取りした知識ページ。エージェントは作業前に読み、作業後に書き足します。</p>` },
       techradar: { sub:"デジタル技術の成熟度", body:`<p>社内 <b>Tech Radar</b> の構築を支援 — デジタル技術を<b>市場成熟度</b>と自社の準備状況で評価するツール（Upstream 部門）。</p>
       <div class="widget radar-holder"></div>
@@ -914,7 +960,7 @@ function resize() {
   canvas.style.width = W + "px"; canvas.style.height = H + "px";
 }
 resize();
-window.addEventListener("resize", () => { resize(); alpha = Math.max(alpha, 0.4); });
+window.addEventListener("resize", () => { resize(); alpha = Math.max(alpha, 0.4); schedule(); });
 
 nodeById.azat.x = W/2; nodeById.azat.y = H/2;
 TREE.forEach(n => {
@@ -951,6 +997,7 @@ function computeVisible(node) {
 }
 
 function applyVisible(set) {
+  schedule();
   const now = performance.now();
   let delay = 350;
   TREE.forEach(n => {
@@ -1131,8 +1178,23 @@ function draw() {
   });
 }
 
-function loop() { tick(); draw(); requestAnimationFrame(loop); }
-loop();
+// Draw only while something moves: a settled graph redrew 120 times a second.
+// Keep the frame id rather than a boolean: a frame queued while the tab is hidden
+// would otherwise leave the flag stuck and the loop would never wake again.
+let frameId = 0;
+function schedule() {
+  if (frameId) cancelAnimationFrame(frameId);
+  frameId = requestAnimationFrame(loop);
+}
+function busy() {
+  if (alpha > 0 || dragNode) return true;
+  for (const n of TREE) if (n.op !== n.opT) return true;   // fading in or waiting on opDelay
+  return false;
+}
+function loop() { frameId = 0; tick(); draw(); if (busy()) schedule(); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) schedule(); });
+window.addEventListener("pageshow", schedule);
+schedule();
 
 /* ============ interaction ============ */
 let dragNode = null, moved = false;
@@ -1152,6 +1214,7 @@ function pick(px, py, rad = 18) {
 
 let touchInput = false;
 canvas.addEventListener("pointerdown", e => {
+  schedule();
   canvas.setPointerCapture(e.pointerId);
   moved = false;
   touchInput = e.pointerType === "touch";
@@ -1163,15 +1226,16 @@ canvas.addEventListener("pointerdown", e => {
 canvas.addEventListener("pointermove", e => {
   if (dragNode) {
     if (Math.abs(e.clientX - lastP.x) + Math.abs(e.clientY - lastP.y) > (touchInput ? 9 : 3)) moved = true;
-    if (moved) { dragNode.fx = e.clientX; dragNode.fy = e.clientY; alpha = Math.max(alpha, 0.3); }
+    if (moved) { dragNode.fx = e.clientX; dragNode.fy = e.clientY; alpha = Math.max(alpha, 0.3); schedule(); }
   } else {
     const n = pick(e.clientX, e.clientY);
-    if (n !== hovered) hovered = n;
+    if (n !== hovered) { hovered = n; schedule(); }
     canvas.style.cursor = n ? "pointer" : "default";
   }
 });
 
 function endPointer() {
+  schedule();
   if (dragNode) {
     const n = dragNode;
     n.fx = null; n.fy = null;
@@ -1203,6 +1267,7 @@ let panelNode = null;
 
 function openPanel(n) {
   if (!n.body) return;
+  schedule();
   if (widgetCleanup) { widgetCleanup(); widgetCleanup = null; }
   panelNode = n;
   document.getElementById("panelKicker").textContent = nKick(n);
@@ -1216,6 +1281,7 @@ function openPanel(n) {
   alpha = Math.max(alpha, 0.4);
 }
 function closePanel() {
+  schedule();
   if (widgetCleanup) { widgetCleanup(); widgetCleanup = null; }
   panel.classList.remove("open");
   panelOpen = false;
@@ -1514,6 +1580,32 @@ const WIDGETS = {
     }
     rafId = requestAnimationFrame(frame);
     return () => { if (rafId) cancelAnimationFrame(rafId); };
+  },
+
+  /* ---- widget: research protocol, 12 steps ---- */
+  rsteps(body) {
+    const host = body.querySelector(".rsteps");
+    if (!host) return;
+    const t = uiT().rsteps;
+    const STEPS = 12;
+    const cells = Array.from({ length: STEPS }, () => '<div class="rs-cell"></div>').join("");
+    host.innerHTML = `
+      <div class="rs-role"><b>${t.analyst}</b><span>${t.analystOwns}</span></div>
+      <div class="rs-track">${cells}</div>
+      <div class="rs-role"><b>${t.agent}</b><span>${t.agentOwns}</span></div>
+      <div class="rs-nums"><span>1</span><span>${STEPS}</span></div>
+      <div class="w-caption">${t.caption}</div>`;
+    const els = [...host.querySelectorAll(".rs-cell")];
+    let i = 0;
+    const timers = [];
+    const sweep = () => {
+      els.forEach((el, k) => el.classList.toggle("lit", k <= i));
+      i++;
+      if (i > STEPS) { i = 0; timers.push(setTimeout(sweep, 900)); }
+      else timers.push(setTimeout(sweep, 160));
+    };
+    timers.push(setTimeout(sweep, 200));
+    return () => timers.forEach(clearTimeout);
   },
 
   /* ---- widget: about facts counters ---- */
@@ -1867,7 +1959,7 @@ document.getElementById("themeToggle").addEventListener("click", () => {
   root.setAttribute("data-theme", next);
   store.set("theme", next);
   const start = performance.now();
-  const step = () => { refreshColors(); if (performance.now() - start < 500) requestAnimationFrame(step); };
+  const step = () => { refreshColors(); schedule(); if (performance.now() - start < 500) requestAnimationFrame(step); };
   step();
 });
 
@@ -1886,12 +1978,34 @@ function setLang(l) {
   if (!I18N[l] || l === lang) return;
   lang = l;
   store.set("lang", l);
+  document.documentElement.lang = l;
+  document.title = uiT().docTitle;
   applyLangStatic();
   buildMobileIndex();
+  buildDocIndex();
   updateCrumbs();
   if (panelOpen && panelNode) openPanel(panelNode);   // re-render current panel in new language
   alpha = Math.max(alpha, 0.6);
+  schedule();
 }
+
+/* The graph is a canvas, so none of its text reaches search engines or a screen
+   reader. This mirrors every node into the document, off-screen but readable. */
+function buildDocIndex() {
+  const el = document.getElementById("docIndex");
+  if (!el) return;
+  const tmp = document.createElement("div");
+  const parts = [];
+  TREE.forEach(n => {
+    const body = nBody(n);
+    if (!body) return;
+    tmp.innerHTML = body;
+    tmp.querySelectorAll(".widget, canvas, .qr-block, button").forEach(x => x.remove());
+    parts.push(`<section><h2>${nLabel(n)}</h2><p>${nSub(n) || ""}</p>${tmp.innerHTML}</section>`);
+  });
+  el.innerHTML = parts.join("");
+}
+buildDocIndex();
 langButtons.forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
 /* ============ mobile: graph <-> list toggle ============ */
