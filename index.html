@@ -4,21 +4,46 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Azat Mingazov — Data / Product Analyst</title>
-<meta name="description" content="Senior Data Analyst / Product Analyst. 6+ years of full-cycle analytics: SQL, Python, Airflow, A/B tests, Tableau. Works with AI agents daily and writes the team's agent playbooks. Based in Serbia, open to JP / EU / UK / KR / US.">
+<meta name="description" content="Senior Data Analyst / Product Analyst. Full-cycle analytics since 2020: SQL, Python, Airflow, A/B tests, Tableau. Works with AI agents daily and writes the team's agent playbooks. Based in Serbia, open to JP / EU / UK / KR / US.">
 <meta property="og:title" content="Azat Mingazov — Data / Product Analyst">
-<meta property="og:description" content="6+ years of full-cycle analytics: SQL / Python / Airflow pipelines, A/B tests, Tableau dashboards. Works with AI agents daily and writes the team's agent playbooks. Based in Serbia, open to JP / EU / UK / KR / US.">
+<meta property="og:description" content="Full-cycle analytics since 2020: SQL / Python / Airflow pipelines, A/B tests, Tableau dashboards. Works with AI agents daily and writes the team's agent playbooks. Based in Serbia, open to JP / EU / UK / KR / US.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zovminga.me/">
 <meta property="og:image" content="https://zovminga.me/preview.png">
-<meta property="og:image:width" content="800">
-<meta property="og:image:height" content="420">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Azat Mingazov — portfolio shown as a node graph">
 <meta name="twitter:image" content="https://zovminga.me/preview.png">
 <link rel="canonical" href="https://zovminga.me/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Azat Mingazov — Data / Product Analyst">
-<meta name="twitter:description" content="6+ years of full-cycle analytics: SQL / Python / Airflow, A/B tests, Tableau. Works with AI agents daily and writes the team's agent playbooks. Based in Serbia, open to JP / EU / UK / KR / US.">
+<meta name="twitter:description" content="Full-cycle analytics since 2020: SQL / Python / Airflow, A/B tests, Tableau. Works with AI agents daily and writes the team's agent playbooks. Based in Serbia, open to JP / EU / UK / KR / US.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cline x1='16' y1='16' x2='27' y2='7' stroke='%23111' stroke-width='1.5'/%3E%3Cline x1='16' y1='16' x2='6' y2='10' stroke='%23111' stroke-width='1.5'/%3E%3Cline x1='16' y1='16' x2='22' y2='27' stroke='%23111' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23111'/%3E%3Ccircle cx='27' cy='7' r='3' fill='%23111'/%3E%3Ccircle cx='6' cy='10' r='3' fill='%23111'/%3E%3Ccircle cx='22' cy='27' r='3' fill='%23111'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Azat Mingazov",
+  "jobTitle": "Senior Data Analyst / Product Analyst",
+  "url": "https://zovminga.me/",
+  "email": "mailto:mingazov.azat16@gmail.com",
+  "address": { "@type": "PostalAddress", "addressCountry": "RS" },
+  "alumniOf": "Lomonosov Moscow State University",
+  "knowsAbout": ["SQL", "Python", "Airflow", "Tableau", "A/B testing", "Product analytics", "LLM automation"],
+  "knowsLanguage": ["en", "ja", "sr", "ru"],
+  "sameAs": ["https://www.linkedin.com/in/azat-mingazov-6563881b5", "https://github.com/zovminga"]
+}
+</script>
+<script>
+  // Pick the theme before the first paint. Set at the end of the page, it let a slow
+  // connection paint the light theme for half a second first.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    var theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : null);
+    if (theme) document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
 <style>
   :root {
     --bg: #F4F2EE;
@@ -117,11 +142,21 @@
     padding: 22px 25px;
     overflow-y: auto;
     opacity: 0; pointer-events: none;
+    visibility: hidden;              /* a closed card's links must not take Tab focus */
     transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-                background 0.4s ease, border-color 0.4s ease;
+                background 0.4s ease, border-color 0.4s ease, visibility 0s linear 0.55s;
     z-index: 20;
   }
-  #panel.open { opacity: 1; pointer-events: auto; transform: translateY(-50%) translateX(0); }
+  #panel.open { opacity: 1; pointer-events: auto; visibility: visible; transition-delay: 0s; transform: translateY(-50%) translateX(0); }
+
+  /* keyboard path through the graph: one button per node, off-screen until focused */
+  #keyNav button {
+    position: fixed; left: -9999px; bottom: 58px; z-index: 30;
+    border: 1px solid var(--fg); background: var(--panel-bg); color: var(--fg);
+    font-family: inherit; font-size: 11px; letter-spacing: 0.05em;
+    padding: 6px 14px; border-radius: 100px;
+  }
+  #keyNav button:focus { left: 50%; transform: translateX(-50%); }
   #panelClose {
     position: absolute; top: 14px; right: 16px;
     border: 0; background: none; color: var(--mid);
@@ -338,18 +373,6 @@
   }
   #clocks b { color: var(--fg); font-weight: 500; }
 
-  /* facts counters (about) */
-  .fact-row {
-    display: flex; justify-content: space-between; gap: 8px;
-    border-top: 1px dashed var(--faint); padding-top: 12px;
-  }
-  .fact { text-align: center; flex: 1; }
-  .fact b { display: block; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .fact span {
-    display: block; margin-top: 2px;
-    font-size: 9px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mid);
-  }
-
   /* experience vertical timeline */
   .xp-line { position: relative; padding-left: 18px; }
   .xp-line::before {
@@ -489,12 +512,15 @@
   </div>
 </header>
 
+<nav id="keyNav" aria-label="Sections"></nav>
+
 <div id="hint">Click a node · press E for everything</div>
 
 <footer>
   <a href="mailto:mingazov.azat16@gmail.com">Email</a>
   <a href="https://www.linkedin.com/in/azat-mingazov-6563881b5" target="_blank" rel="noopener">LinkedIn</a>
   <a href="https://github.com/zovminga" target="_blank" rel="noopener">GitHub</a>
+  <a href="cv/Azat_Mingazov_Data_Analyst.pdf" target="_blank" rel="noopener">CV</a>
 </footer>
 
 <div id="clocks"></div>
@@ -504,7 +530,7 @@
   <div style="position:fixed;top:96px;left:0;right:0;bottom:56px;overflow-y:auto;padding:10px 22px;font-family:inherit;">
     <p style="font-size:13px;line-height:1.7;color:var(--fg);">
       Senior Data Analyst / Product Analyst · Serbia.<br>
-      6+ years of full-cycle analytics: SQL / Python / Airflow, A/B tests,
+      Full-cycle analytics since 2020: SQL / Python / Airflow, A/B tests,
       Tableau dashboards. Works with AI agents daily and writes the team's
       agent playbooks.
     </p>
@@ -512,7 +538,7 @@
       <a href="mailto:mingazov.azat16@gmail.com">Email</a> ·
       <a href="https://www.linkedin.com/in/azat-mingazov-6563881b5">LinkedIn</a> ·
       <a href="https://github.com/zovminga">GitHub</a><br>
-      CV — available on request
+      <a href="cv/Azat_Mingazov_Data_Analyst.pdf">CV — PDF</a>
     </p>
   </div>
 </noscript>
@@ -537,49 +563,99 @@ const store = {
 };
 
 /* ============ data: a tree, like the reference ============ */
-// from: year the node "appears" on the timeline
+// One record per node. en holds every text. ru and ja hold only the texts that differ;
+// a missing label, sub or body falls back to en, so renaming a node in English
+// cannot leave a stale translation behind.
 const TREE = [
-  { id:"azat", label:"Azat Mingazov", sub:"Data / Product Analyst", parent:null, from:2020,
-    kicker:"About",
-    body:`<p>6+ years of full-cycle analytics: SQL / Python / Airflow pipelines, A/B tests, Tableau dashboards for product, sales, finance and marketing. I solve analytics tasks and build internal tools with AI agents daily, and write the agent playbooks my team works by.</p>
+  { id:"azat", parent:null, kicker:"About",
+    en: { label:"Azat Mingazov", sub:"Senior Data Analyst / Product Analyst",
+      body:`<p>{years}+ years of full-cycle analytics: SQL / Python / Airflow pipelines, A/B tests, Tableau dashboards for product, sales, finance and marketing. I solve analytics tasks and build internal tools with AI agents daily, and write the agent playbooks my team works by.</p>
       <p class="g">Based in Serbia, open to relocation — JP / EU / UK / KR / US.<br>English — C1 / fluent · Japanese — JLPT N4 · Serbian — elementary · Russian — native.</p>` },
+    ru: {
+      body:`<p>{years}+ лет full-cycle аналитики: пайплайны SQL / Python / Airflow, A/B-тесты, дашборды Tableau для продукта, продаж, финансов и маркетинга. Решаю задачи аналитики и собираю внутренние инструменты с ИИ-агентами каждый день, а правила работы с ними для команды пишу сам.</p>
+      <p class="g">Живу в Сербии, открыт к переезду — JP / EU / UK / KR / US.<br>Английский — C1 / свободно · Японский — JLPT N4 · Сербский — начальный · Русский — родной.</p>` },
+    ja: { sub:"シニア データ アナリスト / プロダクトアナリスト",
+      body:`<p>フルサイクル分析{years}年以上：SQL / Python / Airflow のパイプライン、A/Bテスト、プロダクト・営業・財務・マーケ向けの Tableau ダッシュボード。日々の分析業務と社内ツールづくりは AI エージェントとともに行い、チームが使うエージェント運用ルールも自分で書いています。</p>
+      <p class="g">セルビア在住、移住に前向き — JP / EU / UK / KR / US。<br>英語 — C1／流暢 · 日本語 — JLPT N4 · セルビア語 — 初級 · ロシア語 — 母語。</p>` } },
 
-  { id:"experience", label:"Experience", sub:"2020 — present", parent:"azat", from:2020,
-    kicker:"Section", widget:"xp",
-    body:`<p class="g">Two companies, six years: from oil &amp; gas R&amp;D to one of the world's largest ad networks.</p>
+  { id:"experience", parent:"azat", kicker:"Section", widget:"xp",
+    en: { label:"Experience", sub:"2020 — present",
+      body:`<p class="g">Two companies, {years} years: from oil &amp; gas R&amp;D to one of the world's largest ad networks.</p>
       <div class="widget xp-line"></div>` },
+    ru: { label:"Опыт", sub:"2020 — наст. время",
+      body:`<p class="g">Две компании, {years} лет: от R&amp;D в нефтегазе до одной из крупнейших рекламных сетей мира.</p>
+      <div class="widget xp-line"></div>` },
+    ja: { label:"経験", sub:"2020 — 現在",
+      body:`<p class="g">2社・{years}年：石油ガスの R&amp;D から世界最大級の広告ネットワークまで。</p>
+      <div class="widget xp-line"></div>` } },
 
-  { id:"propellerads", label:"PropellerAds", sub:"AdTech · 2022 — present", parent:"experience", from:2022,
-    kicker:"Experience",
-    body:`<p>Senior Data Analyst since 2024, Middle 2022–2024. One of the world's largest traffic providers — <b>1B+ monthly audience</b>.</p>
+  { id:"propellerads", parent:"experience", kicker:"Experience",
+    en: { label:"PropellerAds", sub:"AdTech · 2022 — present",
+      body:`<p>Senior Data Analyst since 2024, Middle 2022–2024. One of the world's largest traffic providers — <b>1B+ monthly audience</b>.</p>
       <p class="g">Click the project nodes for details.</p>` },
+    ru: { sub:"AdTech · 2022 — наст.",
+      body:`<p>Senior Data Analyst с 2024, Middle 2022–2024. Один из крупнейших трафик-провайдеров мира — <b>1B+ аудитории в месяц</b>.</p>
+      <p class="g">Нажми на узел проекта, чтобы узнать подробности.</p>` },
+    ja: { sub:"AdTech · 2022 — 現在",
+      body:`<p>2024年からシニア、2022–2024はミドル。世界最大級のトラフィックプロバイダ — <b>月間10億人以上</b>。</p>
+      <p class="g">詳細はプロジェクトのノードをクリック。</p>` } },
 
-  { id:"gazprom", label:"Gazprom Neft", sub:"Upstream · 2020 — 2022", parent:"experience", from:2020,
-    kicker:"Experience",
-    body:`<p>Junior → Strategy / Digital Innovations Analyst across technology scouting, R&amp;D delivery and team development in Upstream.</p>
+  { id:"gazprom", parent:"experience", kicker:"Experience",
+    en: { label:"Gazprom Neft", sub:"Upstream · 2020 — 2022",
+      body:`<p>Junior → Strategy / Digital Innovations Analyst across technology scouting, R&amp;D delivery and team development in Upstream.</p>
       <p class="g">Click the project nodes for details.</p>` },
+    ru: { label:"Газпром нефть",
+      body:`<p>Junior → аналитик по стратегии / цифровым инновациям: технологический скаутинг, R&amp;D-проекты и развитие команды в Upstream.</p>
+      <p class="g">Нажми на узел проекта, чтобы узнать подробности.</p>` },
+    ja: {
+      body:`<p>ジュニア → 戦略 / デジタル革新アナリスト。Upstream の技術スカウティング、R&amp;D 実行、チーム育成を担当。</p>
+      <p class="g">詳細はプロジェクトのノードをクリック。</p>` } },
 
-  { id:"llm", label:"LLM scoring", sub:"Automation", parent:"propellerads", from:2024,
-    kicker:"Selected work", widget:"llm",
-    body:`<p>LLM pipeline that qualifies advertiser leads automatically for 4 sales teams.</p>
+  { id:"llm", parent:"propellerads", kicker:"Selected work", widget:"llm",
+    en: { label:"LLM scoring", sub:"Automation",
+      body:`<p>LLM pipeline that qualifies advertiser leads automatically for 4 sales teams.</p>
       <div class="widget llm-wrap"><canvas></canvas></div>
       <div class="w-caption">Feature-based advertiser score → LLM qualification · manual work −2 hrs/day (−22%)</div>` },
+    ru: { label:"LLM-скоринг", sub:"Автоматизация",
+      body:`<p>LLM-пайплайн, который автоматически квалифицирует лидов-рекламодателей для 4 команд продаж.</p>
+      <div class="widget llm-wrap"><canvas></canvas></div>
+      <div class="w-caption">Скоринг рекламодателей по фичам → LLM-квалификация · ручная работа −2 ч/день (−22%)</div>` },
+    ja: { label:"LLM スコアリング", sub:"自動化",
+      body:`<p>広告主リードを4つの営業チーム向けに自動で選別する LLM パイプライン。</p>
+      <div class="widget llm-wrap"><canvas></canvas></div>
+      <div class="w-caption">特徴量スコア → LLM 選別 · 手動作業を1日 −2時間（−22%）</div>` } },
 
-  { id:"telegram", label:"Telegram pipeline", sub:"~10% of profit", parent:"propellerads", from:2023,
-    kicker:"Selected work", widget:"tgflow",
-    body:`<p>Telegram app-market pipeline + Tableau dashboard supporting a stream that generates <b>~10% of company profit</b>.</p>
+  { id:"telegram", parent:"propellerads", kicker:"Selected work", widget:"tgflow",
+    en: { label:"Telegram pipeline", sub:"~10% of profit",
+      body:`<p>Telegram app-market pipeline + Tableau dashboard supporting a stream that generates <b>~10% of company profit</b>.</p>
       <div class="widget tg-wrap"><canvas></canvas></div>
       <div class="w-caption">Data flow · illustrative</div>` },
+    ru: { label:"Telegram-пайплайн", sub:"~10% прибыли",
+      body:`<p>Пайплайн по рынку Telegram-приложений + дашборд Tableau, поддерживающий поток, дающий <b>~10% прибыли компании</b>.</p>
+      <div class="widget tg-wrap"><canvas></canvas></div>
+      <div class="w-caption">Поток данных · иллюстративно</div>` },
+    ja: { label:"Telegram パイプライン", sub:"利益の約10%",
+      body:`<p>Telegram アプリ市場のパイプライン + Tableau ダッシュボード。<b>会社利益の約10%</b>を生む事業を支援。</p>
+      <div class="widget tg-wrap"><canvas></canvas></div>
+      <div class="w-caption">データフロー · イメージ</div>` } },
 
-  { id:"dashboards", label:"Dashboards", sub:"Fin · Product · Mktg · Sales", parent:"propellerads", from:2023,
-    kicker:"Selected work", widget:"dash",
-    body:`<p>Tableau dashboard ecosystem built <b>from scratch</b> on SQL pipelines for four teams.</p>
+  { id:"dashboards", parent:"propellerads", kicker:"Selected work", widget:"dash",
+    en: { label:"Dashboards", sub:"Fin · Product · Mktg · Sales",
+      body:`<p>Tableau dashboard ecosystem built <b>from scratch</b> on SQL pipelines for four teams.</p>
       <div class="widget dash-grid"></div>
       <div class="w-caption">Domains I built dashboards for</div>` },
+    ru: { label:"Дашборды", sub:"Фин · Продукт · Мкт · Продажи",
+      body:`<p>Экосистема дашбордов Tableau, собранная <b>с нуля</b> на SQL-пайплайнах для четырёх команд.</p>
+      <div class="widget dash-grid"></div>
+      <div class="w-caption">Домены, для которых делал дашборды</div>` },
+    ja: { label:"ダッシュボード", sub:"財務・プロダクト・マーケ・営業",
+      body:`<p>SQL パイプライン上に <b>ゼロから</b>構築した4チーム向けの Tableau ダッシュボード群。</p>
+      <div class="widget dash-grid"></div>
+      <div class="w-caption">ダッシュボードを作った領域</div>` } },
 
-  { id:"abtests", label:"A/B tests", sub:"30+ end to end", parent:"propellerads", from:2022,
-    kicker:"Selected work", widget:"ab",
-    body:`<p>Hypothesis → metric → analysis → interpretation. 30+ experiments end to end.</p>
+  { id:"abtests", parent:"propellerads", kicker:"Selected work", widget:"ab",
+    en: { label:"A/B tests", sub:"30+ end to end",
+      body:`<p>Hypothesis → metric → analysis → interpretation. 30+ experiments end to end.</p>
       <div class="widget ab-wrap">
         <canvas></canvas>
         <div class="ab-stats">
@@ -589,111 +665,284 @@ const TREE = [
         </div>
         <button class="ab-btn">Run test again</button>
       </div>` },
+    ru: { label:"A/B-тесты", sub:"30+ end-to-end",
+      body:`<p>Гипотеза → метрика → анализ → интерпретация. 30+ экспериментов от и до.</p>
+      <div class="widget ab-wrap">
+        <canvas></canvas>
+        <div class="ab-stats">
+          <span>n = <b class="ab-n">0</b></span>
+          <span>p = <b class="ab-p">—</b></span>
+          <span class="ab-verdict"></span>
+        </div>
+        <button class="ab-btn">Прогнать тест ещё раз</button>
+      </div>` },
+    ja: { label:"A/Bテスト", sub:"30件以上を一気通貫",
+      body:`<p>仮説 → 指標 → 分析 → 解釈。30件以上の実験を一気通貫で。</p>
+      <div class="widget ab-wrap">
+        <canvas></canvas>
+        <div class="ab-stats">
+          <span>n = <b class="ab-n">0</b></span>
+          <span>p = <b class="ab-p">—</b></span>
+          <span class="ab-verdict"></span>
+        </div>
+        <button class="ab-btn">もう一度テスト</button>
+      </div>` } },
 
-  { id:"mcp", label:"Agent playbook", sub:"Reports → datasources", parent:"propellerads", from:2025,
-    kicker:"Selected work", widget:"projectflow",
-    body:`<p>Wrote and own the team playbook that turns a Tableau report into data an AI agent can query in plain language — 10 steps, from the report's SQL to the launch announcement. The team's agent rules route every such task through it.</p>
+  { id:"mcp", parent:"propellerads", kicker:"Selected work", widget:"projectflow",
+    en: { label:"Agent playbook", sub:"Reports → datasources",
+      body:`<p>Wrote and own the team playbook that turns a Tableau report into data an AI agent can query in plain language — 10 steps, from the report's SQL to the launch announcement. The team's agent rules route every such task through it.</p>
       <div class="widget mini-viz"></div>
       <p class="g">22 datasources published in 2026 · each ships with a set of test questions that must pass before release.</p>` },
+    ru: { label:"Регламент для агентов", sub:"Отчёты → датасорсы",
+      body:`<p>Написал и веду командный регламент, по которому отчёт Tableau превращается в данные, которые ИИ-агент спрашивает обычными словами — десять шагов, от разбора SQL отчёта до анонса о запуске. Общие правила команды отправляют агента сюда перед каждой такой задачей.</p>
+      <div class="widget mini-viz"></div>
+      <p class="g">22 датасорса за 2026 год · у каждого набор проверочных вопросов, без которого он не выкатывается.</p>` },
+    ja: { label:"エージェント規程", sub:"レポート → データソース",
+      body:`<p>Tableau レポートを、AI エージェントが普通の言葉で問い合わせられるデータに変えるチーム規程を執筆し、運用しています — レポートの SQL 解析から公開告知まで全10ステップ。チームのエージェント規則は、この種の作業をすべてこの規程に通します。</p>
+      <div class="widget mini-viz"></div>
+      <p class="g">2026年に22件のデータソースを公開 · それぞれ公開前に通す検証質問のセット付き。</p>` } },
 
-  { id:"research", label:"AI research framework", sub:"12-step protocol", parent:"propellerads", from:2026,
-    kicker:"Selected work", widget:"rsteps",
-    body:`<p>Writing the team's AI research framework — a 12-step protocol where the analyst sets the design and methodology, and the agent does the computation, the search and the write-up.</p>
+  { id:"research", parent:"propellerads", kicker:"Selected work", widget:"rsteps",
+    en: { label:"AI research framework", sub:"12-step protocol",
+      body:`<p>Writing the team's AI research framework — a 12-step protocol where the analyst sets the design and methodology, and the agent does the computation, the search and the write-up.</p>
       <div class="widget rsteps"></div>
       <p class="g">Plus a knowledge page, every fact in it checked against the data, that the agent reads before a task and adds to after.</p>` },
+    ru: { sub:"Протокол из 12 шагов",
+      body:`<p>Делаю для команды AI-фреймворк исследований — протокол из двенадцати шагов, где аналитик задаёт дизайн и методологию, а агент берёт вычисления, поиск и оформление выводов.</p>
+      <div class="widget rsteps"></div>
+      <p class="g">Плюс страница знаний, где каждый факт проверен по данным: агент читает её перед задачей и дописывает после.</p>` },
+    ja: { sub:"12ステップの手順",
+      body:`<p>チームの AI リサーチフレームワークを作成中 — 12ステップの手順で、アナリストが設計と方法論を決め、エージェントが計算・探索・まとめを担当します。</p>
+      <div class="widget rsteps"></div>
+      <p class="g">さらに、全事実をデータで裏取りした知識ページ。エージェントは作業前に読み、作業後に書き足します。</p>` } },
 
-  { id:"techradar", label:"Tech Radar", sub:"Digital-tech maturity", parent:"gazprom", from:2021,
-    kicker:"Selected work", widget:"radar",
-    body:`<p>Helped build an internal <b>Tech Radar</b> — a tool that scored digital technologies by <b>market maturity</b> and the company's organisational readiness across the Upstream division.</p>
+  { id:"techradar", parent:"gazprom", kicker:"Selected work", widget:"radar",
+    en: { label:"Tech Radar", sub:"Digital-tech maturity",
+      body:`<p>Helped build an internal <b>Tech Radar</b> — a tool that scored digital technologies by <b>market maturity</b> and the company's organisational readiness across the Upstream division.</p>
       <div class="widget radar-holder"></div>
       <div class="w-caption">Maturity: assess → trial → adopt · built with Python + Tableau / Qlik Sense</div>` },
+    ru: { sub:"Зрелость цифр. технологий",
+      body:`<p>Помогал строить внутренний <b>Tech Radar</b> — инструмент, оценивающий цифровые технологии по <b>рыночной зрелости</b> и организационной готовности компании в блоке Upstream.</p>
+      <div class="widget radar-holder"></div>
+      <div class="w-caption">Зрелость: оценка → пилот → внедрение · на Python + Tableau / Qlik Sense</div>` },
+    ja: { sub:"デジタル技術の成熟度",
+      body:`<p>社内 <b>Tech Radar</b> の構築を支援 — デジタル技術を<b>市場成熟度</b>と自社の準備状況で評価するツール（Upstream 部門）。</p>
+      <div class="widget radar-holder"></div>
+      <div class="w-caption">成熟度：評価 → 試行 → 採用 · Python + Tableau / Qlik Sense</div>` } },
 
-  { id:"rndprojects", label:"R&D Projects", sub:"3+ · ~$300k potential", parent:"gazprom", from:2020,
-    kicker:"Selected work", widget:"projectflow",
-    body:`<p>Contributed to <b>3+ R&amp;D projects</b> across the Upstream division, with approximately <b>$300k in potential impact</b>.</p>
+  { id:"rndprojects", parent:"gazprom", kicker:"Selected work", widget:"projectflow",
+    en: { label:"R&D Projects", sub:"3+ · ~$300k potential",
+      body:`<p>Contributed to <b>3+ R&amp;D projects</b> across the Upstream division, with approximately <b>$300k in potential impact</b>.</p>
       <div class="widget mini-viz"></div>
       <p class="g">Worked from research and opportunity assessment through project delivery.</p>` },
+    ru: { label:"R&D-проекты", sub:"3+ · потенциал ~$300k",
+      body:`<p>Участвовал в <b>3+ R&amp;D-проектах</b> блока Upstream с потенциальным эффектом около <b>$300k</b>.</p>
+      <div class="widget mini-viz"></div>
+      <p class="g">От исследования и оценки возможностей до реализации проектов.</p>` },
+    ja: { label:"R&D プロジェクト", sub:"3件以上 · 潜在効果 約$300k",
+      body:`<p>Upstream 部門の <b>3件以上の R&amp;D プロジェクト</b>に貢献。潜在効果は約 <b>$300k</b>。</p>
+      <div class="widget mini-viz"></div>
+      <p class="g">調査・機会評価からプロジェクト実行まで担当。</p>` } },
 
-  { id:"mentorship", label:"Mentorship", sub:"2 analysts · ~4-person team", parent:"gazprom", from:2021,
-    kicker:"Selected work", widget:"projectflow",
-    body:`<p>Supervised <b>2 analysts</b> and led an approximately <b>4-person R&amp;D team</b>.</p>
+  { id:"mentorship", parent:"gazprom", kicker:"Selected work", widget:"projectflow",
+    en: { label:"Mentorship", sub:"2 analysts · ~4-person team",
+      body:`<p>Supervised <b>2 analysts</b> and led an approximately <b>4-person R&amp;D team</b>.</p>
       <div class="widget mini-viz"></div>
       <p class="g">Combined analytical delivery with review, coordination and knowledge sharing.</p>` },
+    ru: { label:"Менторство", sub:"2 аналитика · команда ~4",
+      body:`<p>Курировал <b>2 аналитиков</b> и вёл R&amp;D-команду примерно из <b>4 человек</b>.</p>
+      <div class="widget mini-viz"></div>
+      <p class="g">Совмещал аналитическую работу с ревью, координацией и обменом знаниями.</p>` },
+    ja: { label:"メンタリング", sub:"アナリスト2名 · 約4名のチーム",
+      body:`<p><b>アナリスト2名</b>を指導し、約<b>4名の R&amp;D チーム</b>を牽引。</p>
+      <div class="widget mini-viz"></div>
+      <p class="g">分析実務に加え、レビュー、調整、知識共有を担当。</p>` } },
 
-  { id:"stack", label:"Stack", sub:"Daily tools", parent:"azat", from:2020,
-    kicker:"Section", widget:"stack",
-    body:`<div class="widget stack-list"></div>
+  { id:"stack", parent:"azat", kicker:"Section", widget:"stack",
+    en: { label:"Stack", sub:"Daily tools",
+      body:`<div class="widget stack-list"></div>
       <div class="w-caption">Dots ≈ relative proficiency</div>` },
+    ru: { label:"Стек", sub:"Ежедневные инструменты",
+      body:`<div class="widget stack-list"></div>
+      <div class="w-caption">Точки ≈ относительный уровень</div>` },
+    ja: { label:"スタック", sub:"日常のツール",
+      body:`<div class="widget stack-list"></div>
+      <div class="w-caption">ドット ≈ 相対的な習熟度</div>` } },
 
-  { id:"python", label:"Python", sub:"ETL · LLM pipelines", parent:"stack", from:2020, leaf:true },
-  { id:"sql", label:"SQL", sub:"Vertica · PG · CH · MS", parent:"stack", from:2020, leaf:true },
-  { id:"tableau", label:"Tableau", sub:"Dashboards", parent:"stack", from:2020, leaf:true },
-  { id:"airflow", label:"Airflow", sub:"Orchestration", parent:"stack", from:2023, leaf:true },
-  { id:"llmtools", label:"LLM / AI", sub:"Automation", parent:"stack", from:2024, leaf:true },
+  { id:"python", parent:"stack", leaf:true,
+    en: { label:"Python", sub:"ETL · LLM pipelines" },
+    ru: { sub:"ETL · LLM-пайплайны" },
+    ja: { sub:"ETL・LLM パイプライン" } },
 
-  { id:"education", label:"Education", sub:"MSU · Practicum · Karpov", parent:"azat", from:2018,
-    kicker:"Section",
-    body:`<ul><li><b>MSU</b> — MS Geology / Petroleum Engineering, 2020</li>
+  { id:"sql", parent:"stack", leaf:true,
+    en: { label:"SQL", sub:"Vertica · PG · CH · MS" },
+    ja: { sub:"Vertica・PG・CH・MS" } },
+
+  { id:"tableau", parent:"stack", leaf:true,
+    en: { label:"Tableau", sub:"Dashboards" },
+    ru: { sub:"Дашборды" },
+    ja: { sub:"ダッシュボード" } },
+
+  { id:"airflow", parent:"stack", leaf:true,
+    en: { label:"Airflow", sub:"Orchestration" },
+    ru: { sub:"Оркестрация" },
+    ja: { sub:"オーケストレーション" } },
+
+  { id:"llmtools", parent:"stack", leaf:true,
+    en: { label:"LLM / AI", sub:"Automation" },
+    ru: { sub:"Автоматизация" },
+    ja: { sub:"自動化" } },
+
+  { id:"education", parent:"azat", kicker:"Section",
+    en: { label:"Education", sub:"MSU · Practicum · Karpov",
+      body:`<ul><li><b>MSU</b> — MS Geology / Petroleum Engineering, 2020</li>
       <li><b>MSU</b> — BS Geology / Petroleum Geology, 2018</li>
       <li><b>Yandex Practicum</b> — Data Engineering, 2024</li>
       <li><b>Karpov Courses</b> — Data Analysis, 2022</li></ul>
       <p class="g">Click a place for a little sketch.</p>` },
+    ru: { label:"Образование", sub:"МГУ · Практикум · Karpov",
+      body:`<ul><li><b>МГУ</b> — магистр, геология / нефтегаз, 2020</li>
+      <li><b>МГУ</b> — бакалавр, геология, 2018</li>
+      <li><b>Яндекс Практикум</b> — Data Engineering, 2024</li>
+      <li><b>Karpov Courses</b> — аналитика данных, 2022</li></ul>
+      <p class="g">Нажми на место учёбы — нарисую скетч.</p>` },
+    ja: { label:"学歴",
+      body:`<ul><li><b>MSU</b> — 修士 地質学 / 石油工学, 2020</li>
+      <li><b>MSU</b> — 学士 地質学, 2018</li>
+      <li><b>Yandex Practicum</b> — データエンジニアリング, 2024</li>
+      <li><b>Karpov Courses</b> — データ分析, 2022</li></ul>
+      <p class="g">場所をクリックすると小さなスケッチ。</p>` } },
 
-  { id:"msu", label:"MSU", sub:"MS 2020 · BS 2018", parent:"education", from:2018,
-    kicker:"Education", widget:"sketch", sketch:"msu",
-    body:`<p><b>Lomonosov Moscow State University</b><br>MS Geology / Petroleum Engineering (2020) · BS Geology (2018).</p>
+  { id:"msu", parent:"education", kicker:"Education", widget:"sketch", sketch:"msu",
+    en: { label:"MSU", sub:"MS 2020 · BS 2018",
+      body:`<p><b>Lomonosov Moscow State University</b><br>MS Geology / Petroleum Engineering (2020) · BS Geology (2018).</p>
       <div class="widget sketch-holder"></div>` },
-  { id:"practicum", label:"Yandex Practicum", sub:"Data Eng · 2024", parent:"education", from:2024,
-    kicker:"Education", widget:"sketch", sketch:"practicum",
-    body:`<p><b>Yandex Practicum</b> — Data Engineering, 2024.</p>
+    ru: { label:"МГУ", sub:"магистр 2020 · бакалавр 2018",
+      body:`<p><b>МГУ им. Ломоносова</b><br>Магистр «геология / нефтегаз» (2020) · бакалавр «геология» (2018).</p>
       <div class="widget sketch-holder"></div>` },
-  { id:"karpov", label:"Karpov Courses", sub:"Data Analysis · 2022", parent:"education", from:2022,
-    kicker:"Education", widget:"sketch", sketch:"karpov",
-    body:`<p><b>Karpov Courses</b> — Data Analysis, 2022.</p>
-      <div class="widget sketch-holder"></div>` },
+    ja: { sub:"修士 2020 · 学士 2018",
+      body:`<p><b>ロモノーソフ・モスクワ大学</b><br>修士 地質学 / 石油工学（2020）· 学士 地質学（2018）。</p>
+      <div class="widget sketch-holder"></div>` } },
 
-  { id:"relocation", label:"Relocation", sub:"JP · EU · UK · KR · US", parent:"azat", from:2025,
-    kicker:"Status",
-    body:`<p>Open to relocation across <b>JP</b>, <b>EU</b>, the <b>UK</b>, <b>KR</b> and the <b>US</b> — equal options, depending on the role and team.</p>
-      <p class="g">English C1 · Japanese JLPT N4 · remote-friendly for 6+ years.</p>` },
+  { id:"practicum", parent:"education", kicker:"Education", widget:"sketch", sketch:"practicum",
+    en: { label:"Yandex Practicum", sub:"Data Eng · 2024",
+      body:`<p><b>Yandex Practicum</b> — Data Engineering, 2024.</p>
+      <div class="widget sketch-holder"></div>` },
+    ru: { label:"Яндекс Практикум",
+      body:`<p><b>Яндекс Практикум</b> — Data Engineering, 2024.</p>
+      <div class="widget sketch-holder"></div>` },
+    ja: { sub:"データ工学 · 2024",
+      body:`<p><b>Yandex Practicum</b> — データエンジニアリング, 2024。</p>
+      <div class="widget sketch-holder"></div>` } },
 
-  { id:"uk", label:"UK", sub:"Open · English C1", parent:"relocation", from:2025,
-    kicker:"Relocation",
-    body:`<p>Open to relocating to the <b>UK</b>.</p>
+  { id:"karpov", parent:"education", kicker:"Education", widget:"sketch", sketch:"karpov",
+    en: { label:"Karpov Courses", sub:"Data Analysis · 2022",
+      body:`<p><b>Karpov Courses</b> — Data Analysis, 2022.</p>
+      <div class="widget sketch-holder"></div>` },
+    ru: { sub:"Аналитика данных · 2022",
+      body:`<p><b>Karpov Courses</b> — аналитика данных, 2022.</p>
+      <div class="widget sketch-holder"></div>` },
+    ja: { sub:"データ分析 · 2022",
+      body:`<p><b>Karpov Courses</b> — データ分析, 2022。</p>
+      <div class="widget sketch-holder"></div>` } },
+
+  { id:"relocation", parent:"azat", kicker:"Status",
+    en: { label:"Relocation", sub:"JP · EU · UK · KR · US",
+      body:`<p>Open to relocation across <b>JP</b>, <b>EU</b>, the <b>UK</b>, <b>KR</b> and the <b>US</b> — equal options, depending on the role and team.</p>
+      <p class="g">English C1 · Japanese JLPT N4 · remote-friendly for {years}+ years.</p>` },
+    ru: { label:"Переезд",
+      body:`<p>Открыт к переезду в <b>JP</b>, <b>EU</b>, <b>UK</b>, <b>KR</b> и <b>US</b> — равнозначные варианты, в зависимости от роли и команды.</p>
+      <p class="g">Английский C1 · японский JLPT N4 · {years}+ лет комфортной удалёнки.</p>` },
+    ja: { label:"移住",
+      body:`<p><b>JP</b>・<b>EU</b>・<b>UK</b>・<b>KR</b>・<b>US</b> への移住に前向き — いずれも同等の選択肢。役割とチーム次第。</p>
+      <p class="g">英語 C1 · 日本語 JLPT N4 · {years}年以上のリモート実績。</p>` } },
+
+  { id:"uk", parent:"relocation", kicker:"Relocation",
+    en: { label:"UK", sub:"Open · English C1",
+      body:`<p>Open to relocating to the <b>UK</b>.</p>
       <p class="g">English C1. Happy to talk visas and timing.</p>` },
+    ru: { sub:"Открыт · английский C1",
+      body:`<p>Открыт к переезду в <b>UK</b>.</p>
+      <p class="g">Английский C1. По визам и срокам готов обсудить.</p>` },
+    ja: { sub:"可能 · 英語 C1",
+      body:`<p><b>UK</b> への移住に前向き。</p>
+      <p class="g">英語 C1。ビザと時期の相談も歓迎。</p>` } },
 
-  { id:"eu", label:"EU", sub:"Open · English C1", parent:"relocation", from:2025,
-    kicker:"Relocation",
-    body:`<p>Open to relocating within the <b>EU</b>.</p>
-      <p class="g">English C1. 6+ years of remote-friendly, cross-timezone analytics.</p>` },
+  { id:"eu", parent:"relocation", kicker:"Relocation",
+    en: { label:"EU", sub:"Open · English C1",
+      body:`<p>Open to relocating within the <b>EU</b>.</p>
+      <p class="g">English C1. {years}+ years of remote-friendly, cross-timezone analytics.</p>` },
+    ru: { sub:"Открыт · английский C1",
+      body:`<p>Открыт к переезду в <b>EU</b>.</p>
+      <p class="g">Английский C1. {years}+ лет удалённой аналитики в разных часовых поясах.</p>` },
+    ja: { sub:"可能 · 英語 C1",
+      body:`<p><b>EU</b> 圏内への移住に前向き。</p>
+      <p class="g">英語 C1。時差をまたぐリモート分析を{years}年以上。</p>` } },
 
-  { id:"tokyo", label:"JP", sub:"Open · JLPT N4", parent:"relocation", from:2025,
-    kicker:"Relocation", widget:"tokyo",
-    body:`<p>Open to relocating to <b>Japan</b>. Learning Japanese (JLPT N4).</p>
+  { id:"tokyo", parent:"relocation", kicker:"Relocation", widget:"tokyo",
+    en: { label:"JP", sub:"Open · JLPT N4",
+      body:`<p>Open to relocating to <b>Japan</b>. Learning Japanese (JLPT N4).</p>
       <div class="widget tokyo-widget"></div>` },
+    ru: { sub:"Открыт · JLPT N4",
+      body:`<p>Открыт к переезду в <b>Японию</b>. Учу японский (JLPT N4).</p>
+      <div class="widget tokyo-widget"></div>` },
+    ja: { sub:"可能 · JLPT N4",
+      body:`<p><b>日本</b> への移住に前向き。日本語学習中（JLPT N4）。</p>
+      <div class="widget tokyo-widget"></div>` } },
 
-  { id:"kr", label:"KR", sub:"Open · English C1", parent:"relocation", from:2025,
-    kicker:"Relocation",
-    body:`<p>Open to relocating to <b>South Korea</b>.</p>
+  { id:"kr", parent:"relocation", kicker:"Relocation",
+    en: { label:"KR", sub:"Open · English C1",
+      body:`<p>Open to relocating to <b>South Korea</b>.</p>
       <p class="g">English C1. Happy to talk visas and timing.</p>` },
+    ru: { sub:"Открыт · английский C1",
+      body:`<p>Открыт к переезду в <b>Южную Корею</b>.</p>
+      <p class="g">Английский C1. По визам и срокам готов обсудить.</p>` },
+    ja: { sub:"可能 · 英語 C1",
+      body:`<p><b>韓国</b> への移住に前向き。</p>
+      <p class="g">英語 C1。ビザと時期の相談も歓迎。</p>` } },
 
-  { id:"us", label:"US", sub:"Open · English C1", parent:"relocation", from:2025,
-    kicker:"Relocation",
-    body:`<p>Open to relocating to the <b>United States</b>.</p>
+  { id:"us", parent:"relocation", kicker:"Relocation",
+    en: { label:"US", sub:"Open · English C1",
+      body:`<p>Open to relocating to the <b>United States</b>.</p>
       <p class="g">English C1. Happy to talk visas and timing.</p>` },
+    ru: { sub:"Открыт · английский C1",
+      body:`<p>Открыт к переезду в <b>США</b>.</p>
+      <p class="g">Английский C1. По визам и срокам готов обсудить.</p>` },
+    ja: { sub:"可能 · 英語 C1",
+      body:`<p><b>アメリカ</b> への移住に前向き。</p>
+      <p class="g">英語 C1。ビザと時期の相談も歓迎。</p>` } },
 
-  { id:"contact", label:"Contact", sub:"Let's talk", parent:"azat", from:2020,
-    kicker:"Section", widget:"contact",
-    body:`<ul><li><a href="mailto:mingazov.azat16@gmail.com">mingazov.azat16@gmail.com</a><button class="copy-btn" data-copy="mingazov.azat16@gmail.com">copy</button></li>
+  { id:"contact", parent:"azat", kicker:"Section", widget:"contact",
+    en: { label:"Contact", sub:"Let's talk",
+      body:`<ul><li><a href="mailto:mingazov.azat16@gmail.com">mingazov.azat16@gmail.com</a><button class="copy-btn" data-copy="mingazov.azat16@gmail.com">copy</button></li>
       <li><a href="https://www.linkedin.com/in/azat-mingazov-6563881b5" target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a href="https://github.com/zovminga" target="_blank" rel="noopener">GitHub — zovminga</a></li>
-      <li>CV — available on request</li></ul>
+      <li><a href="cv/Azat_Mingazov_Data_Analyst.pdf" target="_blank" rel="noopener">CV — PDF</a></li></ul>
       <div class="qr-block"><div class="qr-svg"></div>
       <div class="qr-note">Scan to save<br>the contact —<br>vCard inside</div></div>` },
+    ru: { label:"Контакты", sub:"Давай на связи",
+      body:`<ul><li><a href="mailto:mingazov.azat16@gmail.com">mingazov.azat16@gmail.com</a><button class="copy-btn" data-copy="mingazov.azat16@gmail.com">копировать</button></li>
+      <li><a href="https://www.linkedin.com/in/azat-mingazov-6563881b5" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/zovminga" target="_blank" rel="noopener">GitHub — zovminga</a></li>
+      <li><a href="cv/Azat_Mingazov_Data_Analyst.pdf" target="_blank" rel="noopener">Резюме — PDF</a></li></ul>
+      <div class="qr-block"><div class="qr-svg"></div>
+      <div class="qr-note">Отсканируй,<br>чтобы сохранить —<br>внутри vCard</div></div>` },
+    ja: { label:"連絡先", sub:"話しましょう",
+      body:`<ul><li><a href="mailto:mingazov.azat16@gmail.com">mingazov.azat16@gmail.com</a><button class="copy-btn" data-copy="mingazov.azat16@gmail.com">コピー</button></li>
+      <li><a href="https://www.linkedin.com/in/azat-mingazov-6563881b5" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/zovminga" target="_blank" rel="noopener">GitHub — zovminga</a></li>
+      <li><a href="cv/Azat_Mingazov_Data_Analyst.pdf" target="_blank" rel="noopener">履歴書 — PDF</a></li></ul>
+      <div class="qr-block"><div class="qr-svg"></div>
+      <div class="qr-note">スキャンして<br>連絡先を保存 —<br>vCard 内蔵</div></div>` } },
 
-  { id:"email", label:"Email", sub:"↗", parent:"contact", from:2020, href:"mailto:mingazov.azat16@gmail.com" },
-  { id:"linkedin", label:"LinkedIn", sub:"↗", parent:"contact", from:2020, href:"https://www.linkedin.com/in/azat-mingazov-6563881b5" },
-  { id:"github", label:"GitHub", sub:"↗", parent:"contact", from:2020, href:"https://github.com/zovminga" },
+  { id:"email", parent:"contact", href:"mailto:mingazov.azat16@gmail.com",
+    en: { label:"Email", sub:"↗" } },
+
+  { id:"linkedin", parent:"contact", href:"https://www.linkedin.com/in/azat-mingazov-6563881b5",
+    en: { label:"LinkedIn", sub:"↗" } },
+
+  { id:"github", parent:"contact", href:"https://github.com/zovminga",
+    en: { label:"GitHub", sub:"↗" } },
 ];
 
 /* ============ build graph ============ */
@@ -709,7 +958,7 @@ TREE.forEach(n => { if (n.parent) { nodeById[n.parent].children.push(n); } });
 const links = TREE.filter(n => n.parent).map(n => ({ s: nodeById[n.parent], t: n }));
 
 /* ============ i18n ============ */
-// English lives in TREE itself; RU/JA provide overrides (nodes) + UI/widget strings.
+// Kicker words and UI / widget strings. Node texts live in TREE.
 const I18N = {
   en: {
     kick: { About:"About", Section:"Section", Experience:"Experience", "Selected work":"Selected work", Education:"Education", Relocation:"Relocation", Status:"Status" },
@@ -720,12 +969,11 @@ const I18N = {
       index: "Index",
       skillNotes: { "Python":"ETL, LLM pipelines","SQL":"Vertica · PG · CH · MS","Tableau":"Dashboards","Airflow":"DAGs, backfills","AI / LLM":"Automation","Claude Code":"Daily driver","Cursor":"Editor","MCP":"Data for agents","Langfuse":"Model call cost","n8n":"Alerts, mailouts","Docker":"Deploys","BigQuery":"GCP warehouse","Power BI":"Reports","Looker Studio":"Reports","Redash":"Ad-hoc SQL" },
       dash: [["Finance","P&L · revenue · costs"],["Product","usage · retention · funnels"],["Marketing","channels · ROI · campaigns"],["Sales","pipeline · accounts · leads"]],
-      xp: [["2024 — present","Senior Data Analyst","PropellerAds · AdTech"],["2022","Data Analyst","PropellerAds · AdTech"],["2022","Strategy / Digital Innov.","Gazprom Neft · Upstream"],["2020","Junior Analyst","Gazprom Neft · Upstream"]],
-      facts: ["years","A/B tests","time saved","profit stream"],
+      xp: [["2024 — present","Senior Data Analyst","PropellerAds · AdTech"],["2022","Middle Data Analyst","PropellerAds · AdTech"],["2022","Strategy / Digital Innov.","Gazprom Neft · Upstream"],["2020","Junior Analyst","Gazprom Neft · Upstream"]],
       radarRings: ["adopt","trial","assess"],
       radarDots: ["BI · Analytics","Data platform","ML / CV","IoT sensors","Digital twins","Autonomous / UAV"],
       llm: { leads:"LEADS", features:"FEATURE SCORE", qualified:"QUALIFIED", rejected:"REJECTED", box:"LLM" },
-      mcpFlow: { question:"USER QUESTION", claude:"CLAUDE", skills:"MCP SKILLS", tableau:"TABLEAU", dataSource:"DATA SOURCE", insight:"INSIGHT" },
+      mcpFlow: { report:"TABLEAU REPORT", sql:"SQL", datasource:"DATASOURCE", tests:"TEST QUESTIONS", agent:"AI AGENT", steps:"10 STEPS" },
       rndFlow: { stages:["RESEARCH","VALIDATE","DELIVER"], impact:"~$300K POTENTIAL" },
       mentorFlow: { lead:"LEAD", analysts:"2 ANALYSTS", team:"~4-PERSON TEAM" },
       tg: { stages:["TG APPS","PARSER","DWH","TABLEAU"], left:"app market", right:"~10% of profit" },
@@ -734,11 +982,9 @@ const I18N = {
       rsteps: { analyst:"ANALYST", analystOwns:"design · scope · methodology", agent:"AGENT", agentOwns:"computation · search · write-up", caption:"12 steps · the agent reads the lessons page before a task and adds to it after" },
       copy: "copy", copied: "copied ✓",
     },
-    nodes: {}
   },
   ru: {
     kick: { About:"О себе", Section:"Раздел", Experience:"Опыт", "Selected work":"Избранное", Education:"Образование", Relocation:"Переезд", Status:"Статус" },
-    labels: { experience:"Опыт", gazprom:"Газпром нефть", llm:"LLM-скоринг", telegram:"Telegram-пайплайн", dashboards:"Дашборды", abtests:"A/B-тесты", mcp:"Регламент для агентов", techradar:"Tech Radar", rndprojects:"R&D-проекты", mentorship:"Менторство", stack:"Стек", education:"Образование", msu:"МГУ", practicum:"Яндекс Практикум", relocation:"Переезд", tokyo:"JP", eu:"EU", uk:"UK", contact:"Контакты" },
     ui: {
       idSub: `Senior Data Analyst / Product Analyst<br>Сербия`,
       docTitle: "Азат Мингазов — дата- и продуктовый аналитик",
@@ -746,100 +992,22 @@ const I18N = {
       index: "Начало",
       skillNotes: { "Python":"ETL, LLM-пайплайны","SQL":"Vertica · PG · CH · MS","Tableau":"Дашборды","Airflow":"DAG, бэкфиллы","AI / LLM":"Автоматизация","Claude Code":"Каждый день","Cursor":"Редактор","MCP":"Данные для агентов","Langfuse":"Стоимость вызовов","n8n":"Алерты, рассылки","Docker":"Деплой","BigQuery":"Хранилище GCP","Power BI":"Отчёты","Looker Studio":"Отчёты","Redash":"Ad-hoc SQL" },
       dash: [["Финансы","P&L · выручка · затраты"],["Продукт","использование · retention · воронки"],["Маркетинг","каналы · ROI · кампании"],["Продажи","пайплайн · аккаунты · лиды"]],
-      xp: [["2024 — наст.","Senior Data Analyst","PropellerAds · AdTech"],["2022","Data Analyst","PropellerAds · AdTech"],["2022","Стратегия / Цифр. инновации","Газпром нефть · Upstream"],["2020","Junior Analyst","Газпром нефть · Upstream"]],
-      facts: ["лет","A/B-тестов","экономия времени","доля прибыли"],
+      xp: [["2024 — наст.","Senior Data Analyst","PropellerAds · AdTech"],["2022","Middle Data Analyst","PropellerAds · AdTech"],["2022","Стратегия / Цифр. инновации","Газпром нефть · Upstream"],["2020","Junior Analyst","Газпром нефть · Upstream"]],
       radarRings: ["внедр.","пилот","оценка"],
       radarDots: ["BI · Аналитика","Data-платформа","ML / CV","IoT-сенсоры","Цифровые двойники","Автономность / БПЛА"],
       llm: { leads:"ЛИДЫ", features:"СКОРИНГ ФИЧЕЙ", qualified:"КВАЛИФ.", rejected:"ОТКАЗ", box:"LLM" },
-      mcpFlow: { question:"ВОПРОС", claude:"CLAUDE", skills:"MCP-НАВЫКИ", tableau:"TABLEAU", dataSource:"ИСТОЧНИК ДАННЫХ", insight:"ИНСАЙТ" },
+      mcpFlow: { report:"ОТЧЁТ TABLEAU", sql:"SQL", datasource:"ДАТАСОРС", tests:"ТЕСТ-ВОПРОСЫ", agent:"ИИ-АГЕНТ", steps:"10 ШАГОВ" },
       rndFlow: { stages:["ИССЛЕДОВАНИЕ","ПРОВЕРКА","РЕАЛИЗАЦИЯ"], impact:"ПОТЕНЦИАЛ ~$300K" },
       mentorFlow: { lead:"ЛИД", analysts:"2 АНАЛИТИКА", team:"КОМАНДА ~4" },
       tg: { stages:["TG APPS","ПАРСЕР","DWH","TABLEAU"], left:"рынок приложений", right:"~10% прибыли" },
       ab: { legendA:"- - контроль A", legendB:"— вариант B", verdict:"<b>значимо ✓</b> B выигрывает +13%" },
       tokyo: { from:"БЕЛГРАД", to:"ТОКИО", caption:"Японский — прогресс JLPT · сейчас N4, учу" },
       rsteps: { analyst:"АНАЛИТИК", analystOwns:"дизайн · границы · методология", agent:"АГЕНТ", agentOwns:"вычисления · поиск · оформление", caption:"12 шагов · агент читает страницу уроков перед задачей и дописывает после" },
-      copy: "копир.", copied: "готово ✓",
-    },
-    nodes: {
-      azat: { sub:"Data / Product Analyst", body:`<p>6+ лет full-cycle аналитики: пайплайны SQL / Python / Airflow, A/B-тесты, дашборды Tableau для продукта, продаж, финансов и маркетинга. Решаю задачи аналитики и собираю внутренние инструменты с ИИ-агентами каждый день, а правила работы с ними для команды пишу сам.</p>
-      <p class="g">Живу в Сербии, открыт к переезду — JP / EU / UK / KR / US.<br>Английский — C1 / свободно · Японский — JLPT N4 · Сербский — начальный · Русский — родной.</p>` },
-      experience: { sub:"2020 — наст. время", body:`<p class="g">Две компании, шесть лет: от R&amp;D в нефтегазе до одной из крупнейших рекламных сетей мира.</p>
-      <div class="widget xp-line"></div>` },
-      propellerads: { sub:"AdTech · 2022 — наст.", body:`<p>Senior Data Analyst с 2024, Middle 2022–2024. Один из крупнейших трафик-провайдеров мира — <b>1B+ аудитории в месяц</b>.</p>
-      <p class="g">Кликай по узлам проектов для деталей.</p>` },
-      gazprom: { sub:"Upstream · 2020 — 2022", body:`<p>Junior → аналитик по стратегии / цифровым инновациям: технологический скаутинг, R&amp;D-проекты и развитие команды в Upstream.</p>
-      <p class="g">Кликни узлы проектов для деталей.</p>` },
-      llm: { sub:"Автоматизация", body:`<p>LLM-пайплайн, который автоматически квалифицирует лидов-рекламодателей для 4 команд продаж.</p>
-      <div class="widget llm-wrap"><canvas></canvas></div>
-      <div class="w-caption">Скоринг рекламодателей по фичам → LLM-квалификация · ручная работа −2 ч/день (−22%)</div>` },
-      telegram: { sub:"~10% прибыли", body:`<p>Пайплайн по рынку Telegram-приложений + дашборд Tableau, поддерживающий поток, дающий <b>~10% прибыли компании</b>.</p>
-      <div class="widget tg-wrap"><canvas></canvas></div>
-      <div class="w-caption">Поток данных · иллюстративно</div>` },
-      dashboards: { sub:"Фин · Продукт · Мкт · Продажи", body:`<p>Экосистема дашбордов Tableau, собранная <b>с нуля</b> на SQL-пайплайнах для четырёх команд.</p>
-      <div class="widget dash-grid"></div>
-      <div class="w-caption">Домены, для которых делал дашборды</div>` },
-      abtests: { sub:"30+ end-to-end", body:`<p>Гипотеза → метрика → анализ → интерпретация. 30+ экспериментов от и до.</p>
-      <div class="widget ab-wrap">
-        <canvas></canvas>
-        <div class="ab-stats">
-          <span>n = <b class="ab-n">0</b></span>
-          <span>p = <b class="ab-p">—</b></span>
-          <span class="ab-verdict"></span>
-        </div>
-        <button class="ab-btn">Прогнать тест ещё раз</button>
-      </div>` },
-      mcp: { sub:"Отчёты → датасорсы", body:`<p>Написал и веду командный регламент, по которому отчёт Tableau превращается в данные, которые ИИ-агент спрашивает обычными словами — десять шагов, от разбора SQL отчёта до анонса о запуске. Общие правила команды отправляют агента сюда перед каждой такой задачей.</p>
-      <div class="widget mini-viz"></div>
-      <p class="g">22 датасорса за 2026 год · у каждого набор проверочных вопросов, без которого он не выкатывается.</p>` },
-      research: { sub:"Протокол из 12 шагов", body:`<p>Делаю для команды AI-фреймворк исследований — протокол из двенадцати шагов, где аналитик задаёт дизайн и методологию, а агент берёт вычисления, поиск и оформление выводов.</p>
-      <div class="widget rsteps"></div>
-      <p class="g">Плюс страница знаний, где каждый факт проверен по данным: агент читает её перед задачей и дописывает после.</p>` },
-      techradar: { sub:"Зрелость цифр. технологий", body:`<p>Помогал строить внутренний <b>Tech Radar</b> — инструмент, оценивающий цифровые технологии по <b>рыночной зрелости</b> и организационной готовности компании в блоке Upstream.</p>
-      <div class="widget radar-holder"></div>
-      <div class="w-caption">Зрелость: оценка → пилот → внедрение · на Python + Tableau / Qlik Sense</div>` },
-      rndprojects: { sub:"3+ · потенциал ~$300k", body:`<p>Участвовал в <b>3+ R&amp;D-проектах</b> блока Upstream с потенциальным эффектом около <b>$300k</b>.</p>
-      <div class="widget mini-viz"></div>
-      <p class="g">От исследования и оценки возможностей до реализации проектов.</p>` },
-      mentorship: { sub:"2 аналитика · команда ~4", body:`<p>Курировал <b>2 аналитиков</b> и вёл R&amp;D-команду примерно из <b>4 человек</b>.</p>
-      <div class="widget mini-viz"></div>
-      <p class="g">Совмещал аналитическую работу с ревью, координацией и обменом знаниями.</p>` },
-      stack: { sub:"Ежедневные инструменты", body:`<div class="widget stack-list"></div>
-      <div class="w-caption">Точки ≈ относительный уровень</div>` },
-      python: { sub:"ETL · LLM-пайплайны" }, sql: { sub:"Vertica · PG · CH · MS" }, tableau: { sub:"Дашборды" }, airflow: { sub:"Оркестрация" }, llmtools: { sub:"Автоматизация" },
-      education: { sub:"МГУ · Практикум · Karpov", body:`<ul><li><b>МГУ</b> — магистр, геология / нефтегаз, 2020</li>
-      <li><b>МГУ</b> — бакалавр, геология, 2018</li>
-      <li><b>Яндекс Практикум</b> — Data Engineering, 2024</li>
-      <li><b>Karpov Courses</b> — аналитика данных, 2022</li></ul>
-      <p class="g">Кликни место — нарисую скетч.</p>` },
-      msu: { sub:"магистр 2020 · бакалавр 2018", body:`<p><b>МГУ им. Ломоносова</b><br>Магистр «геология / нефтегаз» (2020) · бакалавр «геология» (2018).</p>
-      <div class="widget sketch-holder"></div>` },
-      practicum: { sub:"Data Eng · 2024", body:`<p><b>Яндекс Практикум</b> — Data Engineering, 2024.</p>
-      <div class="widget sketch-holder"></div>` },
-      karpov: { sub:"Аналитика данных · 2022", body:`<p><b>Karpov Courses</b> — аналитика данных, 2022.</p>
-      <div class="widget sketch-holder"></div>` },
-      relocation: { sub:"JP · EU · UK · KR · US", body:`<p>Открыт к переезду в <b>JP</b>, <b>EU</b>, <b>UK</b>, <b>KR</b> и <b>US</b> — равнозначные варианты, в зависимости от роли и команды.</p>
-      <p class="g">Английский C1 · японский JLPT N4 · 6+ лет комфортной удалёнки.</p>` },
-      tokyo: { sub:"Открыт · JLPT N4", body:`<p>Открыт к переезду в <b>Японию</b>. Учу японский (JLPT N4).</p>
-      <div class="widget tokyo-widget"></div>` },
-      eu: { sub:"Открыт · English C1", body:`<p>Открыт к переезду в <b>EU</b>.</p>
-      <p class="g">English C1. 6+ лет удалённой аналитики в разных часовых поясах.</p>` },
-      uk: { sub:"Открыт · English C1", body:`<p>Открыт к переезду в <b>UK</b>.</p>
-      <p class="g">English C1. По визам и срокам готов обсудить.</p>` },
-      kr: { sub:"Открыт · English C1", body:`<p>Открыт к переезду в <b>Южную Корею</b>.</p>
-      <p class="g">English C1. По визам и срокам готов обсудить.</p>` },
-      us: { sub:"Открыт · English C1", body:`<p>Открыт к переезду в <b>США</b>.</p>
-      <p class="g">English C1. По визам и срокам готов обсудить.</p>` },
-      contact: { sub:"Давай на связи", body:`<ul><li><a href="mailto:mingazov.azat16@gmail.com">mingazov.azat16@gmail.com</a><button class="copy-btn" data-copy="mingazov.azat16@gmail.com">копир.</button></li>
-      <li><a href="https://www.linkedin.com/in/azat-mingazov-6563881b5" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://github.com/zovminga" target="_blank" rel="noopener">GitHub — zovminga</a></li>
-      <li>CV — по запросу</li></ul>
-      <div class="qr-block"><div class="qr-svg"></div>
-      <div class="qr-note">Отсканируй,<br>чтобы сохранить —<br>внутри vCard</div></div>` },
+      copy: "копировать", copied: "скопировано ✓",
     }
   },
   ja: {
     kick: { About:"プロフィール", Section:"セクション", Experience:"経験", "Selected work":"主な仕事", Education:"学歴", Relocation:"移住", Status:"ステータス" },
-    labels: { experience:"経験", llm:"LLM スコアリング", telegram:"Telegram パイプライン", dashboards:"ダッシュボード", abtests:"A/Bテスト", mcp:"エージェント規程", techradar:"Tech Radar", rndprojects:"R&D プロジェクト", mentorship:"メンタリング", stack:"スタック", education:"学歴", relocation:"移住", tokyo:"JP", eu:"EU", uk:"UK", contact:"連絡先" },
     ui: {
       idSub: `シニア データ アナリスト / プロダクトアナリスト<br>セルビア`,
       docTitle: "アザト・ミンガゾフ — データ / プロダクトアナリスト",
@@ -847,12 +1015,11 @@ const I18N = {
       index: "ホーム",
       skillNotes: { "Python":"ETL・LLM パイプライン","SQL":"Vertica・PG・CH・MS","Tableau":"ダッシュボード","Airflow":"DAG・バックフィル","AI / LLM":"自動化","Claude Code":"日常的に使用","Cursor":"エディタ","MCP":"エージェント向けデータ","Langfuse":"モデル呼び出し費用","n8n":"アラート・配信","Docker":"デプロイ","BigQuery":"GCP 基盤","Power BI":"レポート","Looker Studio":"レポート","Redash":"アドホック SQL" },
       dash: [["財務","P&L・売上・コスト"],["プロダクト","利用・継続・ファネル"],["マーケ","チャネル・ROI・施策"],["営業","パイプライン・顧客・リード"]],
-      xp: [["2024 — 現在","シニア データアナリスト","PropellerAds · AdTech"],["2022","データアナリスト","PropellerAds · AdTech"],["2022","戦略 / デジタル革新","Gazprom Neft · Upstream"],["2020","ジュニアアナリスト","Gazprom Neft · Upstream"]],
-      facts: ["年の経験","A/Bテスト","時間削減","利益ストリーム"],
+      xp: [["2024 — 現在","シニア データアナリスト","PropellerAds · AdTech"],["2022","ミドル データアナリスト","PropellerAds · AdTech"],["2022","戦略 / デジタル革新","Gazprom Neft · Upstream"],["2020","ジュニアアナリスト","Gazprom Neft · Upstream"]],
       radarRings: ["採用","試行","評価"],
       radarDots: ["BI・分析","データ基盤","ML / CV","IoT センサー","デジタルツイン","自律 / UAV"],
       llm: { leads:"リード", features:"特徴量スコア", qualified:"適格", rejected:"却下", box:"LLM" },
-      mcpFlow: { question:"ユーザーの質問", claude:"CLAUDE", skills:"MCP スキル", tableau:"TABLEAU", dataSource:"データソース", insight:"インサイト" },
+      mcpFlow: { report:"TABLEAU レポート", sql:"SQL", datasource:"データソース", tests:"検証質問", agent:"AI エージェント", steps:"10ステップ" },
       rndFlow: { stages:["調査","検証","実行"], impact:"潜在効果 約$300K" },
       mentorFlow: { lead:"リード", analysts:"アナリスト2名", team:"約4名のチーム" },
       tg: { stages:["TGアプリ","パーサー","DWH","TABLEAU"], left:"アプリ市場", right:"利益の約10%" },
@@ -860,93 +1027,21 @@ const I18N = {
       tokyo: { from:"ベオグラード", to:"東京", caption:"日本語 — JLPT 進捗 · 現在 N4、学習中" },
       rsteps: { analyst:"アナリスト", analystOwns:"設計・範囲・方法論", agent:"エージェント", agentOwns:"計算・探索・まとめ", caption:"12ステップ · エージェントは作業前に教訓ページを読み、作業後に書き足す" },
       copy: "コピー", copied: "完了 ✓",
-    },
-    nodes: {
-      azat: { sub:"データ / プロダクトアナリスト", body:`<p>フルサイクル分析6年以上：SQL / Python / Airflow のパイプライン、A/Bテスト、プロダクト・営業・財務・マーケ向けの Tableau ダッシュボード。日々の分析業務と社内ツールづくりは AI エージェントとともに行い、チームが使うエージェント運用ルールも自分で書いています。</p>
-      <p class="g">セルビア在住、移住に前向き — JP / EU / UK / KR / US。<br>英語 — C1／流暢 · 日本語 — JLPT N4 · セルビア語 — 初級 · ロシア語 — 母語。</p>` },
-      experience: { sub:"2020 — 現在", body:`<p class="g">2社・6年：石油ガスの R&amp;D から世界最大級の広告ネットワークまで。</p>
-      <div class="widget xp-line"></div>` },
-      propellerads: { sub:"AdTech · 2022 — 現在", body:`<p>2024年からシニア、2022–2024はミドル。世界最大級のトラフィックプロバイダ — <b>月間10億人以上</b>。</p>
-      <p class="g">詳細はプロジェクトのノードをクリック。</p>` },
-      gazprom: { sub:"Upstream · 2020 — 2022", body:`<p>ジュニア → 戦略 / デジタル革新アナリスト。Upstream の技術スカウティング、R&amp;D 実行、チーム育成を担当。</p>
-      <p class="g">詳細はプロジェクトのノードをクリック。</p>` },
-      llm: { sub:"自動化", body:`<p>広告主リードを4つの営業チーム向けに自動で選別する LLM パイプライン。</p>
-      <div class="widget llm-wrap"><canvas></canvas></div>
-      <div class="w-caption">特徴量スコア → LLM 選別 · 手動作業を1日 −2時間（−22%）</div>` },
-      telegram: { sub:"利益の約10%", body:`<p>Telegram アプリ市場のパイプライン + Tableau ダッシュボード。<b>会社利益の約10%</b>を生む事業を支援。</p>
-      <div class="widget tg-wrap"><canvas></canvas></div>
-      <div class="w-caption">データフロー · イメージ</div>` },
-      dashboards: { sub:"財務・プロダクト・マーケ・営業", body:`<p>SQL パイプライン上に <b>ゼロから</b>構築した4チーム向けの Tableau ダッシュボード群。</p>
-      <div class="widget dash-grid"></div>
-      <div class="w-caption">ダッシュボードを作った領域</div>` },
-      abtests: { sub:"30件以上を一気通貫", body:`<p>仮説 → 指標 → 分析 → 解釈。30件以上の実験を一気通貫で。</p>
-      <div class="widget ab-wrap">
-        <canvas></canvas>
-        <div class="ab-stats">
-          <span>n = <b class="ab-n">0</b></span>
-          <span>p = <b class="ab-p">—</b></span>
-          <span class="ab-verdict"></span>
-        </div>
-        <button class="ab-btn">もう一度テスト</button>
-      </div>` },
-      mcp: { sub:"レポート → データソース", body:`<p>Tableau レポートを、AI エージェントが普通の言葉で問い合わせられるデータに変えるチーム規程を執筆し、運用しています — レポートの SQL 解析から公開告知まで全10ステップ。チームのエージェント規則は、この種の作業をすべてこの規程に通します。</p>
-      <div class="widget mini-viz"></div>
-      <p class="g">2026年に22件のデータソースを公開 · それぞれ公開前に通す検証質問のセット付き。</p>` },
-      research: { sub:"12ステップの手順", body:`<p>チームの AI リサーチフレームワークを作成中 — 12ステップの手順で、アナリストが設計と方法論を決め、エージェントが計算・探索・まとめを担当します。</p>
-      <div class="widget rsteps"></div>
-      <p class="g">さらに、全事実をデータで裏取りした知識ページ。エージェントは作業前に読み、作業後に書き足します。</p>` },
-      techradar: { sub:"デジタル技術の成熟度", body:`<p>社内 <b>Tech Radar</b> の構築を支援 — デジタル技術を<b>市場成熟度</b>と自社の準備状況で評価するツール（Upstream 部門）。</p>
-      <div class="widget radar-holder"></div>
-      <div class="w-caption">成熟度：評価 → 試行 → 採用 · Python + Tableau / Qlik Sense</div>` },
-      rndprojects: { sub:"3件以上 · 潜在効果 約$300k", body:`<p>Upstream 部門の <b>3件以上の R&amp;D プロジェクト</b>に貢献。潜在効果は約 <b>$300k</b>。</p>
-      <div class="widget mini-viz"></div>
-      <p class="g">調査・機会評価からプロジェクト実行まで担当。</p>` },
-      mentorship: { sub:"アナリスト2名 · 約4名のチーム", body:`<p><b>アナリスト2名</b>を指導し、約<b>4名の R&amp;D チーム</b>を牽引。</p>
-      <div class="widget mini-viz"></div>
-      <p class="g">分析実務に加え、レビュー、調整、知識共有を担当。</p>` },
-      stack: { sub:"日常のツール", body:`<div class="widget stack-list"></div>
-      <div class="w-caption">ドット ≈ 相対的な習熟度</div>` },
-      python: { sub:"ETL・LLM パイプライン" }, sql: { sub:"Vertica・PG・CH・MS" }, tableau: { sub:"ダッシュボード" }, airflow: { sub:"オーケストレーション" }, llmtools: { sub:"自動化" },
-      education: { sub:"MSU · Practicum · Karpov", body:`<ul><li><b>MSU</b> — 修士 地質学 / 石油工学, 2020</li>
-      <li><b>MSU</b> — 学士 地質学, 2018</li>
-      <li><b>Yandex Practicum</b> — データエンジニアリング, 2024</li>
-      <li><b>Karpov Courses</b> — データ分析, 2022</li></ul>
-      <p class="g">場所をクリックすると小さなスケッチ。</p>` },
-      msu: { sub:"修士 2020 · 学士 2018", body:`<p><b>ロモノーソフ・モスクワ大学</b><br>修士 地質学 / 石油工学（2020）· 学士 地質学（2018）。</p>
-      <div class="widget sketch-holder"></div>` },
-      practicum: { sub:"データ工学 · 2024", body:`<p><b>Yandex Practicum</b> — データエンジニアリング, 2024。</p>
-      <div class="widget sketch-holder"></div>` },
-      karpov: { sub:"データ分析 · 2022", body:`<p><b>Karpov Courses</b> — データ分析, 2022。</p>
-      <div class="widget sketch-holder"></div>` },
-      relocation: { sub:"JP · EU · UK · KR · US", body:`<p><b>JP</b>・<b>EU</b>・<b>UK</b>・<b>KR</b>・<b>US</b> への移住に前向き — いずれも同等の選択肢。役割とチーム次第。</p>
-      <p class="g">英語 C1 · 日本語 JLPT N4 · 6年以上のリモート実績。</p>` },
-      tokyo: { sub:"可能 · JLPT N4", body:`<p><b>日本</b> への移住に前向き。日本語学習中（JLPT N4）。</p>
-      <div class="widget tokyo-widget"></div>` },
-      eu: { sub:"可能 · English C1", body:`<p><b>EU</b> 圏内への移住に前向き。</p>
-      <p class="g">English C1。時差をまたぐリモート分析を6年以上。</p>` },
-      uk: { sub:"可能 · English C1", body:`<p><b>UK</b> への移住に前向き。</p>
-      <p class="g">English C1。ビザと時期の相談も歓迎。</p>` },
-      kr: { sub:"可能 · English C1", body:`<p><b>韓国</b> への移住に前向き。</p>
-      <p class="g">English C1。ビザと時期の相談も歓迎。</p>` },
-      us: { sub:"可能 · English C1", body:`<p><b>アメリカ</b> への移住に前向き。</p>
-      <p class="g">English C1。ビザと時期の相談も歓迎。</p>` },
-      contact: { sub:"話しましょう", body:`<ul><li><a href="mailto:mingazov.azat16@gmail.com">mingazov.azat16@gmail.com</a><button class="copy-btn" data-copy="mingazov.azat16@gmail.com">コピー</button></li>
-      <li><a href="https://www.linkedin.com/in/azat-mingazov-6563881b5" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://github.com/zovminga" target="_blank" rel="noopener">GitHub — zovminga</a></li>
-      <li>CV — on request</li></ul>
-      <div class="qr-block"><div class="qr-svg"></div>
-      <div class="qr-note">スキャンして<br>連絡先を保存 —<br>vCard 内蔵</div></div>` },
     }
   }
 };
 
-let lang = store.get("lang") || "en";
+// ?lang=ru in a shared link wins over the language this browser saw last time
+let lang = new URLSearchParams(location.search).get("lang") || store.get("lang") || "en";
 if (!I18N[lang]) lang = "en";
 function uiT() { return Object.assign({}, I18N.en.ui, (I18N[lang] && I18N[lang].ui) || {}); }
-function nodeTr(n) { const d = I18N[lang]; return (d && d.nodes && d.nodes[n.id]) || {}; }
-function nLabel(n) { const d = I18N[lang]; return (d && d.labels && d.labels[n.id]) || nodeTr(n).label || n.label; }
-function nSub(n) { return nodeTr(n).sub || n.sub; }
-function nBody(n) { return nodeTr(n).body || n.body; }
+// Full years since the first analyst job (Gazprom Neft, October 2020), for {years} in texts.
+const YEARS = Math.floor((Date.now() - Date.UTC(2020, 9, 1)) / (365.25 * 864e5));
+const fillYears = t => t && t.replace(/\{years\}/g, YEARS);
+function nodeTr(n) { return n[lang] || {}; }
+function nLabel(n) { return nodeTr(n).label || n.en.label; }
+function nSub(n) { return fillYears(nodeTr(n).sub || n.en.sub); }
+function nBody(n) { return fillYears(nodeTr(n).body || n.en.body); }
 function nKick(n) { const d = I18N[lang]; return (d && d.kick && d.kick[n.kicker]) || (I18N.en.kick[n.kicker]) || n.kicker || ""; }
 
 /* ============ canvas ============ */
@@ -960,7 +1055,20 @@ function resize() {
   canvas.style.width = W + "px"; canvas.style.height = H + "px";
 }
 resize();
-window.addEventListener("resize", () => { resize(); alpha = Math.max(alpha, 0.4); schedule(); });
+window.addEventListener("resize", () => {
+  updateFrame();
+  const oldSize = graphSize();
+  resize();
+  updateFrame();
+  // Move and rescale the graph into the new frame: the centre pull alone is too weak
+  // to bring it back, so after a rotation it stayed under the header or the panel.
+  const k = oldSize > 0 ? graphSize() / oldSize : 1;
+  const root = nodeById.azat, rx = root.x, ry = root.y;
+  TREE.forEach(n => { n.x = frame.cx + (n.x - rx) * k; n.y = frame.cy + (n.y - ry) * k; });
+  alpha = Math.max(alpha, 0.4);
+  schedule();
+});
+function graphSize() { return (Math.min(W, H) * 0.24 + 132) * frame.fit; }
 
 nodeById.azat.x = W/2; nodeById.azat.y = H/2;
 TREE.forEach(n => {
@@ -971,16 +1079,15 @@ TREE.forEach(n => {
   }
 });
 
-/* ============ progressive disclosure + year filter ============ */
+/* ============ progressive disclosure ============ */
 let current = null;
 let visible = new Set();
-let year = 2026;
 let showAll = false;
 
 function ancestors(n) { const a = []; let p = n; while (p) { a.push(p); p = p.parent ? nodeById[p.parent] : null; } return a; }
 
 function computeVisible(node) {
-  let set = new Set();
+  const set = new Set();
   if (showAll) {
     TREE.forEach(n => set.add(n));
   } else if (!node || node === nodeById.azat) {
@@ -990,9 +1097,6 @@ function computeVisible(node) {
     ancestors(node).forEach(a => set.add(a));
     node.children.forEach(c => set.add(c));
   }
-  // year filter: hide nodes that don't exist yet (ancestors of current always stay)
-  const keep = new Set(current ? ancestors(current) : [nodeById.azat]);
-  set = new Set([...set].filter(n => keep.has(n) || n.from <= year));
   return set;
 }
 
@@ -1032,14 +1136,32 @@ let alpha = 1;
 let panelOpen = false;
 function linkDist(l) {
   const d = l.t.depth;
-  const base = showAll ? 0.8 : 1;
+  const base = (showAll ? 0.8 : 1) * frame.fit;
   return (d <= 1 ? Math.min(W, H) * 0.24 : d === 2 ? 132 : 106) * base;
+}
+// Where the graph sits: the whole screen, or the part an open panel leaves free.
+// fit < 1 shortens the links so the open branch does not slide under the panel.
+let frame = { cx: 0, cy: 0, fit: 1 };
+function updateFrame() {
+  const spread = Math.min(W, H) * 0.24 + 132;           // rough radius of an open branch
+  const fitTo = room => Math.min(1, Math.max(0.55, room / spread));
+  if (panelOpen && W <= 640) {                          // bottom sheet: use the strip above it
+    const top = document.querySelector("header").getBoundingClientRect().bottom;
+    const bottom = H - panel.offsetHeight - 34;         // room for the lowest node's label
+    frame = { cx: W / 2, cy: (top + bottom) / 2, fit: fitTo((bottom - top) / 2) };
+  } else if (panelOpen && W > 768) {                    // side card: use the space left of it
+    const left = W * 0.95 - Math.min(370, W * 0.88);    // card's left edge, see #panel CSS
+    frame = { cx: left / 2, cy: H / 2, fit: fitTo(left / 2) };
+  } else {
+    frame = { cx: W * (panelOpen ? 0.42 : 0.5), cy: H / 2, fit: 1 };
+  }
 }
 function tick() {
   // Let the simulation settle completely instead of moving forever.
   alpha += (0 - alpha) * 0.03;
   if (alpha < 0.002) alpha = 0;
   const a = alpha;
+  updateFrame();
   const act = TREE.filter(n => n.op > 0.02 || n.opT > 0);
 
   for (let i = 0; i < act.length; i++) {
@@ -1066,8 +1188,7 @@ function tick() {
     l.t.vx -= fx; l.t.vy -= fy;
   });
   const mobile = W <= 640;
-  const cx = mobile ? W / 2 : W * (panelOpen ? 0.42 : 0.5);
-  const cy = mobile && panelOpen ? H * 0.28 : H / 2;
+  const { cx, cy } = frame;
   act.forEach(n => {
     const pull = mobile && panelOpen
       ? (n.depth === 0 ? 0.12 : 0.02)
@@ -1130,7 +1251,7 @@ function draw() {
     ctx.globalAlpha = n.op;
     ctx.beginPath();
     ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
-    if (n.href || (n.depth >= 2 && !n.children.length && !n.body)) {
+    if (n.href || (n.depth >= 2 && !n.children.length && !n.en.body)) {
       ctx.fillStyle = colors.bg; ctx.fill();
       ctx.strokeStyle = colors.fg; ctx.lineWidth = 1.2; ctx.stroke();
     } else {
@@ -1251,7 +1372,7 @@ canvas.addEventListener("pointercancel", endPointer);
 
 function clickNode(n) {
   hideHint();
-  if (n.href) { window.open(n.href, "_blank"); return; }
+  if (n.href) { window.open(n.href, "_blank", "noopener"); return; }
   showAll = false;
   if (n === current) { setView(null); closePanel(); return; }
   if (n === nodeById.azat) { setView(null); openPanel(n); return; }
@@ -1266,7 +1387,7 @@ let widgetCleanup = null;
 let panelNode = null;
 
 function openPanel(n) {
-  if (!n.body) return;
+  if (!n.en.body) return;
   schedule();
   if (widgetCleanup) { widgetCleanup(); widgetCleanup = null; }
   panelNode = n;
@@ -1279,6 +1400,7 @@ function openPanel(n) {
   panel.classList.add("open");
   panelOpen = true;
   alpha = Math.max(alpha, 0.4);
+  syncUrl();
 }
 function closePanel() {
   schedule();
@@ -1287,10 +1409,18 @@ function closePanel() {
   panelOpen = false;
   panelNode = null;
   alpha = Math.max(alpha, 0.4);
+  syncUrl();
 }
-document.getElementById("panelClose").addEventListener("click", () => { closePanel(); setView(null); });
+// Keep the address shareable: ?lang=ru for the language, #abtests for the open node.
+function syncUrl() {
+  const q = lang === "en" ? "" : `?lang=${lang}`;
+  const h = panelNode && panelNode !== nodeById.azat ? `#${panelNode.id}` : "";
+  try { history.replaceState(null, "", location.pathname + q + h); }
+  catch (e) {}   // previews served from data: or sandboxed frames refuse URL changes
+}
+document.getElementById("panelClose").addEventListener("click", () => { closePanel(); setView(null); returnKeyFocus(); });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { showAll = false; closePanel(); setView(null); }
+  if (e.key === "Escape") { showAll = false; closePanel(); setView(null); returnKeyFocus(); }
   if (e.key === "e" || e.key === "E") {
     hideHint();
     showAll = !showAll;
@@ -1608,31 +1738,6 @@ const WIDGETS = {
     return () => timers.forEach(clearTimeout);
   },
 
-  /* ---- widget: about facts counters ---- */
-  facts(body) {
-    const row = body.querySelector(".fact-row");
-    const vals = [[6, "+"], [30, "+"], [22, "%"], [10, "%"]];
-    const labels = uiT().facts;
-    const ids = [];
-    vals.forEach(([val, suffix], idx) => {
-      const label = labels[idx];
-      const el = document.createElement("div");
-      el.className = "fact";
-      el.innerHTML = `<b>0</b><span>${label}</span>`;
-      row.appendChild(el);
-      const numEl = el.querySelector("b");
-      const t0 = performance.now(), dur = 800;
-      function step(t) {
-        const p = Math.min((t - t0) / dur, 1);
-        const e = 1 - Math.pow(1 - p, 3);
-        numEl.textContent = Math.round(val * e) + (p === 1 ? suffix : "");
-        if (p < 1) ids.push(requestAnimationFrame(step));
-      }
-      ids.push(requestAnimationFrame(step));
-    });
-    return () => ids.forEach(cancelAnimationFrame);
-  },
-
   /* ---- widget: experience vertical timeline ---- */
   xp(body) {
     const wrap = body.querySelector(".xp-line");
@@ -1656,26 +1761,23 @@ const WIDGETS = {
     if (!holder) return;
 
     if (n.id === "mcp") {
+      // the playbook path: Tableau report → its SQL → datasource → test questions → agent
       const t = uiT().mcpFlow;
-      holder.innerHTML = `<svg viewBox="0 0 320 122" role="img" aria-label="${t.question} → Claude → ${t.skills} → Tableau → ${t.insight}">
-        <path class="wire" d="M78 27 H124 M196 27 H240 M160 41 V58 L127 81 M166 96 H202"/>
-        <path class="wire" d="M254 81 C226 58 204 57 160 41"/>
-        <rect class="box" x="6" y="12" width="72" height="30"/>
+      holder.innerHTML = `<svg viewBox="0 0 320 122" role="img" aria-label="${[t.report, t.sql, t.datasource, t.tests, t.agent].join(" → ")}">
+        <path class="wire" d="M98 27 H124 M196 27 H218 M266 42 V80 M218 95 H98"/>
+        <rect class="box" x="6" y="12" width="92" height="30"/>
         <rect class="box" x="124" y="12" width="72" height="30"/>
-        <rect class="box" x="240" y="12" width="74" height="30"/>
-        <rect class="box" x="88" y="81" width="78" height="30"/>
-        <rect class="box" x="202" y="78" width="105" height="36"/>
-        <text class="strong compact" x="42" y="30">${t.question}</text>
-        <text class="strong" x="160" y="30">${t.claude}</text>
-        <text class="strong" x="277" y="30">${t.insight}</text>
-        <text class="strong compact" x="127" y="99">${t.skills}</text>
-        <text class="strong" x="254" y="94">${t.tableau}</text>
-        <text class="compact" x="254" y="106">${t.dataSource}</text>
+        <rect class="box" x="218" y="12" width="96" height="30"/>
+        <rect class="box" x="218" y="80" width="96" height="30"/>
+        <rect class="box" x="6" y="80" width="92" height="30"/>
+        <text class="strong compact" x="52" y="30">${t.report}</text>
+        <text class="strong" x="160" y="30">${t.sql}</text>
+        <text class="strong compact" x="266" y="30">${t.datasource}</text>
+        <text class="strong compact" x="266" y="98">${t.tests}</text>
+        <text class="strong compact" x="52" y="98">${t.agent}</text>
+        <text x="160" y="118">${t.steps}</text>
         <circle class="node" r="3">
-          <animateMotion path="M42 27 H160 V58 L127 96 H254" dur="3.5s" repeatCount="indefinite"/>
-        </circle>
-        <circle class="node-open" r="3">
-          <animateMotion path="M254 96 C226 58 204 57 160 27 H277" begin="-1.75s" dur="3.5s" repeatCount="indefinite"/>
+          <animateMotion path="M52 27 H266 V95 H52" dur="4s" repeatCount="indefinite"/>
         </circle>
       </svg>`;
       return;
@@ -1922,7 +2024,7 @@ function buildMobileIndex() {
       item.className = "mi-item";
       item.innerHTML = `<span class="t">${nLabel(ch)}</span><span class="s">${nSub(ch) || ""}</span>`;
       item.addEventListener("click", () => {
-        if (ch.href) { window.open(ch.href, "_blank"); return; }
+        if (ch.href) { window.open(ch.href, "_blank", "noopener"); return; }
         openPanel(ch);
       });
       group.appendChild(item);
@@ -1941,6 +2043,29 @@ function buildMobileIndex() {
 }
 buildMobileIndex();
 
+/* ============ keyboard: Tab walks the nodes, Enter opens one ============ */
+let keyReturn = null;   // the node button that opened the panel, gets focus back on close
+function buildKeyNav() {
+  const nav = document.getElementById("keyNav");
+  nav.innerHTML = "";
+  TREE.filter(n => !n.leaf).forEach(n => {
+    const b = document.createElement("button");
+    b.textContent = nLabel(n);
+    b.addEventListener("focus", () => { hovered = n; schedule(); });
+    b.addEventListener("blur", () => { if (hovered === n) { hovered = null; schedule(); } });
+    b.addEventListener("click", () => {
+      clickNode(n);
+      if (panelOpen) { keyReturn = b; document.getElementById("panelClose").focus(); }
+    });
+    nav.appendChild(b);
+  });
+}
+buildKeyNav();
+function returnKeyFocus() {
+  if (keyReturn && keyReturn.isConnected) keyReturn.focus();
+  keyReturn = null;
+}
+
 /* ============ hint ============ */
 const hint = document.getElementById("hint");
 let hintHidden = false;
@@ -1949,10 +2074,7 @@ setTimeout(hideHint, 12000);
 
 /* ============ theme ============ */
 const root = document.documentElement;
-const saved = store.get("theme");
-if (saved) root.setAttribute("data-theme", saved);
-else if (window.matchMedia("(prefers-color-scheme: dark)").matches) root.setAttribute("data-theme", "dark");
-refreshColors();
+refreshColors();   // data-theme itself is set by the small script in <head>
 
 document.getElementById("themeToggle").addEventListener("click", () => {
   const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -1982,9 +2104,11 @@ function setLang(l) {
   document.title = uiT().docTitle;
   applyLangStatic();
   buildMobileIndex();
+  buildKeyNav();
   buildDocIndex();
   updateCrumbs();
   if (panelOpen && panelNode) openPanel(panelNode);   // re-render current panel in new language
+  syncUrl();
   alpha = Math.max(alpha, 0.6);
   schedule();
 }
@@ -2024,7 +2148,15 @@ viewToggle.addEventListener("click", () => {
 applyLangStatic();
 
 /* ============ start ============ */
-setView(null);
+// A link like zovminga.me/#abtests opens straight on that node.
+function openFromHash() {
+  const n = nodeById[decodeURIComponent(location.hash.slice(1))];
+  if (!n || !n.en.body || n === nodeById.azat) return false;
+  if (n !== panelNode) { hideHint(); setView(n); openPanel(n); }
+  return true;
+}
+if (!openFromHash()) setView(null);
+window.addEventListener("hashchange", openFromHash);
 </script>
 </body>
 </html>
